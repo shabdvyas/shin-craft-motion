@@ -263,7 +263,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 <section class="sec" id="chat">
   <h2 class="rv"><span class="ln"><span>Developer</span></span><span class="ln"><span>Chat</span></span></h2>
   <div class="chat up">
-    <header><i></i><span>Shabd &middot; Developer — order details go straight to his Gmail</span></header>
+    <header><i></i><span>Shabd &middot; Developer — order details go straight to his WhatsApp</span></header>
     <div id="log"></div>
     <form id="cf"><input id="ci" placeholder="Type your message&hellip;" autocomplete="off" required><button type="submit">Send</button></form>
   </div>
@@ -726,7 +726,7 @@ function tick(){
 }
 tick();
 
-/* ================= developer chat -> order via mailto to Gmail ================= */
+/* ================= developer chat -> order via WhatsApp ================= */
 var log = $("#log"), d = {};
 function msg(t, c){
   var m = document.createElement("div"); m.className = "m " + c; m.textContent = t;
@@ -752,16 +752,16 @@ $("#cf").addEventListener("submit", async function(e){
       : "Great. Which type (Business / Portfolio / Fan Club / Shop / Gaming) and what do you want on it? Mention plan & deadline.");
   } else if (step === 3){
     d.details = v; step = 4;
-    bot("Opening your email app — just hit send and Shabd will reply!");
+    bot("Opening WhatsApp — just hit send and Shabd will reply!");
     var designNames = { "Business": "BizPro", "Portfolio": "FolioX", "Fan Club": "FanZone", "Shop": "ShopNow", "Gaming": "GameHub" };
     var typeLine = chosen ? chosen + " (" + (designNames[chosen] || "") + ")" : "-";
     var body = "Name: " + d.name + "\nEmail: " + d.email + "\nType: " + typeLine + "\nDetails: " + d.details;
     setTimeout(function(){
-      location.href = "mailto:shabdvyas9@gmail.com?subject=" + encodeURIComponent("New Website Order — Shin Craft Motion") + "&body=" + encodeURIComponent(body);
+      location.href = "https://wa.me/447466299851?text=" + encodeURIComponent("New Website Order — Shin Craft Motion\n" + body);
     }, 1200);
     step = 5;
   } else {
-    bot("Your order is in! DM @shinnosuke_nohara72 on Instagram for anything else.");
+    bot("Your order is ready in WhatsApp — just hit send there!");
   }
 });
 </script>
