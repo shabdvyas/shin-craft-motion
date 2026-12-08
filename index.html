@@ -230,6 +230,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 <div class="vb r" data-k="Fan Club" data-n="FanZone" style="top:14vh;animation-delay:-1s"></div>
 <div class="vb r" data-k="Shop" data-n="ShopNow" style="top:41vh;animation-delay:-3s"></div>
 <div class="vb r" data-k="Gaming" data-n="GameHub" style="top:68vh;animation-delay:-4s"></div>
+<div class="vb l" data-k="Intro" data-n="Intro" style="top:82vh;animation-delay:-1.5s;pointer-events:auto;cursor:pointer" title="Tap for voice"></div>
 
 <main>
 <section class="hero" id="top">
@@ -691,7 +692,7 @@ renderCart();
 /* ================= side floating video boxes ================= */
 /* VIDEOS: optional real mp4 URLs per type, e.g. {"Business":"assets/biz.mp4"}.
    Empty = the matching animated canvas demo plays instead. */
-var VIDEOS = {};
+var VIDEOS = {"Intro":"intro-v4.mp4"};
 $$(".vb").forEach(function(box){
   var k = box.dataset.k;
   if (VIDEOS[k]){
@@ -702,6 +703,7 @@ $$(".vb").forEach(function(box){
     v.setAttribute("loop", ""); v.setAttribute("playsinline", "");
     v.loop = true; v.playsInline = true;
     box.appendChild(v);
+    box.addEventListener("click", function(){ v.muted = !v.muted; if (!v.muted) v.play(); });
     var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
   } else {
     var c = document.createElement("canvas"); c.width = 300; c.height = 192; box.appendChild(c);
