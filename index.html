@@ -221,6 +221,13 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
   .vb span{font-size:7px}
   nav a:not(.keep){display:none}
 }
+@media(max-width:820px){
+  nav{backdrop-filter:blur(6px)}
+  .cl{filter:blur(2px)}
+  .card,.shopitem,.chat,#cartbox{box-shadow:0 10px 28px rgba(41,168,255,.16)}
+  .vb{box-shadow:0 8px 22px rgba(11,107,203,.28);will-change:transform}
+  .sign{box-shadow:0 0 3em #fff,0 0 6em #29a8ff}
+}
 @media(max-width:560px){
   .vb{display:block;width:72px;height:48px}
   .vb span{font-size:6px}
@@ -339,6 +346,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 var $ = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return document.querySelectorAll(s); };
 var RM = false; /* animations always visible per user request */
+var MOBILE = matchMedia("(max-width:820px)").matches || (matchMedia("(pointer:coarse)").matches && innerWidth < 1024);
 
 /* roundRect fallback for older canvas implementations */
 if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect){
@@ -360,10 +368,10 @@ function grad(i){ return "linear-gradient(135deg," + G[i % G.length] + ")"; }
 /* ================= intro: clouds fall -> shop -> PC screen -> website ================= */
 var I = $("#intro");
 var cloudHTML = "";
-for (var ci = 0; ci < 26; ci++){
+for (var ci = 0; ci < (MOBILE ? 12 : 26); ci++){
   cloudHTML += '<i class="cl" style="--x:' + ((ci * 61) % 112 - 10) + '%;--w:' + (190 + (ci * 53) % 330) + 'px;--t:' + (.75 + (ci % 5) * .24).toFixed(2) + 's;--d:-' + (ci * .17).toFixed(2) + 's"></i>';
 }
-for (var si2 = 0; si2 < 26; si2++){
+for (var si2 = 0; si2 < (MOBILE ? 10 : 26); si2++){
   cloudHTML += '<i class="st" style="--x:' + ((si2 * 7.3) % 100) + '%;--d:-' + (si2 * .11).toFixed(2) + 's"></i>';
 }
 $("#clouds").innerHTML = cloudHTML;
@@ -432,6 +440,7 @@ $("#mq").innerHTML = ("Video Editing<i>\u2726</i>Web Development<i>\u2726</i>Mot
 var mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my, fx = mx, fy = my;
 var secs = $$("section"), dotEl = $("#dot");
 addEventListener("pointermove", function(e){
+  if (MOBILE) return;
   mx = e.clientX; my = e.clientY;
   dotEl.style.transform = "translate(" + mx + "px," + my + "px)";
   for (var i = 0; i < secs.length; i++){
@@ -598,10 +607,13 @@ var animIO = ("IntersectionObserver" in window) ? new IntersectionObserver(funct
 }, { rootMargin: "80px" }) : null;
 function animLoop(ts){
   requestAnimationFrame(animLoop);
-  if (document.hidden || ts - lastAnim < 33) return;
+  if (document.hidden || ts - lastAnim < (MOBILE ? 50 : 33)) return;
   lastAnim = ts;
   for (var i = 0; i < animJobs.length; i++){
-    animJobs[i].draw(ts / 1000); /* always animate: boxes must never look dead/blank */
+    /* phones: draw only on-screen canvases (fixed side boxes are on-screen,
+       so they keep animating); off-screen cards keep their last frame */
+    if (MOBILE && animIO && !animJobs[i].el._animVisible) continue;
+    animJobs[i].draw(ts / 1000);
   }
 }
 function animateCanvas(el, draw){
@@ -921,7 +933,8 @@ $$(".vb").forEach(function(box){
     v.loop = true; v.playsInline = true;
     box.appendChild(v);
     box.addEventListener("click", function(){ v.muted = !v.muted; if (!v.muted) v.play(); });
-    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+    if (MOBILE){ v.preload = "metadata"; setTimeout(function(){ var pr2 = v.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); }, 6000); }
+    else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
   } else {
     var c = document.createElement("canvas"); c.width = 300; c.height = 192; box.appendChild(c);
     var x = c.getContext("2d");
@@ -973,8 +986,10 @@ var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");
 /* ================= scroll engine ================= */
 var hs = $(".hs"), trk = $("#trk");
 var zoomEls = $$(".zoom"), psEls = $$(".ps"), glowEl = $("#glow"), barEl = $("#bar");
-var lastCanvasDraw = 0, lastRevealCheck = 0;
-function tick(){
+var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0;
+function tick(ts){
+  if (MOBILE && ts && ts - lastTick < 33){ requestAnimationFrame(tick); return; }
+  if (ts) lastTick = ts;
   gx += (mx - gx) * .14; gy += (my - gy) * .14;
   glowEl.style.transform = "translate(" + gx + "px," + gy + "px)";
   fx += (mx - fx) * .18; fy += (my - fy) * .18;

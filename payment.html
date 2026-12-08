@@ -60,7 +60,7 @@ if (!cart.length){
   }).join("");
   var amount = cartTotal();
   total.textContent = "Total: \u20B9" + amount;
-  pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + amount + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order");
+  pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order " + (localStorage.getItem("shinOrderId") || ""));
   pay.style.display = "inline-block";
   document.getElementById("paylogos").style.display = "flex";
   var oid = localStorage.getItem("shinOrderId");
