@@ -1080,5 +1080,33 @@ $("#cf").addEventListener("submit", async function(e){
   }
 });
 </script>
+<button id="musicbtn" type="button" title="Background music" style="position:fixed;left:20px;bottom:20px;z-index:130;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0b6bcb;color:#fff;font-size:22px;box-shadow:0 12px 32px rgba(11,107,203,.45);cursor:pointer">&#9835;</button>
+<script>
+(function(){
+  var ctx = null, gain = null, playing = false, timer = null, step = 0;
+  var notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+  function note(){
+    if (!playing) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = notes[step % notes.length]; step++;
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 0.4);
+    g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.8);
+    o.connect(g); g.connect(gain); o.start(); o.stop(ctx.currentTime + 1.9);
+  }
+  function start(){
+    if (playing) return;
+    if (!ctx){ ctx = new (window.AudioContext || window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = 0.35; gain.connect(ctx.destination); }
+    ctx.resume(); playing = true; note(); timer = setInterval(note, 1600);
+    document.getElementById("musicbtn").style.background = "#25d366";
+  }
+  function stop(){
+    playing = false; clearInterval(timer);
+    document.getElementById("musicbtn").style.background = "#0b6bcb";
+  }
+  document.getElementById("musicbtn").addEventListener("click", function(e){ e.stopPropagation(); playing ? stop() : start(); });
+  document.addEventListener("pointerdown", function once(){ start(); document.removeEventListener("pointerdown", once); });
+})();
+</script>
 </body>
 </html>
