@@ -224,7 +224,16 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
   nav a:not(.keep){display:none}
 }
 @media(max-width:820px){
-  nav{backdrop-filter:blur(6px)}
+  /* fixed nav blur repaints everything under it on every scroll frame */
+  nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(244,250,255,.96)}
+  section::after{display:none} /* pointer-light layer: no pointer on phones */
+  .color h2{text-shadow:0 6px 24px rgba(11,107,203,.35)}
+  .tilt{will-change:auto;box-shadow:0 8px 22px rgba(41,168,255,.12)}
+  .tilt h3,.tilt .pr,.tilt p{transform:none}
+  .opt.sel{box-shadow:0 10px 28px rgba(11,107,203,.3)}
+  .marq div,.track,.ps{will-change:auto}
+  .vb{contain:layout paint}
+  .offanim,.marq.offanim div{animation-play-state:paused}
   /* intro on phones: same look, compositor-only motion. The cloud gradient
      already fades to transparent, so dropping blur/drop-shadow filters
      (which forced a repaint of every moving cloud) looks the same. */
@@ -433,7 +442,7 @@ var shapes = [
 var lp = $("#lp"), lastMorph = 0;
 function morph(ts){
   requestAnimationFrame(morph);
-  if (document.hidden || (MOBILE && !introDone) || ts - lastMorph < 33) return;
+  if (document.hidden || (MOBILE && !introDone) || ts - lastMorph < (MOBILE ? 66 : 33)) return;
   lastMorph = ts;
   var p = (ts / 1800) % shapes.length;
   var a = shapes[Math.floor(p)], b = shapes[(Math.floor(p) + 1) % shapes.length], f = p % 1;
@@ -447,6 +456,7 @@ if (!RM) requestAnimationFrame(morph);
 /* ================= flipping hero word ================= */
 var W = ["MOTION","EDITS","WEBSITES","STORIES","MAGIC"], wi = 0;
 setInterval(function(){
+  if (document.hidden || scrollY > innerHeight) return;
   var w = $("#word"); if (!w) return;
   var n = w.cloneNode(); n.id = "word"; n.textContent = W[++wi % W.length];
   w.replaceWith(n);
@@ -635,6 +645,13 @@ function animLoop(ts){
     animJobs[i].draw(ts / 1000);
   }
 }
+/* phones: paint canvases at half internal resolution (same drawing code,
+   same look at phone display sizes, a quarter of the pixel fill) */
+function halfCanvas(c, w, h){
+  var x = c.getContext("2d");
+  if (MOBILE){ c.width = w / 2; c.height = h / 2; x.setTransform(.5, 0, 0, .5, 0, 0); }
+  return x;
+}
 function animateCanvas(el, draw){
   /* first frame immediately for on-screen boxes (never blank); on phones,
      far-below-fold cards paint when scrolled near instead of all at load */
@@ -786,7 +803,7 @@ $("#trk").innerHTML = ED.map(function(e, i){
 }).join("");
 var EC = [];
 $$(".card canvas").forEach(function(c, i){
-  var ctx = c.getContext("2d"); EC.push(ctx);
+  var ctx = halfCanvas(c, 560, 300); EC.push(ctx);
   animateCanvas(c, function(t){ E[i](ctx, t, SP); });
 });
 
@@ -926,7 +943,7 @@ $("#shopgrid").innerHTML = shopItems.map(function(it){
   return '<div class="shopitem"><div class="mini"><canvas width="300" height="192"></canvas></div><h3>' + it[0] + '</h3><p>' + it[2] + '</p><div class="row"><span class="price">\u20B9' + it[1] + '</span><button class="addcart" data-shop="' + it[0] + '" data-price="' + it[1] + '">Add to Cart</button></div></div>';
 }).join("");
 $$(".shopitem").forEach(function(card, i){
-  var c = card.querySelector("canvas"), x = c.getContext("2d"), kind = shopItems[i][3];
+  var c = card.querySelector("canvas"), x = halfCanvas(c, 300, 192), kind = shopItems[i][3];
   animateCanvas(card, function(t){ shopPaint(kind, x, t); });
 });
 $$("[data-shop]").forEach(function(b){
@@ -971,7 +988,7 @@ $$(".vb").forEach(function(box){
     }
   } else {
     var c = document.createElement("canvas"); c.width = 300; c.height = 192; box.appendChild(c);
-    var x = c.getContext("2d");
+    var x = halfCanvas(c, 300, 192);
     animateCanvas(box, function(t){
       paintType(k, x, t);
       x.fillStyle = "#fff"; x.fillRect(0, 0, 300, 14);
@@ -990,9 +1007,17 @@ $$(".opt").forEach(function(o){
   m.innerHTML = "";
   var c = document.createElement("canvas"); c.width = 300; c.height = 192;
   m.appendChild(c);
-  var x = c.getContext("2d");
+  var x = halfCanvas(c, 300, 192);
   animateCanvas(o, function(t){ paintType(k, x, t); });
 });
+
+/* phones: pause bob/marquee CSS animation while off-screen */
+if (MOBILE && "IntersectionObserver" in window){
+  var cssIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ e.target.classList.toggle("offanim", !e.isIntersecting); });
+  }, { rootMargin: "60px" });
+  $$(".shopitem, .marq").forEach(function(el){ cssIO.observe(el); });
+}
 
 /* ================= reveals ================= */
 var io = new IntersectionObserver(function(es){
@@ -1020,20 +1045,23 @@ var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");
 /* ================= scroll engine ================= */
 var hs = $(".hs"), trk = $("#trk");
 var zoomEls = $$(".zoom"), psEls = $$(".ps"), glowEl = $("#glow"), barEl = $("#bar");
-var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0;
+var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, lastScrollY = -1, cachedMax = 0, cachedTrackW = 0, cachedHsH = 0;
+function cacheMetrics(){ cachedMax = document.documentElement.scrollHeight - innerHeight; cachedTrackW = trk.scrollWidth; cachedHsH = hs.offsetHeight; }
+cacheMetrics(); addEventListener("resize", cacheMetrics); addEventListener("load", cacheMetrics); setTimeout(cacheMetrics, 6500);
 function tick(ts){
   if (MOBILE && ts && ts - lastTick < 33){ requestAnimationFrame(tick); return; }
   if (ts) lastTick = ts;
   /* phones: no scroll-engine layout reads while the intro covers the page */
   if (MOBILE && !introDone){ requestAnimationFrame(tick); return; }
+  if (MOBILE && scrollY === lastScrollY && !document.hidden){ requestAnimationFrame(tick); return; }
+  lastScrollY = scrollY;
   if (!MOBILE){ /* cursor glow/floating preview are hidden on phones: skip their per-frame work */
     gx += (mx - gx) * .14; gy += (my - gy) * .14;
     glowEl.style.transform = "translate(" + gx + "px," + gy + "px)";
     fx += (mx - fx) * .18; fy += (my - fy) * .18;
     fl.style.left = fx + "px"; fl.style.top = fy + "px";
   }
-  var doc = document.documentElement;
-  var maxScroll = doc.scrollHeight - innerHeight;
+  var maxScroll = MOBILE ? cachedMax : document.documentElement.scrollHeight - innerHeight;
   barEl.style.width = (maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0) + "%";
   zoomEls.forEach(function(z){
     var r = z.parentElement.getBoundingClientRect(), p = 1 - (r.top + r.height / 2) / innerHeight;
@@ -1043,8 +1071,8 @@ function tick(ts){
     s.style.transform = "translateY(" + (scrollY * parseFloat(s.dataset.s)) + "px) rotate(" + (scrollY * .2) + "deg)";
   });
   var r = hs.getBoundingClientRect();
-  var pr = Math.min(1, Math.max(0, -r.top / (hs.offsetHeight - innerHeight)));
-  trk.style.transform = "translateX(" + (-pr * (trk.scrollWidth - innerWidth)) + "px)";
+  var pr = Math.min(1, Math.max(0, -r.top / ((MOBILE ? cachedHsH : hs.offsetHeight) - innerHeight)));
+  trk.style.transform = "translateX(" + (-pr * ((MOBILE ? cachedTrackW : trk.scrollWidth) - innerWidth)) + "px)";
   SP = pr;
   var nowMs = performance.now(), T = nowMs / 1000;
   /* gallery/preview canvases: ~30fps, only while their section is on screen */
