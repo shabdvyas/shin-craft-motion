@@ -163,6 +163,9 @@ nav a{text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:
 
 /* footer */
 footer{padding:14vh 6vw 6vh;text-align:center;border-top:1px solid var(--line);background:#e3f4ff}
+#wa{position:fixed;right:20px;bottom:20px;z-index:120;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 32px rgba(37,211,102,.45);transition:transform .25s}
+#wa:hover{transform:scale(1.08)}
+#wa svg{width:32px;height:32px;fill:#fff}
 footer h2{font-size:clamp(2.4rem,9vw,9rem);color:var(--c)}
 footer a{display:inline-block;margin:4vh 14px 0;font-size:clamp(1rem,2.4vw,1.6rem);font-weight:800;color:var(--fg);text-decoration:none;border-bottom:2px solid var(--a);padding:6px 0 4px}
 footer small{display:block;margin-top:8vh;color:var(--mut)}
@@ -276,6 +279,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
   <small>&copy; 2026 Shin Craft Motion — Shabd Vyas</small>
 </footer>
 </main>
+<a id="wa" href="https://wa.me/447466299851?text=Hi%20Shabd!%20I%20want%20a%20website%20from%20Shin%20Craft%20Motion." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L4.6 29l7.3-1.9c1.3.6 2.7.9 4.1.9 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.3 0-2.6-.3-3.7-.9l-.3-.2-2.8.7.8-2.7-.2-.3c-.7-1.1-1-2.3-1-3.6 0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2-3.2 7-7.2 7zm3.9-5.4c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1-.6-.6-1-1.3-1.2-1.5-.1-.2 0-.4.1-.5l.3-.4c.1-.1.2-.2.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.8.6.3 1 .4 1.4.6.6.2 1.1.2 1.5.1.5-.1 1.3-.6 1.5-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></svg></a>
 
 <script>
 var $ = function(s){ return document.querySelector(s); };
