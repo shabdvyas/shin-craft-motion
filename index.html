@@ -618,7 +618,7 @@ $$(".card canvas").forEach(function(c){ EC.push(c.getContext("2d")); });
 var svc = [
   ["Monthly Plan","\u20B9399","/ month","Get 4 scroll-animation websites every month. Best value for creators & small brands.",1],
   ["Per Website","\u20B9160","/ website","One scroll-based animation website — smooth, responsive & fast.",0],
-  ["Video Editing","\u20B91,500","/ edit","Reels, shorts & YouTube edits with sharp cuts and sound design.",0]
+  ["Video Editing","\u20B9499","/ edit","Reels, shorts & YouTube edits with sharp cuts and sound design.",0]
 ];
 $("#sv").innerHTML = svc.map(function(s){
   return '<div class="tilt up' + (s[4] ? " hot" : "") + '"><h3>' + s[0] + '</h3><div class="pr">' + s[1] + ' <small>' + s[2] + '</small></div><p>' + s[3] + '</p></div>';
@@ -782,7 +782,7 @@ msg("Hey! \uD83D\uDC4B I'm Dustin, Shabd's AI assistant. Ask me anything, or let
 bot("Scroll up & pick a website type (or tell me later). What's your name?");
 function aiHelp(v){
   var q = v.toLowerCase();
-  if (/(price|cost|charge|plan|rupee|₹)/.test(q)) return "Plans: \u20B9399/month for 4 websites, or \u20B9160 per website. Video editing is \u20B91,500.";
+  if (/(price|cost|charge|plan|rupee|₹)/.test(q)) return "Plans: \u20B9399/month for 4 websites, or \u20B9160 per website. Video editing is \u20B9499.";
   if (/(service|what do you|kya ban|website type|types)/.test(q)) return "We make Business, Portfolio, Fan Club, Shop and Gaming websites — scroll-animated and professional.";
   if (/(order|buy|book|start)/.test(q)) return "To order, just tell me your name here. I'll open WhatsApp with your order ready to send.";
   if (/(whatsapp|contact|phone|number)/.test(q)) return "Orders open on WhatsApp automatically at the end of this chat.";
