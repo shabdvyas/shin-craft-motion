@@ -38,6 +38,13 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
   <p id="total"></p>
   <a id="order" href="#" target="_blank" rel="noopener">Checkout on WhatsApp</a>
   <a id="paynow" href="#" style="display:none;margin-top:22px;margin-left:12px;background:#0b6bcb;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900;font-size:1.05rem">Pay Now</a>
+  <div id="paylogos" style="display:none;margin-top:22px;gap:10px;flex-wrap:wrap;align-items:center">
+    <span style="font-weight:800;color:#5b7a94">Pay with:</span>
+    <span style="background:#e8f4ff;border:1px solid #cfe9fb;border-radius:12px;padding:8px 14px;font-weight:900;color:#002e6e">Paytm</span>
+    <span style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:8px 14px;font-weight:900"><span style="color:#4285f4">G</span> <span style="color:#5f6368">Pay</span></span>
+    <span style="background:#f3eaff;border:1px solid #e2d4ff;border-radius:12px;padding:8px 14px;font-weight:900;color:#5f259f">PhonePe</span>
+    <span style="background:#eaf7ee;border:1px solid #cdeeda;border-radius:12px;padding:8px 14px;font-weight:900;color:#0a7a42">UPI</span>
+  </div>
 </div>
 <script>
 var cart = [];
@@ -64,6 +71,7 @@ function render(){
   var pay = document.getElementById("paynow");
   pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + target + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order");
   pay.style.display = "inline-block";
+  document.getElementById("paylogos").style.display = "flex";
   document.querySelectorAll("[data-remove]").forEach(function(b){
     b.addEventListener("click", function(){
       cart.splice(+b.dataset.remove, 1);
