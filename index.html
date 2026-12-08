@@ -375,15 +375,17 @@ var shapes = [
   [50,6, 90,28, 90,72, 50,94, 10,72, 10,28],
   [50,10, 60,40, 92,50, 60,60, 50,92, 40,60]
 ];
-var lp = $("#lp");
+var lp = $("#lp"), lastMorph = 0;
 function morph(ts){
+  requestAnimationFrame(morph);
+  if (document.hidden || ts - lastMorph < 33) return;
+  lastMorph = ts;
   var p = (ts / 1800) % shapes.length;
   var a = shapes[Math.floor(p)], b = shapes[(Math.floor(p) + 1) % shapes.length], f = p % 1;
   var e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
   var o = [];
   for (var i = 0; i < 12; i += 2) o.push((a[i] + (b[i] - a[i]) * e).toFixed(1) + "," + (a[i + 1] + (b[i + 1] - a[i + 1]) * e).toFixed(1));
   lp.setAttribute("points", o.join(" "));
-  requestAnimationFrame(morph);
 }
 if (!RM) requestAnimationFrame(morph);
 
@@ -400,10 +402,10 @@ $("#mq").innerHTML = ("Video Editing<i>\u2726</i>Web Development<i>\u2726</i>Mot
 
 /* ================= cursor glow + dot ================= */
 var mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my, fx = mx, fy = my;
+var secs = $$("section"), dotEl = $("#dot");
 addEventListener("pointermove", function(e){
   mx = e.clientX; my = e.clientY;
-  $("#dot").style.transform = "translate(" + mx + "px," + my + "px)";
-  var secs = $$("section");
+  dotEl.style.transform = "translate(" + mx + "px," + my + "px)";
   for (var i = 0; i < secs.length; i++){
     var r = secs[i].getBoundingClientRect();
     secs[i].style.setProperty("--lx", (mx - r.left) + "px");
@@ -481,8 +483,106 @@ var S = {
     x.beginPath(); x.moveTo(px, 130); x.lineTo(px - 14, 165); x.lineTo(px + 14, 165); x.fill();
     x.fillStyle = "#fff";
     for (var k2 = 0; k2 < 3; k2++) x.fillRect(px - 1, 130 - ((t * 180 + k2 * 50) % 130), 3, 10);
+  },
+  Restaurant: function(x, t){
+    x.fillStyle = "#fff7ed"; x.fillRect(0, 0, 300, 192);
+    x.fillStyle = "#f97316"; x.fillRect(0, 14, 300, 38);
+    x.fillStyle = "#fff"; x.font = "bold 15px sans-serif"; x.textAlign = "left";
+    x.fillText("TASTY MENU", 16, 39);
+    for (var k = 0; k < 3; k++){
+      var cx = 52 + k * 98, cy = 112 + Math.sin(t * 2 + k) * 4;
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(cx, cy, 34, 0, 7); x.fill();
+      x.strokeStyle = "#fdba74"; x.lineWidth = 3; x.stroke();
+      x.fillStyle = ["#f97316", "#22c55e", "#eab308"][k];
+      x.beginPath(); x.arc(cx, cy, 19, 0, 7); x.fill();
+      x.strokeStyle = "rgba(249,115,22,.55)"; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(cx - 8, cy - 42);
+      x.quadraticCurveTo(cx - 14, cy - 56, cx - 6, cy - 66 - Math.sin(t * 3 + k) * 3); x.stroke();
+    }
+    x.fillStyle = "#9a3412"; x.font = "bold 12px sans-serif"; x.textAlign = "center";
+    x.fillText("Book a table", 150, 176);
+  },
+  Clinic: function(x, t){
+    x.fillStyle = "#f0fdfa"; x.fillRect(0, 0, 300, 192);
+    var s = 1 + Math.sin(t * 3) * .06;
+    x.save(); x.translate(58, 62); x.scale(s, s); x.fillStyle = "#14b8a6";
+    x.fillRect(-11, -30, 22, 60); x.fillRect(-30, -11, 60, 22); x.restore();
+    x.fillStyle = "#134e4a"; x.font = "bold 16px sans-serif"; x.textAlign = "left";
+    x.fillText("CARE CLINIC", 104, 58);
+    x.fillStyle = "#99f6e4"; x.fillRect(104, 70, 150, 10); x.fillRect(104, 88, 112, 10);
+    x.strokeStyle = "#0d9488"; x.lineWidth = 3; x.beginPath();
+    for (var i = 0; i <= 300; i += 6){
+      var ph = (i + t * 70) % 90, y = 150 - (ph > 38 && ph < 48 ? (ph < 43 ? (ph - 38) * 6 : (48 - ph) * 6) : 0);
+      if (i === 0) x.moveTo(i, y); else x.lineTo(i, y);
+    }
+    x.stroke();
+  },
+  School: function(x, t){
+    x.fillStyle = "#eff6ff"; x.fillRect(0, 0, 300, 192);
+    x.fillStyle = "#2563eb"; x.beginPath();
+    x.moveTo(55, 78); x.lineTo(150, 34); x.lineTo(245, 78); x.closePath(); x.fill();
+    x.fillStyle = "#fff"; x.fillRect(72, 82, 156, 76);
+    x.fillStyle = "#93c5fd";
+    for (var k = 0; k < 4; k++) x.fillRect(88 + k * 36, 98, 22, 30);
+    x.fillStyle = "#1d4ed8"; x.fillRect(136, 128, 28, 30);
+    x.font = "18px sans-serif"; x.textAlign = "left";
+    for (var j = 0; j < 4; j++) x.fillText("\u2605", 28 + j * 68, 34 + Math.sin(t * 2.4 + j) * 4);
+    x.fillStyle = "#1e3a8a"; x.font = "bold 13px sans-serif"; x.textAlign = "center";
+    x.fillText("ADMISSIONS OPEN", 150, 180);
+  },
+  "Real Estate": function(x, t){
+    x.fillStyle = "#e0f2fe"; x.fillRect(0, 0, 300, 192);
+    x.fillStyle = "#facc15"; x.beginPath(); x.arc(258, 36, 20, 0, 7); x.fill();
+    x.fillStyle = "#86efac"; x.fillRect(0, 150, 300, 42);
+    for (var k = 0; k < 3; k++){
+      var hx = 28 + k * 92, hy = 92 - (k === 1 ? 14 : 0);
+      x.fillStyle = "#fff"; x.fillRect(hx, hy, 68, 62);
+      x.fillStyle = ["#0ea5e9", "#f97316", "#2563eb"][k];
+      x.beginPath(); x.moveTo(hx - 6, hy); x.lineTo(hx + 34, hy - 30); x.lineTo(hx + 74, hy); x.closePath(); x.fill();
+      x.fillStyle = "#bae6fd"; x.fillRect(hx + 10, hy + 14, 16, 16); x.fillRect(hx + 42, hy + 14, 16, 16);
+      x.fillStyle = "#334155"; x.fillRect(hx + 27, hy + 34, 15, 28);
+    }
+    x.fillStyle = "#075985"; x.font = "bold 13px sans-serif"; x.textAlign = "center";
+    x.fillText("Homes from \u20B9" + (25 + Math.floor(t) % 5) + "L", 150, 180);
+  },
+  Fitness: function(x, t){
+    x.fillStyle = "#111827"; x.fillRect(0, 0, 300, 192);
+    x.strokeStyle = "#22c55e"; x.lineWidth = 7;
+    x.beginPath(); x.arc(150, 88, 52, -1.5, -1.5 + ((t * .7) % 1) * 6.28); x.stroke();
+    var lift = Math.sin(t * 2.4) * 9;
+    x.fillStyle = "#e5e7eb"; x.fillRect(92, 84 + lift, 116, 9);
+    x.fillStyle = "#38bdf8";
+    x.fillRect(78, 64 + lift, 14, 50); x.fillRect(96, 72 + lift, 10, 34);
+    x.fillRect(208, 64 + lift, 14, 50); x.fillRect(194, 72 + lift, 10, 34);
+    x.fillStyle = "#fff"; x.font = "bold 15px sans-serif"; x.textAlign = "center";
+    x.fillText("TRAIN STRONG", 150, 172);
   }
 };
+
+/* safe painter lookup: unknown types fall back instead of blanking/erroring */
+function paintType(k, x, t){ (S[k] || S.Business)(x, t); }
+
+/* one shared, throttled canvas scheduler: ~30fps, visible canvases only,
+   paused while the tab is hidden (instead of a rAF loop per canvas) */
+var animJobs = [], animStarted = false, lastAnim = 0;
+var animIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ e.target._animVisible = e.isIntersecting; });
+}, { rootMargin: "80px" }) : null;
+function animLoop(ts){
+  requestAnimationFrame(animLoop);
+  if (document.hidden || ts - lastAnim < 33) return;
+  lastAnim = ts;
+  for (var i = 0; i < animJobs.length; i++){
+    if (animJobs[i].el._animVisible) animJobs[i].draw(ts / 1000);
+  }
+}
+function animateCanvas(el, draw){
+  el._animVisible = !animIO;
+  animJobs.push({ el: el, draw: draw });
+  if (animIO) animIO.observe(el);
+  if (RM){ draw(1); return; }
+  if (!animStarted){ animStarted = true; requestAnimationFrame(animLoop); }
+}
 
 /* E: My Edits gallery demos, drawn on a 560x300 canvas; p = scroll progress */
 var E = [
@@ -718,13 +818,12 @@ $$(".vb").forEach(function(box){
   } else {
     var c = document.createElement("canvas"); c.width = 300; c.height = 192; box.appendChild(c);
     var x = c.getContext("2d");
-    (function f(t){
-      S[k](x, t / 1000);
+    animateCanvas(box, function(t){
+      paintType(k, x, t);
       x.fillStyle = "#fff"; x.fillRect(0, 0, 300, 14);
       x.fillStyle = "#8fd8ff";
       for (var d = 0; d < 3; d++){ x.beginPath(); x.arc(9 + d * 10, 7, 3, 0, 7); x.fill(); }
-      requestAnimationFrame(f);
-    })(0);
+    });
   }
   var tag = document.createElement("span");
   tag.textContent = box.dataset.n;
@@ -738,7 +837,7 @@ $$(".opt").forEach(function(o){
   var c = document.createElement("canvas"); c.width = 300; c.height = 192;
   m.appendChild(c);
   var x = c.getContext("2d");
-  (function f(t){ S[k](x, t / 1000); requestAnimationFrame(f); })(0);
+  animateCanvas(o, function(t){ paintType(k, x, t); });
 });
 
 /* ================= reveals ================= */
@@ -755,37 +854,46 @@ var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");
 
 /* ================= scroll engine ================= */
 var hs = $(".hs"), trk = $("#trk");
+var zoomEls = $$(".zoom"), psEls = $$(".ps"), glowEl = $("#glow"), barEl = $("#bar");
+var lastCanvasDraw = 0, lastRevealCheck = 0;
 function tick(){
   gx += (mx - gx) * .14; gy += (my - gy) * .14;
-  $("#glow").style.transform = "translate(" + gx + "px," + gy + "px)";
+  glowEl.style.transform = "translate(" + gx + "px," + gy + "px)";
   fx += (mx - fx) * .18; fy += (my - fy) * .18;
   fl.style.left = fx + "px"; fl.style.top = fy + "px";
   var doc = document.documentElement;
   var maxScroll = doc.scrollHeight - innerHeight;
-  $("#bar").style.width = (maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0) + "%";
-  $$(".zoom").forEach(function(z){
+  barEl.style.width = (maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0) + "%";
+  zoomEls.forEach(function(z){
     var r = z.parentElement.getBoundingClientRect(), p = 1 - (r.top + r.height / 2) / innerHeight;
     z.style.transform = "scale(" + Math.max(.5, .6 + p * .9) + ") translateY(" + ((p - .5) * -60) + "px)";
   });
-  $$(".ps").forEach(function(s){
+  psEls.forEach(function(s){
     s.style.transform = "translateY(" + (scrollY * parseFloat(s.dataset.s)) + "px) rotate(" + (scrollY * .2) + "deg)";
   });
   var r = hs.getBoundingClientRect();
   var pr = Math.min(1, Math.max(0, -r.top / (hs.offsetHeight - innerHeight)));
   trk.style.transform = "translateX(" + (-pr * (trk.scrollWidth - innerWidth)) + "px)";
   SP = pr;
-  var T = performance.now() / 1000;
-  if (r.bottom > 0 && r.top < innerHeight) EC.forEach(function(c, i){ E[i](c, T, SP); });
-  if (fl.classList.contains("on")) WF[wf](fx2, T);
-  /* reveal on approach — headings can never be lost */
-  $$(".rv:not(.in)").forEach(function(el){
-    var top = el.getBoundingClientRect().top;
-    if (top < innerHeight * .92) el.classList.add("in");
-    else if (scrollY > 40 && top > innerHeight * 1.05) el.classList.add("arm");
-  });
-  $$(".up:not(.in)").forEach(function(el){
-    if (el.getBoundingClientRect().top < innerHeight * .92) el.classList.add("in");
-  });
+  var nowMs = performance.now(), T = nowMs / 1000;
+  /* gallery/preview canvases: ~30fps, only while their section is on screen */
+  if (!document.hidden && nowMs - lastCanvasDraw >= 33){
+    lastCanvasDraw = nowMs;
+    if (r.bottom > 0 && r.top < innerHeight) EC.forEach(function(c, i){ E[i](c, T, SP); });
+    if (fl.classList.contains("on")) WF[wf](fx2, T);
+  }
+  /* reveal on approach — headings can never be lost (checked ~7x/sec, not per frame) */
+  if (nowMs - lastRevealCheck >= 150){
+    lastRevealCheck = nowMs;
+    $$(".rv:not(.in)").forEach(function(el){
+      var top = el.getBoundingClientRect().top;
+      if (top < innerHeight * .92) el.classList.add("in");
+      else if (scrollY > 40 && top > innerHeight * 1.05) el.classList.add("arm");
+    });
+    $$(".up:not(.in)").forEach(function(el){
+      if (el.getBoundingClientRect().top < innerHeight * .92) el.classList.add("in");
+    });
+  }
   requestAnimationFrame(tick);
 }
 tick();
