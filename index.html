@@ -28,7 +28,7 @@ section::after{content:"";position:absolute;inset:0;pointer-events:none;backgrou
 section:hover::after{opacity:1}
 
 /* ---------- intro: fall through clouds -> shop -> PC -> website ---------- */
-main{opacity:0}
+main{opacity:1}
 main.go{opacity:1;animation:mr 1.3s cubic-bezier(.2,.8,.2,1)}
 @keyframes mr{from{opacity:0;transform:scale(.94) translateY(30px)}}
 #intro{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(143,216,255,.55) 26%,transparent 55%),linear-gradient(#041a45,#0b4fa8 38%,#29a8ff 68%,#dff3ff);transition:opacity .7s}
@@ -98,7 +98,8 @@ nav a{text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:
 .js .rv.arm:not(.in) .ln>span{transform:translateY(110%)}
 .in .ln:nth-child(2)>span{transition-delay:.12s}
 .in .ln:nth-child(3)>span{transition-delay:.24s}
-.up{opacity:0;transform:translateY(60px) scale(.96);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.up{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .up.arm:not(.in){opacity:0;transform:translateY(60px) scale(.96)}
 .up.in{opacity:1;transform:none}
 
 /* ---------- marquee ---------- */
@@ -164,6 +165,18 @@ nav a{text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:
 #cartitems button{background:none;border:0;color:#d33;font-weight:800;cursor:pointer}
 #cartorder{display:inline-block;margin-top:20px;background:#25d366;color:#fff;text-decoration:none;border-radius:30px;padding:14px 26px;font-weight:900}
 
+/* shop items — animated canvas preview on every card */
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;margin-top:6vh}
+.shopitem{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 18px 50px rgba(41,168,255,.16);display:flex;flex-direction:column;gap:12px;animation:bob 6s ease-in-out infinite alternate}
+.shopitem:nth-child(even){animation-delay:-3s}
+.shopitem .mini{height:160px;border-radius:14px;overflow:hidden;background:#e3f5ff}
+.shopitem .mini canvas{width:100%;height:100%;display:block}
+.shopitem h3{font-size:1.5rem}
+.shopitem p{color:var(--mut);line-height:1.45;flex:1}
+.shopitem .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.shopitem .price{font-size:1.6rem;font-weight:900;color:var(--c)}
+.shopitem .addcart{margin-top:0}
+
 /* developer chat */
 .chat{opacity:1;transform:none;max-width:760px;margin:6vh auto 0;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(41,168,255,.2)}
 .chat header{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.4}
@@ -188,7 +201,7 @@ footer a{display:inline-block;margin:4vh 14px 0;font-size:clamp(1rem,2.4vw,1.6re
 footer small{display:block;margin-top:8vh;color:var(--mut)}
 
 /* side floating video boxes (animated canvas demos; VIDEOS map can swap in real mp4s) */
-.vb{position:fixed;z-index:60;width:156px;height:100px;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 14px 40px rgba(11,107,203,.35);animation:bob 5s ease-in-out infinite alternate;background:#fff;pointer-events:none}
+.vb{display:block;opacity:1;visibility:visible;position:fixed;z-index:60;width:156px;height:100px;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 14px 40px rgba(11,107,203,.35);animation:bob 5s ease-in-out infinite alternate;background:#fff;pointer-events:none}
 .vb canvas,.vb video{width:100%;height:100%;object-fit:cover;display:block}
 .vb span{position:absolute;left:5px;bottom:4px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,37,64,.78);color:#fff;padding:2px 6px;border-radius:20px}
 .vb.l{left:12px}.vb.r{right:12px}
@@ -209,7 +222,8 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
   nav a:not(.keep){display:none}
 }
 @media(max-width:560px){
-  .vb{display:none}
+  .vb{display:block;width:72px;height:48px}
+  .vb span{font-size:6px}
   .works li span{display:none}
 }
 @media(hover:none){
@@ -217,10 +231,9 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
   #glow,#dot,#fl{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .marq div,.vb,.cl,.st,.sign,#lp,.scr u{animation:none}
+  /* user wants animations visible: keep them running, never hide content */
   .js .rv .ln>span{transform:none;transition:none}
-  .up{opacity:1;transform:none;transition:none}
+  .up,.js .up.arm:not(.in){opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
@@ -241,7 +254,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 
 <nav>
   <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="lp" points="50,8 92,92 8,92"/></svg>SHIN CRAFT MOTION</div>
-  <div><a href="#works">Works</a><a href="#edits">Edits</a><a href="#services">Plans</a><a href="#types">Types</a><a href="cart.html">Cart</a><a class="keep" href="#chat">Chat</a></div>
+  <div><a href="#works">Works</a><a href="#edits">Edits</a><a href="#services">Plans</a><a href="#types">Types</a><a href="#shop">Shop</a><a href="cart.html">Cart</a><a class="keep" href="#chat">Chat</a></div>
 </nav>
 
 <!-- side floating video boxes (filled by JS: real video if VIDEOS has a URL, else animated canvas demo) -->
@@ -288,6 +301,11 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
   <div id="picked">Swipe &amp; tap a card to select &rarr;</div>
 </section>
 
+<section class="sec" id="shop">
+  <h2 class="rv"><span class="ln"><span>Shop</span></span><span class="ln"><span>Items</span></span></h2>
+  <div class="shopgrid" id="shopgrid"></div>
+</section>
+
 <section class="sec" id="cart">
   <h2 class="rv"><span class="ln"><span>Your</span></span><span class="ln"><span>Cart</span></span></h2>
   <div id="cartbox">
@@ -320,7 +338,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 <script>
 var $ = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return document.querySelectorAll(s); };
-var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var RM = false; /* animations always visible per user request */
 
 /* roundRect fallback for older canvas implementations */
 if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect){
@@ -583,7 +601,7 @@ function animLoop(ts){
   if (document.hidden || ts - lastAnim < 33) return;
   lastAnim = ts;
   for (var i = 0; i < animJobs.length; i++){
-    if (animJobs[i].el._animVisible) animJobs[i].draw(ts / 1000);
+    animJobs[i].draw(ts / 1000); /* always animate: boxes must never look dead/blank */
   }
 }
 function animateCanvas(el, draw){
@@ -786,6 +804,13 @@ $$(".opt").forEach(function(o){
 });
 var cart = [];
 try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
+function normItem(it){
+  if (typeof it === "string") return { name: it + " website", price: 160 };
+  if (it && typeof it === "object") return { name: String(it.name || "Item").replace(/[<>]/g, ""), price: (+it.price > 0 ? +it.price : 160) };
+  return { name: "Item", price: 160 };
+}
+cart = (Array.isArray(cart) ? cart : []).map(normItem);
+function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price; }, 0); }
 function renderCart(){
   var box = $("#cartitems"), total = $("#carttotal"), order = $("#cartorder");
   if (!cart.length){
@@ -793,10 +818,10 @@ function renderCart(){
     total.textContent = ""; order.style.display = "none"; return;
   }
   box.innerHTML = cart.map(function(item, i){
-    return "<li><span>" + item + " website — \u20B9160</span><button data-remove=\"" + i + "\">Remove</button></li>";
+    return "<li><span>" + item.name + " — \u20B9" + item.price + "</span><button data-remove=\"" + i + "\">Remove</button></li>";
   }).join("");
-  total.textContent = "Total: \u20B9" + (cart.length * 160);
-  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x + " website"; }).join("\n") + "\nTotal: \u20B9" + (cart.length * 160));
+  total.textContent = "Total: \u20B9" + cartTotal();
+  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x.name + " — \u20B9" + x.price; }).join("\n") + "\nTotal: \u20B9" + cartTotal());
   order.style.display = "inline-block";
   $$("#cartitems [data-remove]").forEach(function(b){
     b.addEventListener("click", function(){ cart.splice(+b.dataset.remove, 1); renderCart(); });
@@ -805,13 +830,81 @@ function renderCart(){
 $$("[data-add]").forEach(function(b){
   b.addEventListener("click", function(e){
     e.stopPropagation();
-    if (cart.indexOf(b.dataset.add) === -1) cart.push(b.dataset.add);
+    var nm = b.dataset.add + " website";
+    if (!cart.some(function(x){ return x.name === nm; })) cart.push({ name: nm, price: 160 });
     localStorage.setItem("shinCart", JSON.stringify(cart));
     renderCart();
     location.href = "cart.html";
   });
 });
 renderCart();
+
+
+/* ================= shop items (animated preview on every card) ================= */
+var shopItems = [
+  ["AI Song", 80, "Your own AI song, ready to share.", "song"],
+  ["Logo Design", 99, "Clean logo for your brand.", "logo"],
+  ["Thumbnail", 49, "Click-worthy video thumbnail.", "thumb"],
+  ["Reel Edit", 199, "Sharp reel edit with sound.", "reel"],
+  ["Poster", 79, "Bold poster design.", "poster"],
+  ["AI Image", 59, "Custom AI image artwork.", "image"],
+  ["App Development", 999, "Premium quality app development.", "app"],
+  ["App Development Basic", 499, "Basic quality app development.", "appbasic"]
+];
+function shopPaint(kind, x, t){
+  var g = x.createLinearGradient(0, 0, 300, 192);
+  g.addColorStop(0, "#0b6bcb"); g.addColorStop(1, "#8fd8ff");
+  x.fillStyle = g; x.fillRect(0, 0, 300, 192);
+  x.fillStyle = "#fff"; x.strokeStyle = "#fff"; x.textAlign = "center";
+  if (kind === "song"){
+    for (var i = 0; i < 24; i++){ var h = 24 + (Math.sin(t * 4 + i * .7) + 1) * 42; x.fillRect(18 + i * 11, 160 - h, 7, h); }
+    x.font = "34px sans-serif"; x.fillText("\u266A", 80 + Math.sin(t * 2) * 30, 60); x.fillText("\u266B", 210 + Math.cos(t * 2) * 30, 50);
+  } else if (kind === "logo"){
+    x.save(); x.translate(150, 92); x.rotate(Math.sin(t * 1.5) * .25);
+    x.lineWidth = 9; x.beginPath(); x.moveTo(0, -58); x.lineTo(58, 44); x.lineTo(-58, 44); x.closePath(); x.stroke(); x.restore();
+    x.font = "900 20px sans-serif"; x.fillText("LOGO", 150, 178);
+  } else if (kind === "thumb"){
+    x.fillStyle = "rgba(255,255,255,.25)"; x.fillRect(30, 28, 240, 120);
+    var s = 1 + Math.sin(t * 4) * .12; x.save(); x.translate(150, 88); x.scale(s, s);
+    x.fillStyle = "#ff3355"; x.beginPath(); x.arc(0, 0, 34, 0, 7); x.fill();
+    x.fillStyle = "#fff"; x.beginPath(); x.moveTo(-10, -16); x.lineTo(20, 0); x.lineTo(-10, 16); x.fill(); x.restore();
+    x.font = "900 22px sans-serif"; x.fillText("WATCH THIS!", 150, 178);
+  } else if (kind === "reel"){
+    x.fillStyle = "#0a2540"; x.beginPath(); x.roundRect(112, 12, 76, 168, 14); x.fill();
+    for (var k = 0; k < 3; k++){ x.fillStyle = "hsl(" + (195 + k * 30) + " 85% 60%)"; x.fillRect(120, 22 + ((k * 58 + t * 60) % 150), 60, 50); }
+    x.fillStyle = "#fff"; x.font = "bold 15px sans-serif"; x.fillText("REEL", 60, 100); x.fillText("EDIT", 240, 100);
+  } else if (kind === "poster"){
+    for (var j = 0; j < 5; j++){ x.globalAlpha = .35 + j * .14; x.beginPath(); x.arc(50 + j * 52, 60 + Math.sin(t * 2 + j) * 18, 30, 0, 7); x.fill(); }
+    x.globalAlpha = 1; x.font = "900 34px sans-serif"; x.fillText("POSTER", 150, 150);
+  } else if (kind === "image"){
+    for (var m = 0; m < 26; m++){ x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + m)); x.font = (12 + m % 16) + "px sans-serif"; x.fillText("\u2726", (m * 47 + t * 24) % 300, (m * 31) % 170 + 18); }
+    x.globalAlpha = 1; x.font = "900 24px sans-serif"; x.fillText("AI IMAGE", 150, 178);
+  } else {
+    var prem = kind === "app";
+    x.fillStyle = "#0a2540"; x.beginPath(); x.roundRect(108, 10, 84, 172, 16); x.fill();
+    x.fillStyle = prem ? "#29a8ff" : "#8fd8ff"; x.fillRect(118, 26, 64, 34);
+    x.fillStyle = "#fff";
+    for (var r = 0; r < 3; r++) x.fillRect(118, 72 + r * 30, 64 - (r * 12), 16);
+    if (prem){ x.font = "22px sans-serif"; x.fillText("\u2605", 70 + Math.sin(t * 3) * 8, 60); x.fillText("\u2605", 232 + Math.cos(t * 3) * 8, 60); }
+    x.font = "900 17px sans-serif"; x.fillText(prem ? "PREMIUM APP" : "BASIC APP", 150, 178 + 0);
+  }
+}
+$("#shopgrid").innerHTML = shopItems.map(function(it){
+  return '<div class="shopitem"><div class="mini"><canvas width="300" height="192"></canvas></div><h3>' + it[0] + '</h3><p>' + it[2] + '</p><div class="row"><span class="price">\u20B9' + it[1] + '</span><button class="addcart" data-shop="' + it[0] + '" data-price="' + it[1] + '">Add to Cart</button></div></div>';
+}).join("");
+$$(".shopitem").forEach(function(card, i){
+  var c = card.querySelector("canvas"), x = c.getContext("2d"), kind = shopItems[i][3];
+  animateCanvas(card, function(t){ shopPaint(kind, x, t); });
+});
+$$("[data-shop]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var nm = b.dataset.shop, pr = +b.dataset.price;
+    if (!cart.some(function(x){ return x.name === nm; })) cart.push({ name: nm, price: pr });
+    localStorage.setItem("shinCart", JSON.stringify(cart));
+    renderCart();
+    location.href = "cart.html";
+  });
+});
 
 /* ================= side floating video boxes ================= */
 /* VIDEOS: optional real mp4 URLs per type, e.g. {"Business":"assets/biz.mp4"}.
@@ -860,8 +953,19 @@ var io = new IntersectionObserver(function(es){
 }, { threshold: .05, rootMargin: "0px 0px -5% 0px" });
 $$(".rv:not(.hero .rv), .up").forEach(function(r, i){
   if (r.classList.contains("up")) r.style.transitionDelay = (i % 3) * .12 + "s";
+  var top = r.getBoundingClientRect().top;
+  if (top < innerHeight * .95) r.classList.add("in");
+  else r.classList.add("arm"); /* hidden only while safely below the fold */
   io.observe(r);
 });
+/* failsafe: content can never stay invisible */
+setTimeout(function(){ $$(".rv, .up").forEach(function(el){ if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }); }, 1600);
+setTimeout(function(){ $$(".rv, .up").forEach(function(el){ el.classList.add("in"); }); }, 7000);
+addEventListener("scroll", function(){
+  $$(".rv.arm:not(.in), .up.arm:not(.in)").forEach(function(el){
+    if (el.getBoundingClientRect().top < innerHeight * .95) el.classList.add("in");
+  });
+}, { passive: true });
 /* Masked reveal state: hero is armed up front; other headings are armed by the
    scroll engine only while still below the fold, so nothing can stay hidden. */
 var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");

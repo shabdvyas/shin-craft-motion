@@ -44,14 +44,21 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
 <script>
 var cart = [];
 try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
+function normItem(it){
+  if (typeof it === "string") return { name: it + " website", price: 160 };
+  if (it && typeof it === "object") return { name: String(it.name || "Item").replace(/[<>]/g, ""), price: (+it.price > 0 ? +it.price : 160) };
+  return { name: "Item", price: 160 };
+}
+cart = (Array.isArray(cart) ? cart : []).map(normItem);
+function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price; }, 0); }
 var box = document.getElementById("items"), total = document.getElementById("total"), pay = document.getElementById("paynow");
 if (!cart.length){
   box.innerHTML = "<li>Your cart is empty. Go back and add a website type first.</li>";
 } else {
   box.innerHTML = cart.map(function(item, i){
-    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item + " website</span><span>\u20B9160</span></li>";
+    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item.name + "</span><span>\u20B9" + item.price + "</span></li>";
   }).join("");
-  var amount = cart.length * 160;
+  var amount = cartTotal();
   total.textContent = "Total: \u20B9" + amount;
   pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + amount + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order");
   pay.style.display = "inline-block";

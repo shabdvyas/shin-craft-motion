@@ -50,16 +50,23 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
 <script>
 var cart = [];
 try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
+function normItem(it){
+  if (typeof it === "string") return { name: it + " website", price: 160 };
+  if (it && typeof it === "object") return { name: String(it.name || "Item").replace(/[<>]/g, ""), price: (+it.price > 0 ? +it.price : 160) };
+  return { name: "Item", price: 160 };
+}
+cart = (Array.isArray(cart) ? cart : []).map(normItem);
+function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price; }, 0); }
 function render(){
   var box = document.getElementById("items"), total = document.getElementById("total"), order = document.getElementById("order");
   if (!cart.length){
     box.innerHTML = "<li>Your cart is empty. Go back and tap Add to Cart on any website type.</li>";
-    total.textContent = ""; order.style.display = "none"; document.getElementById("paynow").style.display = "none"; return;
+    total.textContent = ""; order.style.display = "none"; document.getElementById("paynow").style.display = "none"; document.getElementById("paylogos").style.display = "none"; document.getElementById("paynote").style.display = "none"; return;
   }
   box.innerHTML = cart.map(function(item, i){
-    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item + " website — \u20B9160</span><button data-remove=\"" + i + "\">Remove</button></li>";
+    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item.name + " — \u20B9" + item.price + "</span><button data-remove=\"" + i + "\">Remove</button></li>";
   }).join("");
-  var target = cart.length * 160, start = null;
+  var target = cartTotal(), start = null;
   function count(ts){
     if (!start) start = ts;
     var p = Math.min((ts - start) / 700, 1);
@@ -67,7 +74,7 @@ function render(){
     if (p < 1) requestAnimationFrame(count);
   }
   requestAnimationFrame(count);
-  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x + " website"; }).join("\n") + "\nTotal: \u20B9" + target);
+  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x.name + " — \u20B9" + x.price; }).join("\n") + "\nTotal: \u20B9" + target);
   order.style.display = "inline-block";
   var pay = document.getElementById("paynow");
   pay.href = "payment.html";
