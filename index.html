@@ -203,6 +203,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 /* side floating video boxes (animated canvas demos; VIDEOS map can swap in real mp4s) */
 .vb{display:block;opacity:1;visibility:visible;position:fixed;z-index:60;width:156px;height:100px;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 14px 40px rgba(11,107,203,.35);animation:bob 5s ease-in-out infinite alternate;background:#fff;pointer-events:none}
 .vb canvas,.vb video{width:100%;height:100%;object-fit:cover;display:block}
+.vb[data-k="Intro"]{pointer-events:auto;cursor:pointer}
 .vb span{position:absolute;left:5px;bottom:4px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,37,64,.78);color:#fff;padding:2px 6px;border-radius:20px}
 .vb.l{left:12px}.vb.r{right:12px}
 @keyframes bob{to{transform:translateY(-16px)}}
@@ -617,7 +618,9 @@ function animLoop(ts){
   }
 }
 function animateCanvas(el, draw){
-  draw(0.5); /* first frame immediately: never a blank white box */
+  /* first frame immediately for on-screen boxes (never blank); on phones,
+     far-below-fold cards paint when scrolled near instead of all at load */
+  if (!MOBILE || el.getBoundingClientRect().top < innerHeight * 1.5) draw(0.5);
   el._animVisible = !animIO;
   animJobs.push({ el: el, draw: draw });
   if (animIO) animIO.observe(el);
@@ -926,15 +929,28 @@ $$(".vb").forEach(function(box){
   var k = box.dataset.k;
   if (VIDEOS[k]){
     var v = document.createElement("video");
-    v.src = VIDEOS[k];
     v.muted = true; v.defaultMuted = true;
-    v.setAttribute("muted", ""); v.setAttribute("autoplay", "");
+    v.setAttribute("muted", "");
     v.setAttribute("loop", ""); v.setAttribute("playsinline", "");
     v.loop = true; v.playsInline = true;
     box.appendChild(v);
-    box.addEventListener("click", function(){ v.muted = !v.muted; if (!v.muted) v.play(); });
-    if (MOBILE){ v.preload = "metadata"; setTimeout(function(){ var pr2 = v.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); }, 6000); }
-    else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    var vLoaded = false;
+    function loadVideo(){
+      if (!vLoaded){ vLoaded = true; v.src = VIDEOS[k]; }
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+    }
+    box.addEventListener("click", function(){
+      if (!vLoaded){ loadVideo(); v.muted = false; }
+      else { v.muted = !v.muted; if (!v.muted) v.play(); }
+    });
+    if (MOBILE){
+      /* phones: download nothing until the intro finishes (or a tap) */
+      v.preload = "none";
+      setTimeout(loadVideo, 6200);
+    } else {
+      v.setAttribute("autoplay", "");
+      loadVideo();
+    }
   } else {
     var c = document.createElement("canvas"); c.width = 300; c.height = 192; box.appendChild(c);
     var x = c.getContext("2d");
@@ -990,10 +1006,12 @@ var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0;
 function tick(ts){
   if (MOBILE && ts && ts - lastTick < 33){ requestAnimationFrame(tick); return; }
   if (ts) lastTick = ts;
-  gx += (mx - gx) * .14; gy += (my - gy) * .14;
-  glowEl.style.transform = "translate(" + gx + "px," + gy + "px)";
-  fx += (mx - fx) * .18; fy += (my - fy) * .18;
-  fl.style.left = fx + "px"; fl.style.top = fy + "px";
+  if (!MOBILE){ /* cursor glow/floating preview are hidden on phones: skip their per-frame work */
+    gx += (mx - gx) * .14; gy += (my - gy) * .14;
+    glowEl.style.transform = "translate(" + gx + "px," + gy + "px)";
+    fx += (mx - fx) * .18; fy += (my - fy) * .18;
+    fl.style.left = fx + "px"; fl.style.top = fy + "px";
+  }
   var doc = document.documentElement;
   var maxScroll = doc.scrollHeight - innerHeight;
   barEl.style.width = (maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0) + "%";
