@@ -45,6 +45,7 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
     <span style="background:#f3eaff;border:1px solid #e2d4ff;border-radius:12px;padding:8px 14px;font-weight:900;color:#5f259f">PhonePe</span>
     <span style="background:#eaf7ee;border:1px solid #cdeeda;border-radius:12px;padding:8px 14px;font-weight:900;color:#0a7a42">UPI</span>
   </div>
+  <p id="paynote" style="display:none;margin-top:20px;background:#fff8e6;border:1px solid #ffe1a8;border-radius:16px;padding:16px;line-height:1.6;font-weight:600"></p>
 </div>
 <script>
 var cart = [];
@@ -69,9 +70,14 @@ function render(){
   order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x + " website"; }).join("\n") + "\nTotal: \u20B9" + target);
   order.style.display = "inline-block";
   var pay = document.getElementById("paynow");
-  pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + target + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order");
+  pay.href = "payment.html";
   pay.style.display = "inline-block";
   document.getElementById("paylogos").style.display = "flex";
+  var oid = localStorage.getItem("shinOrderId");
+  if (!oid){ oid = "SCM" + Date.now().toString().slice(-8); localStorage.setItem("shinOrderId", oid); }
+  var note = document.getElementById("paynote");
+  note.innerHTML = "Note: After payment, send your Order ID <b>" + oid + "</b> and the payment screenshot on WhatsApp. My WhatsApp number: <b>+44 7466 299851</b>. After that, your ordered topic will be made.";
+  note.style.display = "block";
   document.querySelectorAll("[data-remove]").forEach(function(b){
     b.addEventListener("click", function(){
       cart.splice(+b.dataset.remove, 1);

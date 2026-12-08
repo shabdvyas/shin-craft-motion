@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment — Shin Craft Motion</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#e3f5ff,#fff);color:#0a2540;min-height:100vh;padding:32px 6vw;overflow-x:hidden}
+a{color:#0b6bcb;font-weight:800;text-decoration:none}
+.blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-60px) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin:18px 0;animation:rise .8s ease both}
+#box{max-width:760px;background:#fff;border:1px solid #cfe9fb;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(41,168,255,.18);animation:rise .8s .15s ease both;position:relative;z-index:1}
+#items{list-style:none}
+#items li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #e3f0fa;font-weight:700;animation:rise .6s ease both}
+#total{margin-top:18px;font-weight:900;font-size:1.3rem}
+#paynow{display:none;margin-top:22px;background:#0b6bcb;color:#fff;border-radius:30px;padding:16px 34px;font-weight:900;font-size:1.1rem;animation:pulse 1.6s ease-in-out infinite;box-shadow:0 12px 32px rgba(11,107,203,.4)}
+#paylogos{display:none;margin-top:22px;gap:10px;flex-wrap:wrap;align-items:center}
+#paylogos span{border-radius:12px;padding:8px 14px;font-weight:900}
+#note{display:none;margin-top:20px;background:#fff8e6;border:1px solid #ffe1a8;border-radius:16px;padding:16px;line-height:1.6;font-weight:600}
+</style>
+</head>
+<body>
+<div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
+<div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>
+<a href="cart.html">&larr; Back to Cart</a>
+<h1>Payment</h1>
+<div id="box">
+  <ul id="items"></ul>
+  <p id="total"></p>
+  <a id="paynow" href="#">Pay Now</a>
+  <div id="paylogos">
+    <span style="font-weight:800;color:#5b7a94">Pay with:</span>
+    <span style="background:#e8f4ff;border:1px solid #cfe9fb;color:#002e6e">Paytm</span>
+    <span style="background:#fff;border:1px solid #e0e0e0"><span style="color:#4285f4;padding:0">G</span> <span style="color:#5f6368;padding:0">Pay</span></span>
+    <span style="background:#f3eaff;border:1px solid #e2d4ff;color:#5f259f">PhonePe</span>
+    <span style="background:#eaf7ee;border:1px solid #cdeeda;color:#0a7a42">UPI</span>
+  </div>
+  <p id="note"></p>
+</div>
+<script>
+var cart = [];
+try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
+var box = document.getElementById("items"), total = document.getElementById("total"), pay = document.getElementById("paynow");
+if (!cart.length){
+  box.innerHTML = "<li>Your cart is empty. Go back and add a website type first.</li>";
+} else {
+  box.innerHTML = cart.map(function(item, i){
+    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item + " website</span><span>\u20B9160</span></li>";
+  }).join("");
+  var amount = cart.length * 160;
+  total.textContent = "Total: \u20B9" + amount;
+  pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + amount + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order");
+  pay.style.display = "inline-block";
+  document.getElementById("paylogos").style.display = "flex";
+  var oid = localStorage.getItem("shinOrderId");
+  if (!oid){ oid = "SCM" + Date.now().toString().slice(-8); localStorage.setItem("shinOrderId", oid); }
+  var note = document.getElementById("note");
+  note.innerHTML = "Note: After payment, send your Order ID <b>" + oid + "</b> and the payment screenshot on WhatsApp. My WhatsApp number: <b>+44 7466 299851</b>. After that, your ordered topic will be made.";
+  note.style.display = "block";
+}
+</script>
+</body>
+</html>
