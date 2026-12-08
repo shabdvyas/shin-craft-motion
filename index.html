@@ -733,14 +733,26 @@ function msg(t, c){
   log.appendChild(m); log.scrollTop = log.scrollHeight;
 }
 function bot(t){ setTimeout(function(){ msg(t, "bot"); }, 350); }
-msg("Hey! \uD83D\uDC4B I'm Shabd's assistant. Let's get your website started.", "bot");
+msg("Hey! \uD83D\uDC4B I'm Dustin, Shabd's AI assistant. Ask me anything, or let's start your website.", "bot");
 bot("Scroll up & pick a website type (or tell me later). What's your name?");
+function aiHelp(v){
+  var q = v.toLowerCase();
+  if (/(price|cost|charge|plan|rupee|₹)/.test(q)) return "Plans: \u20B9399/month for 4 websites, or \u20B9160 per website. Video editing is \u20B91,500.";
+  if (/(service|what do you|kya ban|website type|types)/.test(q)) return "We make Business, Portfolio, Fan Club, Shop and Gaming websites — scroll-animated and professional.";
+  if (/(order|buy|book|start)/.test(q)) return "To order, just tell me your name here. I'll open WhatsApp with your order ready to send.";
+  if (/(whatsapp|contact|phone|number)/.test(q)) return "Orders open on WhatsApp automatically at the end of this chat.";
+  if (/(time|long|delivery|deadline|days)/.test(q)) return "Timing depends on your website. Add your deadline in the order and Shabd will confirm on WhatsApp.";
+  if (/(hello|hi|hey|help)/.test(q)) return "Hi! Ask me about price, website types or ordering — or tell me your name to start.";
+  return null;
+}
 step = 1;
 
 $("#cf").addEventListener("submit", async function(e){
   e.preventDefault();
   var v = $("#ci").value.trim(); if (!v) return;
   $("#ci").value = ""; msg(v, "me");
+  var help = aiHelp(v);
+  if (help && step < 3){ bot(help); return; }
   if (step === 1){
     d.name = v; step = 2;
     bot("Nice to meet you, " + v + "! What's your email so Shabd can reply?");
