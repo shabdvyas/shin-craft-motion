@@ -37,6 +37,7 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
   <ul id="items"></ul>
   <p id="total"></p>
   <a id="order" href="#" target="_blank" rel="noopener">Checkout on WhatsApp</a>
+  <a id="paynow" href="#" style="display:none;margin-top:22px;margin-left:12px;background:#0b6bcb;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900;font-size:1.05rem">Pay Now</a>
 </div>
 <script>
 var cart = [];
@@ -45,7 +46,7 @@ function render(){
   var box = document.getElementById("items"), total = document.getElementById("total"), order = document.getElementById("order");
   if (!cart.length){
     box.innerHTML = "<li>Your cart is empty. Go back and tap Add to Cart on any website type.</li>";
-    total.textContent = ""; order.style.display = "none"; return;
+    total.textContent = ""; order.style.display = "none"; document.getElementById("paynow").style.display = "none"; return;
   }
   box.innerHTML = cart.map(function(item, i){
     return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item + " website — \u20B9160</span><button data-remove=\"" + i + "\">Remove</button></li>";
@@ -60,6 +61,9 @@ function render(){
   requestAnimationFrame(count);
   order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x + " website"; }).join("\n") + "\nTotal: \u20B9" + target);
   order.style.display = "inline-block";
+  var pay = document.getElementById("paynow");
+  pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + target + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order");
+  pay.style.display = "inline-block";
   document.querySelectorAll("[data-remove]").forEach(function(b){
     b.addEventListener("click", function(){
       cart.splice(+b.dataset.remove, 1);
