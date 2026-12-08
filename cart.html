@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Shin Craft Motion</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#e3f5ff,#fff);color:#0a2540;min-height:100vh;padding:32px 6vw;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(-60px) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+h1{animation:rise .8s ease both}
+#box{animation:rise .8s .15s ease both;position:relative;z-index:1}
+#items li{animation:rise .6s ease both}
+a{color:#0b6bcb;font-weight:800;text-decoration:none}
+h1{font-size:clamp(2.4rem,8vw,5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin:24px 0}
+#box{max-width:760px;background:#fff;border:1px solid #cfe9fb;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(41,168,255,.18)}
+#items{list-style:none}
+#items li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #e3f0fa;font-weight:700;font-size:1.05rem}
+#items button{background:none;border:0;color:#d33;font-weight:800;cursor:pointer;font-size:1rem}
+#total{margin-top:18px;font-weight:900;font-size:1.2rem}
+#order{display:none;margin-top:22px;background:#25d366;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900;font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
+<div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>
+<a href="index.html">&larr; Back to Shin Craft Motion</a>
+<h1>Your Cart</h1>
+<div id="box">
+  <ul id="items"></ul>
+  <p id="total"></p>
+  <a id="order" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+</div>
+<script>
+var cart = [];
+try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
+function render(){
+  var box = document.getElementById("items"), total = document.getElementById("total"), order = document.getElementById("order");
+  if (!cart.length){
+    box.innerHTML = "<li>Your cart is empty. Go back and tap Add to Cart on any website type.</li>";
+    total.textContent = ""; order.style.display = "none"; return;
+  }
+  box.innerHTML = cart.map(function(item, i){
+    return "<li><span>" + item + " website — \u20B9160</span><button data-remove=\"" + i + "\">Remove</button></li>";
+  }).join("");
+  total.textContent = "Total: \u20B9" + (cart.length * 160);
+  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x + " website"; }).join("\n") + "\nTotal: \u20B9" + (cart.length * 160));
+  order.style.display = "inline-block";
+  document.querySelectorAll("[data-remove]").forEach(function(b){
+    b.addEventListener("click", function(){
+      cart.splice(+b.dataset.remove, 1);
+      localStorage.setItem("shinCart", JSON.stringify(cart));
+      render();
+    });
+  });
+}
+render();
+</script>
+</body>
+</html>

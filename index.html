@@ -221,7 +221,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 
 <nav>
   <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="lp" points="50,8 92,92 8,92"/></svg>SHIN CRAFT MOTION</div>
-  <div><a href="#works">Works</a><a href="#edits">Edits</a><a href="#services">Plans</a><a href="#types">Types</a><a class="keep" href="#chat">Chat</a></div>
+  <div><a href="#works">Works</a><a href="#edits">Edits</a><a href="#services">Plans</a><a href="#types">Types</a><a href="cart.html">Cart</a><a class="keep" href="#chat">Chat</a></div>
 </nav>
 
 <!-- side floating video boxes (filled by JS: real video if VIDEOS has a URL, else animated canvas demo) -->
@@ -655,6 +655,7 @@ $$(".opt").forEach(function(o){
   o.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(o); } });
 });
 var cart = [];
+try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
 function renderCart(){
   var box = $("#cartitems"), total = $("#carttotal"), order = $("#cartorder");
   if (!cart.length){
@@ -675,8 +676,9 @@ $$("[data-add]").forEach(function(b){
   b.addEventListener("click", function(e){
     e.stopPropagation();
     if (cart.indexOf(b.dataset.add) === -1) cart.push(b.dataset.add);
+    localStorage.setItem("shinCart", JSON.stringify(cart));
     renderCart();
-    $("#cart").scrollIntoView({behavior:"smooth"});
+    location.href = "cart.html";
   });
 });
 renderCart();
