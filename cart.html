@@ -7,31 +7,36 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#e3f5ff,#fff);color:#0a2540;min-height:100vh;padding:32px 6vw;overflow-x:hidden}
-.blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
-@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(-60px) scale(1.15)}}
-@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
-h1{animation:rise .8s ease both}
-#box{animation:rise .8s .15s ease both;position:relative;z-index:1}
-#items li{animation:rise .6s ease both}
 a{color:#0b6bcb;font-weight:800;text-decoration:none}
-h1{font-size:clamp(2.4rem,8vw,5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin:24px 0}
-#box{max-width:760px;background:#fff;border:1px solid #cfe9fb;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(41,168,255,.18)}
+.blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
+.tri{position:fixed;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:46px solid rgba(41,168,255,.35);pointer-events:none;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-60px) rotate(14deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #cfe9fb;padding:12px 0;margin:24px -6vw;background:#e3f4ff;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#0b6bcb}
+.marquee span{display:inline-block;animation:marq 18s linear infinite}
+h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin:18px 0;animation:rise .8s ease both}
+#box{max-width:760px;background:#fff;border:1px solid #cfe9fb;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(41,168,255,.18);animation:rise .8s .15s ease both;position:relative;z-index:1}
 #items{list-style:none}
-#items li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #e3f0fa;font-weight:700;font-size:1.05rem}
+#items li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #e3f0fa;font-weight:700;font-size:1.05rem;animation:rise .6s ease both}
 #items button{background:none;border:0;color:#d33;font-weight:800;cursor:pointer;font-size:1rem}
-#total{margin-top:18px;font-weight:900;font-size:1.2rem}
-#order{display:none;margin-top:22px;background:#25d366;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900;font-size:1.05rem}
+#total{margin-top:18px;font-weight:900;font-size:1.3rem}
+#order{display:none;margin-top:22px;background:#25d366;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900;font-size:1.05rem;animation:pulse 1.6s ease-in-out infinite;box-shadow:0 12px 32px rgba(37,211,102,.45)}
 </style>
 </head>
 <body>
 <div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
 <div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>
-<a href="index.html">&larr; Back to Shin Craft Motion</a>
+<div class="tri" style="top:16vh;right:10vw"></div>
+<div class="tri" style="top:60vh;left:6vw;animation-delay:1.5s"></div>
+<a href="index.html">&larr; Back to Home</a>
 <h1>Your Cart</h1>
+<div class="marquee"><span>Shin Craft Motion &middot; Order on WhatsApp &middot; Shin Craft Motion &middot; Order on WhatsApp &middot; Shin Craft Motion &middot; Order on WhatsApp &middot; Shin Craft Motion &middot; Order on WhatsApp &middot;&nbsp;</span></div>
 <div id="box">
   <ul id="items"></ul>
   <p id="total"></p>
-  <a id="order" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+  <a id="order" href="#" target="_blank" rel="noopener">Checkout on WhatsApp</a>
 </div>
 <script>
 var cart = [];
@@ -43,10 +48,17 @@ function render(){
     total.textContent = ""; order.style.display = "none"; return;
   }
   box.innerHTML = cart.map(function(item, i){
-    return "<li><span>" + item + " website — \u20B9160</span><button data-remove=\"" + i + "\">Remove</button></li>";
+    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item + " website — \u20B9160</span><button data-remove=\"" + i + "\">Remove</button></li>";
   }).join("");
-  total.textContent = "Total: \u20B9" + (cart.length * 160);
-  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x + " website"; }).join("\n") + "\nTotal: \u20B9" + (cart.length * 160));
+  var target = cart.length * 160, start = null;
+  function count(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / 700, 1);
+    total.textContent = "Total: \u20B9" + Math.round(target * p);
+    if (p < 1) requestAnimationFrame(count);
+  }
+  requestAnimationFrame(count);
+  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x + " website"; }).join("\n") + "\nTotal: \u20B9" + target);
   order.style.display = "inline-block";
   document.querySelectorAll("[data-remove]").forEach(function(b){
     b.addEventListener("click", function(){
