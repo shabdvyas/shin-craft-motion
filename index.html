@@ -31,26 +31,36 @@ section:hover::after{opacity:1}
 main{opacity:0}
 main.go{opacity:1;animation:mr 1.3s cubic-bezier(.2,.8,.2,1)}
 @keyframes mr{from{opacity:0;transform:scale(.94) translateY(30px)}}
-#intro{position:fixed;inset:0;z-index:200;overflow:hidden;background:linear-gradient(#0a2f6b,#29a8ff 55%,#dff3ff);transition:opacity .7s}
+#intro{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(143,216,255,.55) 26%,transparent 55%),linear-gradient(#041a45,#0b4fa8 38%,#29a8ff 68%,#dff3ff);transition:opacity .7s}
+#intro::after{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 45%,transparent 0 7deg,rgba(255,255,255,.14) 7deg 8deg,transparent 8deg 16deg);animation:rays 7s linear infinite;pointer-events:none}
+@keyframes rays{to{transform:rotate(360deg)}}
+#burst{position:absolute;left:50%;top:46%;width:24vmin;height:24vmin;margin:-12vmin;border-radius:50%;border:1.2vmin solid rgba(255,255,255,.95);box-shadow:0 0 60px #fff,0 0 140px #29a8ff,inset 0 0 60px rgba(255,255,255,.8);opacity:0;pointer-events:none;z-index:3}
+#intro.s2 #burst{animation:burst .95s cubic-bezier(.1,.8,.2,1) forwards}
+@keyframes burst{0%{opacity:1;transform:scale(.25)}70%{opacity:.9}100%{opacity:0;transform:scale(5.2)}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+#intro.s2 #flash{animation:flash .55s ease-out forwards}
+@keyframes flash{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
 #intro.end{opacity:0;pointer-events:none}
-.cl{position:absolute;left:var(--x);top:0;width:var(--w);height:calc(var(--w)*.45);border-radius:50%;background:radial-gradient(#fff,rgba(255,255,255,.55) 55%,transparent 72%);filter:blur(6px);transform:translateY(110vh);animation:rise var(--t) linear var(--d) infinite}
-@keyframes rise{to{transform:translateY(-60vh) scale(1.5)}}
-.st{position:absolute;top:0;width:2px;height:16vh;background:linear-gradient(transparent,rgba(255,255,255,.85));left:var(--x);transform:translateY(110vh);animation:rise2 .5s linear var(--d) infinite}
+.cl{position:absolute;left:var(--x);top:0;width:var(--w);height:calc(var(--w)*.5);border-radius:50%;background:radial-gradient(#fff,rgba(255,255,255,.72) 48%,transparent 72%);filter:blur(4px) drop-shadow(0 18px 34px rgba(255,255,255,.65));transform:translateY(115vh);animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{to{transform:translateY(-70vh) scale(1.9)}}
+.st{position:absolute;top:0;width:3px;height:26vh;border-radius:4px;background:linear-gradient(transparent,#fff,transparent);box-shadow:0 0 14px #fff;left:var(--x);transform:translateY(115vh);animation:rise2 .38s linear var(--d) infinite}
 @keyframes rise2{to{transform:translateY(-30vh)}}
 #intro.s2 .cl,#intro.s2 .st{opacity:0;transition:opacity 1s}
 .hud{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:4vw;color:#fff;font-weight:900;letter-spacing:.2em;font-size:.75rem;text-shadow:0 2px 10px rgba(0,0,0,.4);z-index:5}
 #skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:4vw;z-index:6;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.7);border-radius:30px;padding:10px 18px;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.15em;backdrop-filter:blur(6px);min-height:40px}
-#fallt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(2rem,9vw,7rem);font-weight:900;line-height:.9;color:#fff;letter-spacing:-.04em;text-transform:uppercase;text-shadow:0 10px 50px rgba(11,107,203,.6);transition:opacity .8s,transform 1.2s}
-#intro.s2 #fallt{opacity:0;transform:scale(1.4)}
-#scene{position:absolute;inset:0;transform:translateY(105%);transition:transform 1.5s cubic-bezier(.15,.8,.2,1)}
-#intro.s2 #scene{transform:none}
+#fallt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(2.8rem,13vw,10rem);font-weight:900;line-height:.86;color:#fff;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 0 24px rgba(255,255,255,.95),0 0 70px #29a8ff,0 18px 70px rgba(4,26,69,.85);z-index:2;animation:fallDrop 2.25s cubic-bezier(.15,.9,.25,1) both;transition:opacity .55s}
+@keyframes fallDrop{0%{opacity:0;transform:translateY(-72vh) scale(.55) rotate(-5deg);filter:blur(18px)}45%{opacity:1;filter:blur(2px)}68%{transform:translateY(3vh) scale(1.14) rotate(1.5deg)}82%{transform:translateY(-1.5vh) scale(.98)}100%{opacity:1;transform:none;filter:none}}
+#intro.s2 #fallt{opacity:0;animation:none;transform:scale(2.1);filter:blur(10px)}
+#scene{position:absolute;inset:0;transform:translateY(112%) scale(1.06);transition:transform 1.35s cubic-bezier(.12,.9,.18,1)}
+#intro.s2 #scene{transform:none;animation:impact .65s ease-out .95s}
+@keyframes impact{0%,100%{transform:none}20%{transform:translate(-10px,7px) rotate(-.5deg)}42%{transform:translate(9px,-6px) rotate(.45deg)}64%{transform:translate(-6px,3px)}82%{transform:translate(3px,-2px)}}
 .stage{position:absolute;left:50%;top:50%;width:90em;height:56em;margin:-28em 0 0 -45em;font-size:min(1.05vw,1.7vh);transition:transform 1.7s cubic-bezier(.65,0,.25,1)}
 .stage>*{position:absolute}
 .gr{left:-60em;right:-60em;top:46em;height:40em;background:#0a2540}
 .bd{bottom:10em;background:#8fd8ff;border-radius:.6em .6em 0 0;opacity:.85}
 .shop{left:10em;top:6em;width:70em;height:44em;background:linear-gradient(#123a6b,#0a2540);border-radius:1.2em;box-shadow:0 0 6em rgba(41,168,255,.5)}
-.sign{left:17em;top:-1em;width:56em;height:8em;display:grid;place-items:center;background:#fff;border:.5em solid #29a8ff;border-radius:1em;font-weight:900;font-size:4em;color:#0b6bcb;letter-spacing:-.02em;box-shadow:0 0 5em #29a8ff,0 0 12em rgba(41,168,255,.7);animation:fk 1.2s infinite alternate}
-@keyframes fk{50%{box-shadow:0 0 2em #29a8ff}}
+.sign{left:17em;top:-1em;width:56em;height:8em;display:grid;place-items:center;background:#fff;border:.5em solid #29a8ff;border-radius:1em;font-weight:900;font-size:4em;color:#0b6bcb;letter-spacing:-.02em;box-shadow:0 0 6em #fff,0 0 10em #29a8ff,0 0 20em rgba(41,168,255,.95);animation:fk .75s infinite alternate}
+@keyframes fk{50%{box-shadow:0 0 3em #fff,0 0 6em #29a8ff,0 0 12em rgba(41,168,255,.7);transform:scale(1.025)}}
 .win{left:15em;top:10em;width:60em;height:34em;background:linear-gradient(#e3f5ff,#bfe8ff);border:.8em solid #29a8ff;border-radius:1em}
 .stand{left:42em;top:37em;width:6em;height:1.5em;background:#456}
 .desk{left:20em;top:38em;width:50em;height:3em;background:#0a2540;border-radius:.5em}
@@ -209,7 +219,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 
 <div id="intro">
   <div class="hud">&#9679; 4K &middot; FALLING FROM THE CLOUDS</div><button id="skip" type="button">SKIP &#8250;</button>
-  <div id="clouds"></div><div id="fallt">Shin Craft<br>Motion</div>
+  <div id="clouds"></div><div id="burst"></div><div id="flash"></div><div id="fallt">Shin Craft<br>Motion</div>
   <div id="scene"><div class="stage" id="stage">
     <i class="gr"></i><i class="bd" style="left:-14em;width:18em;height:36em"></i><i class="bd" style="left:84em;width:16em;height:30em"></i><i class="bd" style="left:-2em;width:10em;height:26em"></i>
     <div class="shop"></div><div class="sign">SHIN CRAFT MOTION</div><div class="win"></div>
@@ -322,10 +332,10 @@ function grad(i){ return "linear-gradient(135deg," + G[i % G.length] + ")"; }
 /* ================= intro: clouds fall -> shop -> PC screen -> website ================= */
 var I = $("#intro");
 var cloudHTML = "";
-for (var ci = 0; ci < 16; ci++){
-  cloudHTML += '<i class="cl" style="--x:' + ((ci * 61) % 100 - 8) + '%;--w:' + (140 + (ci * 47) % 220) + 'px;--t:' + (1.1 + (ci % 5) * .35).toFixed(2) + 's;--d:-' + (ci * .23).toFixed(2) + 's"></i>';
+for (var ci = 0; ci < 26; ci++){
+  cloudHTML += '<i class="cl" style="--x:' + ((ci * 61) % 112 - 10) + '%;--w:' + (190 + (ci * 53) % 330) + 'px;--t:' + (.75 + (ci % 5) * .24).toFixed(2) + 's;--d:-' + (ci * .17).toFixed(2) + 's"></i>';
 }
-for (var si2 = 0; si2 < 14; si2++){
+for (var si2 = 0; si2 < 26; si2++){
   cloudHTML += '<i class="st" style="--x:' + ((si2 * 7.3) % 100) + '%;--d:-' + (si2 * .11).toFixed(2) + 's"></i>';
 }
 $("#clouds").innerHTML = cloudHTML;
