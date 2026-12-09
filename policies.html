@@ -450,9 +450,41 @@ footer{padding-bottom:128px!important}
  .card{width:calc(100vw - 36px)!important}
  .hs .pin{padding-left:18px!important;padding-right:18px!important}
 }
+</style><style id="search-icon-header-2026-12-09">
+/* Header search: icon only; box opens on click. Saves header space. */
+.brandbar .sitesearch{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+.brandbar .sitesearch.open{flex:1 1 340px;min-width:min(340px,100%)}
+.brandbar .searchtoggle{flex:0 0 auto;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.brandbar .searchtoggle svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.brandbar .searchtoggle:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.brandbar .searchbox{display:none;flex:1;min-width:0}
+.brandbar .sitesearch.open .searchbox{display:flex}
+@media(max-width:900px){
+ nav{gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+ .navtop{gap:4px}
+ .navlinks a{padding:6px 2px}
+ .brandbar{flex-wrap:nowrap;gap:8px;min-height:40px}
+ .brandbar .sitesearch.open{flex:1 1 auto;min-width:0}
+ .brandbar .searchtoggle{width:40px;height:40px}
+ .brandbar select{flex:1 1 auto;min-width:0;max-width:none;height:40px;padding:8px 10px}
+ .brandbar:has(.sitesearch.open) select{display:none}
+ .brandbar .searchbox input[type=search]{padding:9px 12px}
+ .brandbar .searchbox button{padding:9px 14px}
+ /* header is ~140px now: don't leave a big empty gap under it.
+    Breadcrumb (150px top) + pagehero were stacking to 365px. */
+ .hero{padding-top:176px!important}
+ .pagehero{padding-top:20px!important}
+ section{scroll-margin-top:165px}
+ /* product page header: one scrollable link row, no wrap */
+ nav.top{gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+ nav.top .logo{white-space:nowrap}
+ nav.top .links{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ nav.top .links::-webkit-scrollbar{display:none}
+ nav.top .links a{padding:7px 8px}
+}
 </style></head><body>
 <nav><div class="navtop"><a class="logo" href="index.html" style="margin:0;text-transform:none;letter-spacing:-.02em"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="lp" points="50,8 92,92 8,92"/></svg>SHIN CRAFT MOTION</a><div class="navlinks"><a class="" href="index.html">Home</a><a class="" href="services.html">Services</a><a class="" href="portfolio.html">Portfolio</a><a class="" href="pricing.html">Plans</a><a class="" href="shop.html">Shop</a><a class="" href="about.html">About</a><a class="" href="policies.html">Policies</a><a class="" href="tracking.html">Track Order</a><a class="" href="cart.html">Cart</a><a class="keep" href="index.html#chat">Chat</a></div></div>
-<div class="brandbar"><form class="sitesearch" role="search"><input type="search" name="q" placeholder="Search services &amp; shop items…" aria-label="Search Shin Craft Motion"><button type="submit">Search</button></form>
+<div class="brandbar"><form class="sitesearch" role="search"><button type="button" class="searchtoggle" aria-label="Open search" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button><span class="searchbox"><input type="search" name="q" placeholder="Search services &amp; shop items…" aria-label="Search Shin Craft Motion"><button type="submit">Search</button></span></form>
 <select class="catmenu" aria-label="Categories"><option value="">Categories</option><option value="services.html">Video Editing</option><option value="services.html#types">Website Types</option><option value="shop.html">Shop Items</option><option value="pricing.html">Plans &amp; Prices</option><option value="portfolio.html">Selected Works</option><option value="about.html">About &amp; Help</option><option value="policies.html">Policies</option></select>
 <a href="shop.html#wishlist">♡ Wishlist</a><a href="tracking.html">Track Order</a></div></nav>
 <main><section class="pagehero"><small style="color:var(--mut);letter-spacing:.3em;text-transform:uppercase;font-weight:700">Shin Craft Motion</small><h1 class="rv"><span class="ln"><span>Policies</span></span></h1><p>Privacy, terms, refunds, revisions and delivery — in clear words.</p></section>

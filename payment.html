@@ -124,7 +124,39 @@ footer{padding-bottom:128px!important}
  .card{width:calc(100vw - 36px)!important}
  .hs .pin{padding-left:18px!important;padding-right:18px!important}
 }
-</style></head>
+</style><style id="search-icon-header-2026-12-09">
+/* Header search: icon only; box opens on click. Saves header space. */
+.brandbar .sitesearch{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+.brandbar .sitesearch.open{flex:1 1 340px;min-width:min(340px,100%)}
+.brandbar .searchtoggle{flex:0 0 auto;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.brandbar .searchtoggle svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.brandbar .searchtoggle:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.brandbar .searchbox{display:none;flex:1;min-width:0}
+.brandbar .sitesearch.open .searchbox{display:flex}
+@media(max-width:900px){
+ nav{gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+ .navtop{gap:4px}
+ .navlinks a{padding:6px 2px}
+ .brandbar{flex-wrap:nowrap;gap:8px;min-height:40px}
+ .brandbar .sitesearch.open{flex:1 1 auto;min-width:0}
+ .brandbar .searchtoggle{width:40px;height:40px}
+ .brandbar select{flex:1 1 auto;min-width:0;max-width:none;height:40px;padding:8px 10px}
+ .brandbar:has(.sitesearch.open) select{display:none}
+ .brandbar .searchbox input[type=search]{padding:9px 12px}
+ .brandbar .searchbox button{padding:9px 14px}
+ /* header is ~140px now: don't leave a big empty gap under it.
+    Breadcrumb (150px top) + pagehero were stacking to 365px. */
+ .hero{padding-top:176px!important}
+ .pagehero{padding-top:20px!important}
+ section{scroll-margin-top:165px}
+ /* product page header: one scrollable link row, no wrap */
+ nav.top{gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+ nav.top .logo{white-space:nowrap}
+ nav.top .links{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ nav.top .links::-webkit-scrollbar{display:none}
+ nav.top .links a{padding:7px 8px}
+}
+</style><style id="search-icon-header-page">@media(max-width:900px){body{padding:20px 18px 190px}}</style></head>
 <body>
 <div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
 <div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>

@@ -123,3 +123,25 @@ if(page!=="index.html"){
 badge();window.addEventListener("storage",badge);
 document.addEventListener("click",function(){setTimeout(badge,350)});
 })();
+
+/* Header search icon toggle: box only when icon clicked */
+(function(){
+"use strict";
+document.querySelectorAll(".sitesearch").forEach(function(f){
+ var btn=f.querySelector(".searchtoggle"), inp=f.querySelector('input[type="search"]');
+ if(!btn||!inp)return;
+ function set(open){
+  f.classList.toggle("open",open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.setAttribute("aria-label",open?"Close search":"Open search");
+  if(open)inp.focus();
+ }
+ btn.addEventListener("click",function(){set(!f.classList.contains("open"));});
+ f.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&f.classList.contains("open")){set(false);btn.focus();}
+ });
+ document.addEventListener("click",function(e){
+  if(f.classList.contains("open")&&!f.contains(e.target))set(false);
+ });
+});
+})();
