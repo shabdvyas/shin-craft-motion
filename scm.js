@@ -147,31 +147,23 @@ document.querySelectorAll(".sitesearch").forEach(function(f){
 })();
 
 /* Phone conveniences (mobile only): big tap targets, easy menu,
-   sticky WhatsApp + Cart bar, big text/prices, prominent UPI pay.
+   big text/prices, prominent UPI pay.
    Desktop, colours, prices, WhatsApp number and UPI ID unchanged. */
 (function(){
 "use strict";
-if(document.getElementById("scm-phonebar"))return;
 var style=document.createElement("style");
 style.id="phone-conveniences-2026-12-09";
 style.textContent=[
 "#scm-phonebar{display:none}",
 "@media(max-width:900px){",
-" body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}",
-" footer{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}",
-" /* sticky bottom order bar, clear of page content via body padding */",
-" #scm-phonebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:940;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(244,250,255,.96);border-top:1px solid #cfe9fb;box-shadow:0 -10px 30px rgba(11,107,203,.18);font-family:Helvetica,Arial,sans-serif}",
-" #scm-phonebar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:11px 10px;border-radius:999px;font-size:1rem;font-weight:900;text-decoration:none;text-align:center}",
-" #scm-phonebar .scm-pb-wa{background:#25d366;color:#fff}",
-" #scm-phonebar .scm-pb-cart{background:#0b6bcb;color:#fff}",
-" #scm-phonebar .scm-pb-count{background:#fff;color:#0b6bcb;border-radius:999px;padding:2px 9px;font-size:.85rem;line-height:1.3}",
-" /* floating helpers sit above the bar, never under it */",
-" #wa{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}",
-" .scm-dustin-fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;min-height:52px}",
-" .scm-dustin-box{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important;max-height:min(540px,62vh)!important}",
-" .scm-top-btn{bottom:calc(156px + env(safe-area-inset-bottom,0px))!important;width:48px!important;height:48px!important}",
-" #scm-cmpbar{bottom:calc(156px + env(safe-area-inset-bottom,0px))!important}",
-" #scm-toast{bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}",
+" body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}",
+" footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}",
+" /* no sticky WhatsApp/Cart bar or floating WhatsApp logo in front on phone */",
+" #scm-phonebar,#wa,.scm-top-btn{display:none!important}",
+" .scm-dustin-fab{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;min-height:52px}",
+" .scm-dustin-box{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;max-height:min(540px,68vh)!important}",
+" #scm-cmpbar{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}",
+" #scm-toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}",
 " /* big tap targets: every button/control at least 48px tall */",
 " button,.btn,.addcart,summary{min-height:48px!important}",
 " button,.btn{display:inline-flex;align-items:center;justify-content:center}",
@@ -205,7 +197,7 @@ style.textContent=[
 "}"
 ].join("\n");
 document.head.appendChild(style);
-/* tag floating helpers so the mobile CSS can lift them above the bar */
+/* tag Dustin chat so mobile CSS can position it clear of content */
 document.querySelectorAll("button").forEach(function(b){
  if(b.textContent.indexOf("Dustin")>-1)b.classList.add("scm-dustin-fab");
  if(b.textContent.trim()==="↑")b.classList.add("scm-top-btn");
@@ -213,26 +205,6 @@ document.querySelectorAll("button").forEach(function(b){
 document.querySelectorAll('[role="dialog"]').forEach(function(d){
  if((d.getAttribute("aria-label")||"").indexOf("Dustin")>-1)d.classList.add("scm-dustin-box");
 });
-/* sticky bottom bar: Order on WhatsApp + Cart (same number as site) */
-var bar=document.createElement("nav");
-bar.id="scm-phonebar";
-bar.setAttribute("aria-label","Quick order");
-bar.innerHTML='<a class="scm-pb-wa" href="https://wa.me/447466299851?text=Hi%20Shabd!%20I%20want%20to%20order%20from%20Shin%20Craft%20Motion." target="_blank" rel="noopener">Order on WhatsApp</a>'+
- '<a class="scm-pb-cart" href="cart.html">Cart <span class="scm-pb-count" aria-label="items in cart">0</span></a>';
-document.body.appendChild(bar);
-var countEl=bar.querySelector(".scm-pb-count");
-function updateCount(){
- var n=0;
- try{
-  var cart=JSON.parse(localStorage.getItem("shinCart")||"[]");
-  if(Array.isArray(cart))n=cart.reduce(function(a,it){return a+(it&&typeof it==="object"?(+it.qty||1):1)},0);
- }catch(e){}
- countEl.textContent=n;
- countEl.style.display=n?"":"none";
-}
-updateCount();
-window.addEventListener("storage",updateCount);
-document.addEventListener("click",function(){setTimeout(updateCount,400);});
 /* prominent pay style only while the page itself shows the button
    (empty cart keeps Pay/Order hidden, exactly as before) */
 function syncPayButtons(){
