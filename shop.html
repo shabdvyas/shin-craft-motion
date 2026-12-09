@@ -334,6 +334,34 @@ footer .flinks a{margin:0;font-size:1rem}
 /* subpages: no side boxes, normal gutters, normal cursor */
 body,a,button,input,select{cursor:auto}#glow,#dot,#fl{display:none}
 .sec,.hero,footer{padding-left:6vw;padding-right:6vw}
+
+/* === animation restore + professional polish (2026-12-09) === */
+:focus-visible{outline:3px solid var(--a,#29a8ff);outline-offset:3px;border-radius:8px}
+@media(hover:hover) and (pointer:fine){
+  .svccard,.trustcard,.shopitem,.opt,.card,.tilt,.listbox{transition:scale .32s cubic-bezier(.2,.9,.3,1.4),box-shadow .32s,border-color .32s}
+  .svccard:hover,.trustcard:hover,.opt:hover{scale:1.055;box-shadow:0 28px 70px rgba(11,107,203,.32);border-color:var(--a,#29a8ff);z-index:5;position:relative}
+  .shopitem:hover{scale:1.05;box-shadow:0 28px 70px rgba(11,107,203,.32);z-index:5;position:relative}
+  .card:hover{scale:1.03;box-shadow:0 34px 80px rgba(11,107,203,.4)}
+  .works li{transition:padding .35s,color .35s,scale .3s;transform-origin:left center}
+  .works li:hover{scale:1.035}
+  .btn,.addcart,nav a,.filters button{transition:scale .25s cubic-bezier(.2,.9,.3,1.5),box-shadow .25s}
+  .btn:hover,.addcart:hover{scale:1.09;box-shadow:0 16px 36px rgba(11,107,203,.4)}
+  nav a:hover{scale:1.12;color:var(--c,#0b6bcb)}
+  .filters button:hover{scale:1.08}
+  .vb{transition:scale .3s}
+  .vb[data-k="Intro"]:hover{scale:1.14}
+  body.hov #dot{width:74px;height:74px;margin:-37px 0 0 -37px;opacity:.42}
+}
+#fl{width:350px;height:188px;margin:-94px 0 0 -175px}
+.vb{contain:none}
+.vb span{max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.hs{height:260vh}
+@media(max-width:900px){
+  .hs{height:230vh}
+  .vb{width:64px;height:42px;opacity:.94}
+  .vb.new{width:58px;height:38px}
+  .vb span{font-size:6px;padding:1px 4px;left:3px;bottom:3px}
+}
 </style></head><body>
 <nav><div class="navtop"><a class="logo" href="index.html" style="margin:0;text-transform:none;letter-spacing:-.02em"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="lp" points="50,8 92,92 8,92"/></svg>SHIN CRAFT MOTION</a><div class="navlinks"><a class="" href="index.html">Home</a><a class="" href="services.html">Services</a><a class="" href="portfolio.html">Portfolio</a><a class="" href="pricing.html">Plans</a><a class="" href="shop.html">Shop</a><a class="" href="about.html">About</a><a class="" href="policies.html">Policies</a><a class="" href="tracking.html">Track Order</a><a class="" href="cart.html">Cart</a><a class="keep" href="index.html#chat">Chat</a></div></div>
 <div class="brandbar"><form class="sitesearch" role="search"><input type="search" name="q" placeholder="Search services &amp; shop items…" aria-label="Search Shin Craft Motion"><button type="submit">Search</button></form>
@@ -341,7 +369,7 @@ body,a,button,input,select{cursor:auto}#glow,#dot,#fl{display:none}
 <a href="shop.html#wishlist">♡ Wishlist</a><a href="tracking.html">Track Order</a></div></nav>
 <main><section class="pagehero"><small style="color:var(--mut);letter-spacing:.3em;text-transform:uppercase;font-weight:700">Shin Craft Motion</small><h1 class="rv"><span class="ln"><span>Shop Items</span></span></h1><p>Add items to cart, pay by UPI at checkout, then confirm on WhatsApp.</p></section>
 <section class="sec" id="shop">
-  <h2 class="rv"><span class="ln"><span>Shop</span></span><span class="ln"><span>Items</span></span></h2>
+  
   <div class="filters"><input id="shopsearch" type="search" placeholder="Search shop items…" aria-label="Search shop items"><button class="on" data-sf="all">All</button><button data-sf="design">Design</button><button data-sf="video">Video</button><button data-sf="app">App</button><button data-sf="ai">AI</button></div>
   <div class="shopgrid" id="shopgrid"><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">🎵</div><h3><a class="plink" href="product.html?item=ai-song" style="color:inherit;text-decoration:none">AI Song</a></h3><p>Your own AI song, ready to share.</p><div class="row"><span class="price">₹80</span><button class="addcart" data-shop="AI Song" data-price="80">Add to Cart</button></div></div><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">△</div><h3><a class="plink" href="product.html?item=logo-design" style="color:inherit;text-decoration:none">Logo Design</a></h3><p>Clean logo for your brand.</p><div class="row"><span class="price">₹99</span><button class="addcart" data-shop="Logo Design" data-price="99">Add to Cart</button></div></div><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">▶️</div><h3><a class="plink" href="product.html?item=thumbnail" style="color:inherit;text-decoration:none">Thumbnail</a></h3><p>Click-worthy video thumbnail.</p><div class="row"><span class="price">₹49</span><button class="addcart" data-shop="Thumbnail" data-price="49">Add to Cart</button></div></div><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">🎬</div><h3><a class="plink" href="product.html?item=reel-edit" style="color:inherit;text-decoration:none">Reel Edit</a></h3><p>Sharp reel edit with sound.</p><div class="row"><span class="price">₹199</span><button class="addcart" data-shop="Reel Edit" data-price="199">Add to Cart</button></div></div><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">🖼️</div><h3><a class="plink" href="product.html?item=poster" style="color:inherit;text-decoration:none">Poster</a></h3><p>Bold poster design.</p><div class="row"><span class="price">₹79</span><button class="addcart" data-shop="Poster" data-price="79">Add to Cart</button></div></div><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">✦</div><h3><a class="plink" href="product.html?item=ai-image" style="color:inherit;text-decoration:none">AI Image</a></h3><p>Custom AI image artwork.</p><div class="row"><span class="price">₹59</span><button class="addcart" data-shop="AI Image" data-price="59">Add to Cart</button></div></div><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">📱</div><h3><a class="plink" href="product.html?item=app-development" style="color:inherit;text-decoration:none">App Development</a></h3><p>Premium quality app development.</p><div class="row"><span class="price">₹999</span><button class="addcart" data-shop="App Development" data-price="999">Add to Cart</button></div></div><div class="shopitem up"><div class="mini" style="display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#29a8ff,#8fd8ff)">📱</div><h3><a class="plink" href="product.html?item=app-development-basic" style="color:inherit;text-decoration:none">App Development Basic</a></h3><p>Basic quality app development.</p><div class="row"><span class="price">₹499</span><button class="addcart" data-shop="App Development Basic" data-price="499">Add to Cart</button></div></div></div>
 </section><section class="sec" id="popular"><h2 class="rv"><span class="ln"><span>Popular</span></span><span class="ln"><span>Picks</span></span></h2><div class="svcgrid">
@@ -396,7 +424,7 @@ document.querySelectorAll("[data-shop]").forEach(function(b){b.addEventListener(
   renderLists();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.05,rootMargin:"0px 0px -5% 0px"});
   document.querySelectorAll(".rv,.up").forEach(function(r){if(r.getBoundingClientRect().top<innerHeight*.95)r.classList.add("in");else r.classList.add("arm");io.observe(r);});
-  setTimeout(function(){document.querySelectorAll(".rv,.up").forEach(function(el){el.classList.add("in")})},7000);
+  setTimeout(function(){document.querySelectorAll(".rv,.up").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in")})},7000);
 })();
 </script>
 <script src="scm.js" defer></script>

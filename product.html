@@ -56,6 +56,34 @@ footer small{display:block;margin-top:18px;color:#9db9d2}
 #wa svg{width:30px;height:30px;fill:#fff}
 @media(max-width:820px){.hero{grid-template-columns:1fr;gap:24px}.btn{flex:1;text-align:center;padding:16px 14px}}
 @media(prefers-reduced-motion:reduce){.up{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* === animation restore + professional polish (2026-12-09) === */
+:focus-visible{outline:3px solid var(--a,#29a8ff);outline-offset:3px;border-radius:8px}
+@media(hover:hover) and (pointer:fine){
+  .svccard,.trustcard,.shopitem,.opt,.card,.tilt,.listbox{transition:scale .32s cubic-bezier(.2,.9,.3,1.4),box-shadow .32s,border-color .32s}
+  .svccard:hover,.trustcard:hover,.opt:hover{scale:1.055;box-shadow:0 28px 70px rgba(11,107,203,.32);border-color:var(--a,#29a8ff);z-index:5;position:relative}
+  .shopitem:hover{scale:1.05;box-shadow:0 28px 70px rgba(11,107,203,.32);z-index:5;position:relative}
+  .card:hover{scale:1.03;box-shadow:0 34px 80px rgba(11,107,203,.4)}
+  .works li{transition:padding .35s,color .35s,scale .3s;transform-origin:left center}
+  .works li:hover{scale:1.035}
+  .btn,.addcart,nav a,.filters button{transition:scale .25s cubic-bezier(.2,.9,.3,1.5),box-shadow .25s}
+  .btn:hover,.addcart:hover{scale:1.09;box-shadow:0 16px 36px rgba(11,107,203,.4)}
+  nav a:hover{scale:1.12;color:var(--c,#0b6bcb)}
+  .filters button:hover{scale:1.08}
+  .vb{transition:scale .3s}
+  .vb[data-k="Intro"]:hover{scale:1.14}
+  body.hov #dot{width:74px;height:74px;margin:-37px 0 0 -37px;opacity:.42}
+}
+#fl{width:350px;height:188px;margin:-94px 0 0 -175px}
+.vb{contain:none}
+.vb span{max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.hs{height:260vh}
+@media(max-width:900px){
+  .hs{height:230vh}
+  .vb{width:64px;height:42px;opacity:.94}
+  .vb.new{width:58px;height:38px}
+  .vb span{font-size:6px;padding:1px 4px;left:3px;bottom:3px}
+}
 </style></head><body>
 <nav class="top"><a class="logo" href="index.html">△ SHIN CRAFT MOTION</a>
 <div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Plans</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="tracking.html">Track</a><a href="cart.html">Cart</a><a href="payment.html">Checkout</a></div></nav>
@@ -192,7 +220,7 @@ function loop(ts){requestAnimationFrame(loop);if(document.hidden||!visible||cv.s
 draw(0);if(!reduced)requestAnimationFrame(loop);
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.08}):null;
 document.querySelectorAll(".up").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")});
-setTimeout(function(){document.querySelectorAll(".up").forEach(function(el){el.classList.add("in")})},3500);
+setTimeout(function(){document.querySelectorAll(".up").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in")})},3500);
 $("skel").hidden=true;$("content").hidden=false;
 })();
 </script>

@@ -334,6 +334,34 @@ footer .flinks a{margin:0;font-size:1rem}
 /* subpages: no side boxes, normal gutters, normal cursor */
 body,a,button,input,select{cursor:auto}#glow,#dot,#fl{display:none}
 .sec,.hero,footer{padding-left:6vw;padding-right:6vw}
+
+/* === animation restore + professional polish (2026-12-09) === */
+:focus-visible{outline:3px solid var(--a,#29a8ff);outline-offset:3px;border-radius:8px}
+@media(hover:hover) and (pointer:fine){
+  .svccard,.trustcard,.shopitem,.opt,.card,.tilt,.listbox{transition:scale .32s cubic-bezier(.2,.9,.3,1.4),box-shadow .32s,border-color .32s}
+  .svccard:hover,.trustcard:hover,.opt:hover{scale:1.055;box-shadow:0 28px 70px rgba(11,107,203,.32);border-color:var(--a,#29a8ff);z-index:5;position:relative}
+  .shopitem:hover{scale:1.05;box-shadow:0 28px 70px rgba(11,107,203,.32);z-index:5;position:relative}
+  .card:hover{scale:1.03;box-shadow:0 34px 80px rgba(11,107,203,.4)}
+  .works li{transition:padding .35s,color .35s,scale .3s;transform-origin:left center}
+  .works li:hover{scale:1.035}
+  .btn,.addcart,nav a,.filters button{transition:scale .25s cubic-bezier(.2,.9,.3,1.5),box-shadow .25s}
+  .btn:hover,.addcart:hover{scale:1.09;box-shadow:0 16px 36px rgba(11,107,203,.4)}
+  nav a:hover{scale:1.12;color:var(--c,#0b6bcb)}
+  .filters button:hover{scale:1.08}
+  .vb{transition:scale .3s}
+  .vb[data-k="Intro"]:hover{scale:1.14}
+  body.hov #dot{width:74px;height:74px;margin:-37px 0 0 -37px;opacity:.42}
+}
+#fl{width:350px;height:188px;margin:-94px 0 0 -175px}
+.vb{contain:none}
+.vb span{max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.hs{height:260vh}
+@media(max-width:900px){
+  .hs{height:230vh}
+  .vb{width:64px;height:42px;opacity:.94}
+  .vb.new{width:58px;height:38px}
+  .vb span{font-size:6px;padding:1px 4px;left:3px;bottom:3px}
+}
 </style></head><body>
 <nav><div class="navtop"><a class="logo" href="index.html" style="margin:0;text-transform:none;letter-spacing:-.02em"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="lp" points="50,8 92,92 8,92"/></svg>SHIN CRAFT MOTION</a><div class="navlinks"><a class="" href="index.html">Home</a><a class="" href="services.html">Services</a><a class="" href="portfolio.html">Portfolio</a><a class="" href="pricing.html">Plans</a><a class="" href="shop.html">Shop</a><a class="" href="about.html">About</a><a class="" href="policies.html">Policies</a><a class="" href="tracking.html">Track Order</a><a class="" href="cart.html">Cart</a><a class="keep" href="index.html#chat">Chat</a></div></div>
 <div class="brandbar"><form class="sitesearch" role="search"><input type="search" name="q" placeholder="Search services &amp; shop items…" aria-label="Search Shin Craft Motion"><button type="submit">Search</button></form>
@@ -383,7 +411,7 @@ i.addEventListener("input",b);b();})();
   renderLists();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.05,rootMargin:"0px 0px -5% 0px"});
   document.querySelectorAll(".rv,.up").forEach(function(r){if(r.getBoundingClientRect().top<innerHeight*.95)r.classList.add("in");else r.classList.add("arm");io.observe(r);});
-  setTimeout(function(){document.querySelectorAll(".rv,.up").forEach(function(el){el.classList.add("in")})},7000);
+  setTimeout(function(){document.querySelectorAll(".rv,.up").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in")})},7000);
 })();
 </script>
 <script src="scm.js" defer></script>

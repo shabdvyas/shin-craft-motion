@@ -346,6 +346,34 @@ html,body{overflow-x:clip}
   .hero{padding-top:24vh}.pagehero{padding-top:230px}
   section{scroll-margin-top:220px}
 }
+
+/* === animation restore + professional polish (2026-12-09) === */
+:focus-visible{outline:3px solid var(--a,#29a8ff);outline-offset:3px;border-radius:8px}
+@media(hover:hover) and (pointer:fine){
+  .svccard,.trustcard,.shopitem,.opt,.card,.tilt,.listbox{transition:scale .32s cubic-bezier(.2,.9,.3,1.4),box-shadow .32s,border-color .32s}
+  .svccard:hover,.trustcard:hover,.opt:hover{scale:1.055;box-shadow:0 28px 70px rgba(11,107,203,.32);border-color:var(--a,#29a8ff);z-index:5;position:relative}
+  .shopitem:hover{scale:1.05;box-shadow:0 28px 70px rgba(11,107,203,.32);z-index:5;position:relative}
+  .card:hover{scale:1.03;box-shadow:0 34px 80px rgba(11,107,203,.4)}
+  .works li{transition:padding .35s,color .35s,scale .3s;transform-origin:left center}
+  .works li:hover{scale:1.035}
+  .btn,.addcart,nav a,.filters button{transition:scale .25s cubic-bezier(.2,.9,.3,1.5),box-shadow .25s}
+  .btn:hover,.addcart:hover{scale:1.09;box-shadow:0 16px 36px rgba(11,107,203,.4)}
+  nav a:hover{scale:1.12;color:var(--c,#0b6bcb)}
+  .filters button:hover{scale:1.08}
+  .vb{transition:scale .3s}
+  .vb[data-k="Intro"]:hover{scale:1.14}
+  body.hov #dot{width:74px;height:74px;margin:-37px 0 0 -37px;opacity:.42}
+}
+#fl{width:350px;height:188px;margin:-94px 0 0 -175px}
+.vb{contain:none}
+.vb span{max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.hs{height:260vh}
+@media(max-width:900px){
+  .hs{height:230vh}
+  .vb{width:64px;height:42px;opacity:.94}
+  .vb.new{width:58px;height:38px}
+  .vb span{font-size:6px;padding:1px 4px;left:3px;bottom:3px}
+}
 </style>
 </head>
 <body>
@@ -611,7 +639,7 @@ addEventListener("pointermove", function(e){
   });
 }, { passive: true });
 document.addEventListener("pointerover", function(e){
-  document.body.classList.toggle("hov", !!e.target.closest("a,button,li,.opt,.tilt,input"));
+  document.body.classList.toggle("hov", !!e.target.closest("a,button,li,.opt,.tilt,.svccard,.shopitem,.card,.trustcard,.vb,input,select,summary"));
 });
 
 /* ================= canvas demo painters ================= */
@@ -766,7 +794,7 @@ var animJobs = [], animStarted = false, lastAnim = 0;
 var galOn = [false, false]; /* My Edits / My Websites section on screen (set by scroll engine) */
 var animIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
   es.forEach(function(e){ e.target._animVisible = e.isIntersecting; });
-}, { rootMargin: "80px" }) : null;
+}, { rootMargin: "320px" }) : null;
 function animLoop(ts){
   requestAnimationFrame(animLoop);
   if (document.hidden || (MOBILE && !introDone) || ts - lastAnim < (MOBILE ? 50 : 33)) return;
@@ -969,7 +997,7 @@ $$(".tilt").forEach(function(c){
   c.addEventListener("mousemove", function(e){
     var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     c.style.transition = "transform .1s";
-    c.style.transform = "rotateY(" + (x * 18) + "deg) rotateX(" + (-y * 18) + "deg)";
+    c.style.transform = "rotateY(" + (x * 18) + "deg) rotateX(" + (-y * 18) + "deg) scale(1.06)";
   });
   c.addEventListener("mouseleave", function(){ c.style.transition = ""; c.style.transform = ""; });
 });
@@ -1166,7 +1194,7 @@ $$(".opt").forEach(function(o){
 if ("IntersectionObserver" in window){
   var cssIO = new IntersectionObserver(function(es){
     es.forEach(function(e){ e.target.classList.toggle("offanim", !e.isIntersecting); });
-  }, { rootMargin: "60px" });
+  }, { rootMargin: "320px" });
   $$(".shopitem, .marq").forEach(function(el){ cssIO.observe(el); });
 }
 
@@ -1182,8 +1210,8 @@ $$(".rv:not(.hero .rv), .up").forEach(function(r, i){
   io.observe(r);
 });
 /* failsafe: content can never stay invisible */
-setTimeout(function(){ $$(".rv, .up").forEach(function(el){ if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }); }, 1600);
-setTimeout(function(){ $$(".rv, .up").forEach(function(el){ el.classList.add("in"); }); }, 7000);
+setTimeout(function(){ if (!introDone) return; $$(".rv:not(.hero .rv), .up").forEach(function(el){ if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }); }, 1600);
+setTimeout(function(){ $$(".rv, .up").forEach(function(el){ var r=el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("in"); }); }, 7000);
 /* reveals handled by IntersectionObserver + throttled tick check (no per-scroll layout scan) */
 /* Masked reveal state: hero is armed up front; other headings are armed by the
    scroll engine only while still below the fold, so nothing can stay hidden. */
@@ -1194,7 +1222,7 @@ var hsList = Array.prototype.map.call($$(".hs"),function(h){ return { hs: h, trk
 var zoomEls = $$(".zoom"), psEls = $$(".ps"), glowEl = $("#glow"), barEl = $("#bar");
 var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, lastScrollY = -1, cachedMax = 0, cachedTrackW = 0, cachedHsH = 0, cachedHsTop = 0, lastCache = 0;
 var zoomOff = [];
-function cacheMetrics(){ cachedMax = document.documentElement.scrollHeight - innerHeight; hsList.forEach(function(g){ g.trackW = g.trk.scrollWidth; g.h = g.hs.offsetHeight; g.top = g.hs.offsetTop; }); zoomOff = zoomEls.map(function(z){ return {el: z, mid: z.parentElement.offsetTop + z.parentElement.offsetHeight / 2}; }); lastCache = performance.now(); }
+function cacheMetrics(){ cachedMax = document.documentElement.scrollHeight - innerHeight; hsList.forEach(function(g){ var r=g.hs.getBoundingClientRect(); g.trackW = g.trk.scrollWidth; g.h = g.hs.offsetHeight; g.top = r.top + scrollY; }); zoomOff = zoomEls.map(function(z){ var r=z.parentElement.getBoundingClientRect(); return {el: z, mid: r.top + scrollY + z.parentElement.offsetHeight / 2}; }); lastCache = performance.now(); }
 cacheMetrics(); addEventListener("resize", cacheMetrics); addEventListener("load", cacheMetrics); setTimeout(cacheMetrics, 6500);
 function tick(ts){
   if (MOBILE && ts && ts - lastTick < 33){ requestAnimationFrame(tick); return; }
@@ -1202,14 +1230,14 @@ function tick(ts){
   /* phones: no scroll-engine layout reads while the intro covers the page */
   if (MOBILE && !introDone){ requestAnimationFrame(tick); return; }
   var scrollSame = scrollY === lastScrollY;
-  if (scrollSame && !document.hidden && (MOBILE || (Math.abs(mx - gx) < .6 && Math.abs(my - gy) < .6 && Math.abs(mx - fx) < .6 && Math.abs(my - fy) < .6 && !fl.classList.contains("on")))){ requestAnimationFrame(tick); return; }
+  if (scrollSame && performance.now() - lastRevealCheck < 150 && !document.hidden && (MOBILE || (Math.abs(mx - gx) < .6 && Math.abs(my - gy) < .6 && Math.abs(mx - fx) < .6 && Math.abs(my - fy) < .6 && !fl.classList.contains("on")))){ requestAnimationFrame(tick); return; }
   lastScrollY = scrollY;
-  if (!scrollSame && performance.now() - lastCache > 3000) cacheMetrics();
+  if (!scrollSame && performance.now() - lastCache > 1200) cacheMetrics();
   if (!MOBILE){ /* cursor glow/floating preview are hidden on phones: skip their per-frame work */
     gx += (mx - gx) * .14; gy += (my - gy) * .14;
     glowEl.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
     fx += (mx - fx) * .18; fy += (my - fy) * .18;
-    fl.style.transform = "translate3d(" + fx + "px," + fy + "px,0) scale(" + (fl.classList.contains("on") ? 1 : .6) + ")";
+    fl.style.transform = "translate3d(" + fx + "px," + fy + "px,0) scale(" + (fl.classList.contains("on") ? 1.12 : .6) + ")";
   }
   barEl.style.transform = "scaleX(" + (cachedMax > 0 ? Math.min(1, scrollY / cachedMax) : 0) + ")";
   zoomOff.forEach(function(z){
@@ -1387,8 +1415,8 @@ $("#cf").addEventListener("submit", async function(e){
   });
   renderLists();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.05,rootMargin:"0px 0px -5% 0px"});
-  document.querySelectorAll(".rv,.up").forEach(function(r){if(r.getBoundingClientRect().top<innerHeight*.95)r.classList.add("in");else r.classList.add("arm");io.observe(r);});
-  setTimeout(function(){document.querySelectorAll(".rv,.up").forEach(function(el){el.classList.add("in")})},7000);
+  document.querySelectorAll(".rv:not(.hero .rv),.up").forEach(function(r){if(r.getBoundingClientRect().top<innerHeight*.95)r.classList.add("in");else r.classList.add("arm");io.observe(r);});
+  setTimeout(function(){document.querySelectorAll(".rv,.up").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in")})},7000);
 })();
 </script>
 <script src="scm.js" defer></script>

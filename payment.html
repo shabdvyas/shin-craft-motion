@@ -26,6 +26,15 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
 label{display:block;font-weight:800;margin-top:16px}input,textarea{width:100%;padding:14px;border:1px solid #cfe9fb;border-radius:14px;margin-top:6px;font:inherit}
 #waorder{display:none;margin-top:16px;background:#25d366;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900}
 #status{margin-top:16px;font-weight:900;color:#b26a00}
+
+/* centred professional checkout layout */
+body{padding:36px 6vw 56px}
+body>a:first-of-type,h1,#box,body>nav,body>p{display:block;max-width:920px;margin-left:auto;margin-right:auto;width:100%}
+h1{margin-top:18px;margin-bottom:18px}
+#box{max-width:920px;width:100%;animation:rise .8s ease both}
+#items li{animation:rise .6s ease both}
+@media(hover:hover) and (pointer:fine){a,button{transition:scale .25s}button:hover{scale:1.12}#order:hover,#paynow:hover,#waorder:hover{scale:1.06}}
+:focus-visible{outline:3px solid #29a8ff;outline-offset:3px}
 </style>
 </head>
 <body>
