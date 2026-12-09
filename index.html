@@ -97,7 +97,7 @@ nav a{text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:
 .flip span{display:block;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;animation:fl .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes fl{from{transform:rotateX(-90deg) translateY(60%);opacity:0}to{transform:none;opacity:1}}
 .hero p{max-width:520px;color:var(--mut);margin-top:4vh;line-height:1.5;position:relative;z-index:2;font-size:1.05rem}
-.ps{position:absolute;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.8) solid var(--col);opacity:.55;will-change:transform}
+.ps{position:absolute;z-index:1;pointer-events:none;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.8) solid var(--col);opacity:.8;filter:drop-shadow(0 6px 14px rgba(11,107,203,.35));will-change:transform}
 
 /* line-mask reveal — masked state only exists when JS is running (html.js);
    headings render visible by default so content is never permanently hidden */
@@ -337,7 +337,7 @@ footer .flinks a{margin:0;font-size:1rem}
 }
 .vb.new{width:118px;height:76px}
 @media(min-width:901px) and (max-height:680px){.vb{height:72px}.vb.new{width:104px;height:64px}}
-.offanim,.marq.offanim div{animation-play-state:paused!important}
+.offanim,.marq.offanim div{animation-play-state:running!important}
 html,body{overflow-x:clip}
 @media(max-width:900px){
   .vb.new{width:80px;height:52px}
@@ -368,6 +368,9 @@ html,body{overflow-x:clip}
 .vb{contain:none}
 .vb span{max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
 .hs{height:260vh}
+/* === small triangles that move with scroll, across the whole homepage === */
+#tris{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#tris i{position:absolute;left:0;top:0;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.8) solid var(--col);opacity:var(--o,.6);filter:drop-shadow(0 4px 10px rgba(11,107,203,.35));will-change:transform}
 @media(max-width:900px){
   .hs{height:230vh}
   .vb{width:64px;height:42px;opacity:.94}
@@ -377,7 +380,7 @@ html,body{overflow-x:clip}
 </style>
 </head>
 <body>
-<div id="bar"></div><div id="glow"></div><div id="dot"></div><div id="fl"></div>
+<div id="bar"></div><div id="glow"></div><div id="dot"></div><div id="fl"></div><div id="tris" aria-hidden="true"></div>
 
 <div id="intro">
   <div class="hud">&#9679; 4K &middot; FALLING FROM THE CLOUDS</div>
@@ -403,9 +406,6 @@ html,body{overflow-x:clip}
 <div class="vb r" data-k="Shop" data-n="ShopNow" style="top:41vh;animation-delay:-3s"></div>
 <div class="vb r" data-k="Gaming" data-n="GameHub" style="top:68vh;animation-delay:-4s"></div>
 <div class="vb l" data-k="Intro" data-n="Intro" style="top:82vh;animation-delay:-1.5s;pointer-events:auto;cursor:pointer" title="Tap for voice"></div>
-<!-- 2 more side boxes below the existing ones: strong animated demos -->
-<div class="vb new l" data-k="Restaurant" data-n="TasteKing" style="top:35vh;animation-delay:-.6s"></div>
-<div class="vb new r" data-k="Clinic" data-n="CarePlus" style="top:27vh;animation-delay:-2.6s"></div>
 
 <main>
 <section class="hero" id="top">
@@ -562,6 +562,7 @@ function fin(){
   document.body.style.overflow = "";
   $("main").classList.add("go");
   var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("in");
+  if (typeof cacheMetrics === "function"){ cacheMetrics(); setTimeout(cacheMetrics, 1400); }
   setTimeout(function(){ if (I.parentNode) I.remove(); }, 900);
 }
 if (RM){
@@ -821,7 +822,7 @@ function animateCanvas(el, draw, gal){
      galOn instead of IntersectionObserver, which misses canvases inside
      the sticky overflow-hidden horizontal track. */
   if (gal !== undefined || !MOBILE || el.getBoundingClientRect().top < innerHeight * 1.5) draw(0.5);
-  el._animVisible = !animIO;
+  el._animVisible = !animIO || el.getBoundingClientRect().top < innerHeight + 320;
   animJobs.push({ el: el, draw: draw, gal: gal });
   if (animIO && gal === undefined) animIO.observe(el);
   if (RM){ draw(1); return; }
@@ -1190,13 +1191,7 @@ $$(".opt").forEach(function(o){
   animateCanvas(o, function(t){ paintType(k, x, t); });
 });
 
-/* phones: pause bob/marquee CSS animation while off-screen */
-if ("IntersectionObserver" in window){
-  var cssIO = new IntersectionObserver(function(es){
-    es.forEach(function(e){ e.target.classList.toggle("offanim", !e.isIntersecting); });
-  }, { rootMargin: "320px" });
-  $$(".shopitem, .marq").forEach(function(el){ cssIO.observe(el); });
-}
+/* bob + marquee always run (cheap transform animations, never gated) */
 
 /* ================= reveals ================= */
 var io = new IntersectionObserver(function(es){
@@ -1220,6 +1215,33 @@ var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");
 /* ================= scroll engine ================= */
 var hsList = Array.prototype.map.call($$(".hs"),function(h){ return { hs: h, trk: h.querySelector(".track"), top: 0, h: 0, trackW: 0 }; });
 var zoomEls = $$(".zoom"), psEls = $$(".ps"), glowEl = $("#glow"), barEl = $("#bar");
+/* small triangles across the whole homepage: fixed layer, each triangle
+   drifts up/down + rotates + sways as you scroll (wraps around the viewport
+   so they are visible in every section, desktop + mobile) */
+var triEls = [];
+(function(){
+  var layer = $("#tris"); if (!layer) return;
+  var cols = ["#29a8ff","#0b6bcb","#8fd8ff","#5cc0ff"];
+  var n = MOBILE ? 12 : 20, html = "";
+  for (var i = 0; i < n; i++){
+    var sz = (MOBILE ? 7 : 9) + (i * 7) % (MOBILE ? 10 : 16);
+    html += '<i style="--s:' + sz + 'px;--col:' + cols[i % 4] + ';--o:' + (.45 + (i % 4) * .12).toFixed(2) + '"></i>';
+  }
+  layer.innerHTML = html;
+  triEls = Array.prototype.map.call(layer.children, function(el, i){
+    return { el: el, x: ((i * 37.7) % 96) / 100, y: ((i * 53.3) % 100) / 100,
+             sp: .12 + (i % 5) * .09, dir: i % 2 ? 1 : -1, rot: (i * 47) % 360 };
+  });
+})();
+function moveTriangles(){
+  var vh = innerHeight, vw = innerWidth, span = vh + 90;
+  for (var i = 0; i < triEls.length; i++){
+    var t = triEls[i];
+    var y = ((t.y * span - scrollY * t.sp * t.dir) % span + span) % span - 45;
+    var x = t.x * vw + Math.sin(scrollY / 240 + i * 1.7) * 26;
+    t.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (t.rot + scrollY * .14 * t.dir).toFixed(1) + "deg)";
+  }
+}
 var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, lastScrollY = -1, cachedMax = 0, cachedTrackW = 0, cachedHsH = 0, cachedHsTop = 0, lastCache = 0;
 var zoomOff = [];
 function cacheMetrics(){ cachedMax = document.documentElement.scrollHeight - innerHeight; hsList.forEach(function(g){ var r=g.hs.getBoundingClientRect(); g.trackW = g.trk.scrollWidth; g.h = g.hs.offsetHeight; g.top = r.top + scrollY; }); zoomOff = zoomEls.map(function(z){ var r=z.parentElement.getBoundingClientRect(); return {el: z, mid: r.top + scrollY + z.parentElement.offsetHeight / 2}; }); lastCache = performance.now(); }
@@ -1241,12 +1263,13 @@ function tick(ts){
   }
   barEl.style.transform = "scaleX(" + (cachedMax > 0 ? Math.min(1, scrollY / cachedMax) : 0) + ")";
   zoomOff.forEach(function(z){
-    var p = 1 - (z.mid - scrollY) / innerHeight;
-    z.el.style.transform = "scale(" + Math.max(.45, .45 + p * 1.25) + ") translateY(" + ((p - .5) * -110) + "px)";
+    var p = Math.min(1.15, Math.max(0, 1 - (z.mid - scrollY) / innerHeight));
+    z.el.style.transform = "scale(" + (.45 + p * 1.25) + ") translateY(" + ((p - .5) * -110) + "px)";
   });
-  psEls.forEach(function(s){
-    s.style.transform = "translateY(" + (scrollY * parseFloat(s.dataset.s)) + "px) rotate(" + (scrollY * .2) + "deg)";
+  psEls.forEach(function(s, i){
+    s.style.transform = "translate3d(" + (Math.sin(scrollY / 200 + i * 2.1) * 30) + "px," + (scrollY * parseFloat(s.dataset.s)) + "px,0) rotate(" + (scrollY * .25) + "deg)";
   });
+  moveTriangles();
   hsList.forEach(function(g, gi){
     var pr = Math.min(1, Math.max(0, (scrollY - g.top) / (g.h - innerHeight)));
     g.trk.style.transform = "translate3d(" + (-pr * (g.trackW - innerWidth)) + "px,0,0)";
