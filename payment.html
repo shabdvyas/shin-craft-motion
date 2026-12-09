@@ -395,6 +395,55 @@ footer{padding-bottom:128px!important}
  .card{width:calc(100vw - 40px)!important}
 }
 </style>
+<style id="final-align-2026-12-09">
+/* Final full-align scan: phone = laptop sections/order/look, scaled.
+   One 22px gutter everywhere (20px <=380px), header/footer/headings
+   aligned to it, no cramped/overlap. Desktop unchanged. */
+@media(max-width:900px){
+ html,body{overflow-x:clip!important;max-width:100%}
+ *,*::before,*::after{box-sizing:border-box}
+ img,video,canvas,iframe{max-width:100%}
+ /* header aligned to gutter; breadcrumb same gutter, clear of header */
+ nav:has(.navtop),nav.top{padding-left:22px!important;padding-right:22px!important}
+ nav[aria-label="Breadcrumb"]{padding:140px 22px 0!important;text-align:left}
+ .wrap nav[aria-label="Breadcrumb"]{padding-left:0!important;padding-right:0!important}
+ .pagehero{padding:20px 22px 40px!important;text-align:left}
+ .sec,footer{padding-left:22px!important;padding-right:22px!important}
+ .hero{padding-left:22px!important;padding-right:22px!important;text-align:left}
+ .wrap{padding-left:22px!important;padding-right:22px!important}
+ .hs .pin{padding-left:22px!important;padding-right:22px!important}
+ .card{width:calc(100vw - 44px)!important}
+ section{scroll-margin-top:132px}
+ /* headings/text: left like laptop, never cut or squeezed */
+ h1,h2,h3,p,li{overflow-wrap:break-word}
+ .sec h2,.pagehero h1,.hs h2{text-align:left}
+ .works li{flex-wrap:wrap;align-items:baseline}
+ .works li span{white-space:normal;text-align:right}
+ .color{padding-left:22px;padding-right:22px;text-align:center}
+ /* footer centred like laptop, links centred and even */
+ footer{text-align:center}
+ footer .flinks{justify-content:center;align-items:center}
+ footer small{text-align:center}
+ /* rows that could squeeze: wrap evenly, left aligned */
+ .filters,.iconrow,.actions,.shopitem .row{flex-wrap:wrap;align-items:center}
+ .shopitem .row{justify-content:space-between}
+ .snap{padding-left:0;padding-right:0}
+ /* cart/payment: same gutter, back link + heading aligned left */
+ body:has(>#box){padding-left:22px!important;padding-right:22px!important;text-align:left}
+ #box{width:100%;max-width:100%}
+ .marquee{margin-left:-22px;margin-right:-22px}
+}
+@media(max-width:380px){
+ nav:has(.navtop),nav.top{padding-left:20px!important;padding-right:20px!important}
+ nav[aria-label="Breadcrumb"]{padding-left:20px!important;padding-right:20px!important}
+ .wrap nav[aria-label="Breadcrumb"]{padding-left:0!important;padding-right:0!important}
+ .sec,.hero,.pagehero,footer,.wrap{padding-left:20px!important;padding-right:20px!important}
+ .hs .pin{padding-left:20px!important;padding-right:20px!important}
+ .card{width:calc(100vw - 40px)!important}
+ body:has(>#box){padding-left:20px!important;padding-right:20px!important}
+ .marquee{margin-left:-20px;margin-right:-20px}
+}
+</style>
 </head>
 <body>
 <div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
