@@ -84,7 +84,24 @@ footer small{display:block;margin-top:18px;color:#9db9d2}
   .vb.new{width:58px;height:38px}
   .vb span{font-size:6px;padding:1px 4px;left:3px;bottom:3px}
 }
-</style><style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style></head><body>
+</style><style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style>
+<style id="scan-fixes">
+/* scan fixes: nav wrap, floating-button clearance, no triangle rain off-home */
+body{padding-bottom:118px}
+footer{padding-bottom:128px!important}
+#wa{right:12px!important;bottom:12px!important;width:54px!important;height:54px!important}
+@media(max-width:900px){
+ .navtop{flex-wrap:wrap}
+ .navlinks{flex:1 1 100%;flex-wrap:wrap;overflow:visible;white-space:normal}
+ .navlinks a{margin:0 12px 0 0;padding:8px 2px}
+ .brandbar{flex-wrap:wrap}
+ nav.top{flex-wrap:wrap}
+ nav.top .links{flex:1 1 100%;flex-wrap:wrap;overflow:visible}
+ .pagehero{padding-top:300px}
+ section{scroll-margin-top:300px}
+}
+.ps,.tri{display:none!important}
+</style></head><body>
 <nav class="top"><a class="logo" href="index.html">△ SHIN CRAFT MOTION</a>
 <div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Plans</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="tracking.html">Track</a><a href="cart.html">Cart</a><a href="payment.html">Checkout</a></div></nav>
 <main class="wrap" id="main">
@@ -209,7 +226,7 @@ function draw(t){var W=cv.width,H=cv.height;var g=ctx.createLinearGradient(0,0,W
   ctx.beginPath();ctx.ellipse(x,y,34,15,0,0,7);ctx.fill();}
  ctx.textAlign="center";ctx.fillStyle="#fff";
  ctx.font=(mobile?110:150)+"px sans-serif";
- ctx.fillText(it.icon,W/2,H/2+Math.sin(t*2)*10);
+ if(it.slug==="logo-design"){ctx.save();ctx.translate(W/2,H/2+Math.sin(t*2)*10);ctx.rotate(Math.sin(t*1.5)*.18);ctx.lineWidth=18;ctx.strokeStyle="#fff";ctx.beginPath();ctx.moveTo(0,-105);ctx.lineTo(105,80);ctx.lineTo(-105,80);ctx.closePath();ctx.stroke();ctx.restore();}else{ctx.fillText(it.icon,W/2,H/2+Math.sin(t*2)*10);}
  ctx.font="900 "+(mobile?34:46)+"px Helvetica,Arial,sans-serif";
  ctx.fillText(it.name.toUpperCase(),W/2,H-92);
  ctx.font="800 30px Helvetica,Arial,sans-serif";ctx.fillText("₹"+it.price+it.unit,W/2,H-48);}
@@ -221,7 +238,7 @@ draw(0);if(!reduced)requestAnimationFrame(loop);
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.08}):null;
 document.querySelectorAll(".up").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")});
 setTimeout(function(){document.querySelectorAll(".up").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in")})},3500);
-$("skel").hidden=true;$("content").hidden=false;
+$("skel").hidden=true;$("content").hidden=false;visible=true;draw(0.5);
 })();
 </script>
 </body></html>

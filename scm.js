@@ -38,9 +38,10 @@ function badge(){document.querySelectorAll('a[href="cart.html"]').forEach(functi
  b.textContent=n;b.style.display=n?"":"none";});}
 window.scmBadge=badge;
 var top=document.createElement("button");top.type="button";top.textContent="↑";top.setAttribute("aria-label","Back to top");
-top.style.cssText="position:fixed;right:16px;bottom:92px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#29a8ff;color:#fff;font-size:20px;font-weight:900;z-index:900;box-shadow:0 10px 26px rgba(11,107,203,.4);opacity:0;pointer-events:none;transition:.3s";
+top.style.cssText="position:fixed;right:12px;bottom:76px;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#29a8ff;color:#fff;font-size:20px;font-weight:900;z-index:900;box-shadow:0 10px 26px rgba(11,107,203,.4);opacity:0;pointer-events:none;transition:.3s";
 top.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});document.body.appendChild(top);
 var ticking=false;window.addEventListener("scroll",function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var on=scrollY>600;top.style.opacity=on?"1":"0";top.style.pointerEvents=on?"auto":"none";ticking=false})},{passive:true});
+var clr=document.createElement("style");clr.id="scm-clearance";clr.textContent="body{padding-bottom:118px}footer{padding-bottom:128px!important}";document.head.appendChild(clr);
 var page=(location.pathname.split("/").pop()||"index.html");
 var names={"services.html":"Services","portfolio.html":"Portfolio","pricing.html":"Plans & Prices","shop.html":"Shop","about.html":"About","policies.html":"Policies","tracking.html":"Track Order","cart.html":"Cart","payment.html":"Checkout","product.html":"Item"};
 if(names[page]&&page!=="cart.html"&&page!=="payment.html"){var bc=document.createElement("nav");bc.setAttribute("aria-label","Breadcrumb");
@@ -101,9 +102,9 @@ if(foot && !document.getElementById("scm-news")){var nl=document.createElement("
 if(page!=="index.html"){
  var lang=load("shinLang","en");
  var fab=document.createElement("button");fab.type="button";fab.textContent="💬 Dustin";fab.setAttribute("aria-label","Chat with Dustin assistant");
- fab.style.cssText="position:fixed;left:16px;bottom:16px;z-index:960;background:#0b6bcb;color:#fff;border:2px solid #fff;border-radius:999px;padding:13px 20px;font:900 15px Helvetica,Arial,sans-serif;box-shadow:0 14px 34px rgba(11,107,203,.45)";
+ fab.style.cssText="position:fixed;left:12px;bottom:12px;z-index:960;background:#0b6bcb;color:#fff;border:2px solid #fff;border-radius:999px;padding:13px 20px;font:900 15px Helvetica,Arial,sans-serif;box-shadow:0 14px 34px rgba(11,107,203,.45)";
  var box=document.createElement("div");box.setAttribute("role","dialog");box.setAttribute("aria-label","Dustin assistant chat");
- box.style.cssText="position:fixed;left:12px;bottom:76px;width:min(370px,calc(100vw - 24px));max-height:min(540px,76vh);background:#fff;border-radius:22px;box-shadow:0 26px 70px rgba(10,37,64,.35);z-index:961;display:none;flex-direction:column;overflow:hidden;font-family:Helvetica,Arial,sans-serif;color:#0a2540";
+ box.style.cssText="position:fixed;left:12px;bottom:70px;width:min(370px,calc(100vw - 24px));max-height:min(540px,76vh);background:#fff;border-radius:22px;box-shadow:0 26px 70px rgba(10,37,64,.35);z-index:961;display:none;flex-direction:column;overflow:hidden;font-family:Helvetica,Arial,sans-serif;color:#0a2540";
  box.innerHTML='<div style="background:linear-gradient(135deg,#29a8ff,#0b6bcb);color:#fff;padding:15px 18px;display:flex;justify-content:space-between;align-items:center"><b>Dustin — Assistant</b><span><button type="button" id="scm-lang" aria-label="Toggle language English Hinglish" style="background:rgba(255,255,255,.25);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:800 12px Helvetica,Arial,sans-serif">'+(lang==="hi"?"Hinglish":"English")+'</button> <button type="button" id="scm-close" aria-label="Close chat" style="background:transparent;color:#fff;border:0;font-size:18px">✕</button></span></div><div id="scm-log" style="padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.45"></div><form id="scm-form" style="display:flex;gap:8px;padding:12px;border-top:1px solid #eaf4fc"><input id="scm-input" placeholder="Price, item, payment pucho…" aria-label="Message Dustin" autocomplete="off" style="flex:1;padding:12px 16px;border-radius:999px;border:2px solid #d6eaf8;font:inherit;min-width:0"><button type="submit" style="background:#0b6bcb;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900">Send</button></form>';
  document.body.appendChild(fab);document.body.appendChild(box);
  var log=box.querySelector("#scm-log");

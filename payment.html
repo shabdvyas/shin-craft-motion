@@ -36,7 +36,24 @@ h1{margin-top:18px;margin-bottom:18px}
 @media(hover:hover) and (pointer:fine){a,button{transition:scale .25s}button:hover{scale:1.12}#order:hover,#paynow:hover,#waorder:hover{scale:1.06}}
 :focus-visible{outline:3px solid #29a8ff;outline-offset:3px}
 </style>
-<style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style></head>
+<style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style>
+<style id="scan-fixes">
+/* scan fixes: nav wrap, floating-button clearance, no triangle rain off-home */
+body{padding-bottom:118px}
+footer{padding-bottom:128px!important}
+#wa{right:12px!important;bottom:12px!important;width:54px!important;height:54px!important}
+@media(max-width:900px){
+ .navtop{flex-wrap:wrap}
+ .navlinks{flex:1 1 100%;flex-wrap:wrap;overflow:visible;white-space:normal}
+ .navlinks a{margin:0 12px 0 0;padding:8px 2px}
+ .brandbar{flex-wrap:wrap}
+ nav.top{flex-wrap:wrap}
+ nav.top .links{flex:1 1 100%;flex-wrap:wrap;overflow:visible}
+ .pagehero{padding-top:300px}
+ section{scroll-margin-top:300px}
+}
+.ps,.tri{display:none!important}
+</style></head>
 <body>
 <div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
 <div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>

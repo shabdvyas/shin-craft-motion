@@ -413,7 +413,41 @@ main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
   .vb[data-n="ShopNow"]{top:max(336px,50vh)!important}
 }
 </style>
-<style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style></head>
+<style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style>
+<style id="scan-fixes">
+/* scan fixes: nav wrap, floating-button clearance, no triangle rain off-home */
+body{padding-bottom:118px}
+footer{padding-bottom:128px!important}
+#wa{right:12px!important;bottom:12px!important;width:54px!important;height:54px!important}
+@media(max-width:900px){
+ .navtop{flex-wrap:wrap}
+ .navlinks{flex:1 1 100%;flex-wrap:wrap;overflow:visible;white-space:normal}
+ .navlinks a{margin:0 12px 0 0;padding:8px 2px}
+ .brandbar{flex-wrap:wrap}
+ nav.top{flex-wrap:wrap}
+ nav.top .links{flex:1 1 100%;flex-wrap:wrap;overflow:visible}
+ .pagehero{padding-top:300px}
+ section{scroll-margin-top:300px}
+}
+</style>
+<style id="sidebox-fixes">
+.vb{animation-name:bobSafe}
+@keyframes bobSafe{to{transform:translateY(-7px)}}
+.vb span{left:5px;bottom:5px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis}
+.vb[data-n="BizPro"]{top:min(max(190px,27dvh),calc(100dvh - 292px))!important}
+.vb[data-n="FanZone"]{top:min(max(190px,27dvh),calc(100dvh - 292px))!important}
+.vb[data-n="FolioX"]{top:min(max(292px,51dvh),calc(100dvh - 194px))!important}
+.vb[data-n="ShopNow"]{top:min(max(292px,51dvh),calc(100dvh - 194px))!important}
+.vb[data-n="Intro"]{top:min(max(394px,75dvh),calc(100dvh - 100px))!important}
+@media(max-width:900px){
+ .sec,.hero,footer{padding-left:84px;padding-right:84px}
+ .vb[data-n="BizPro"],.vb[data-n="FanZone"]{top:min(max(306px,38dvh),calc(100dvh - 150px))!important}
+ .vb[data-n="FolioX"],.vb[data-n="ShopNow"]{top:min(max(362px,56dvh),calc(100dvh - 102px))!important}
+ .vb[data-n="Intro"]{top:min(max(418px,74dvh),calc(100dvh - 56px))!important}
+ .hero{padding-top:330px}
+}
+@media(max-width:560px){.sec,.hero,footer{padding-left:72px;padding-right:72px}}
+</style></head>
 <body>
 <div id="bar"></div><div id="glow"></div><div id="dot"></div><div id="fl"></div>
 
@@ -443,9 +477,7 @@ main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
 
 <main>
 <section class="hero" id="top">
-  <i class="ps" data-s=".25" style="--s:50px;--col:#8fd8ff;right:12vw;top:20vh"></i>
   <i class="ps" data-s=".5" style="--s:90px;--col:#29a8ff;right:28vw;top:55vh"></i>
-  <i class="ps" data-s="-.2" style="--s:30px;--col:#0b6bcb;right:6vw;top:70vh"></i>
   <small>Animation Video Editor &amp; Web Developer — Shabd Vyas</small>
   <h1 class="rv"><span class="ln"><span>We turn ideas</span></span><span class="ln"><span>into digital</span></span><span class="ln"><span>experiences.</span></span></h1>
   <div class="craft">I craft <span class="flip"><span id="word">MOTION</span></span></div>
@@ -932,8 +964,6 @@ var E = [
     x.beginPath(); x.ellipse(280 - 14 * r, y - 24, 18, 30, 0, 0, 7); x.fill();
     x.fillStyle = "rgba(11,107,203,.15)";
     x.beginPath(); x.ellipse(280, 252, 70, 10, 0, 0, 7); x.fill();
-    x.fillStyle = "#0a2540"; x.font = "900 34px sans-serif"; x.textAlign = "left";
-    x.fillText("\u20B9" + (999 + Math.floor(p * 400)), 40, 70);
     var s = 1 + Math.sin(t * 4) * .04;
     x.save(); x.translate(450, 240); x.scale(s, s);
     x.fillStyle = "#29a8ff"; x.fillRect(-60, -18, 120, 36);
