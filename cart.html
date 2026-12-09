@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your Cart — Shin Craft Motion</title>
+<meta name="description" content="Your Shin Craft Motion cart. Checkout by UPI or WhatsApp.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#e3f5ff,#fff);color:#0a2540;min-height:100vh;padding:32px 6vw;overflow-x:hidden}
@@ -38,7 +39,7 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
   <ul id="items"></ul>
   <p id="total"></p>
   <a id="order" href="#" target="_blank" rel="noopener">Checkout on WhatsApp</a>
-  <a id="paynow" href="#" style="display:none;margin-top:22px;margin-left:12px;background:#0b6bcb;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900;font-size:1.05rem">Pay Now</a>
+  <a id="paynow" href="#" style="display:none;margin-top:22px;margin-left:12px;background:#0b6bcb;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900;font-size:1.05rem">Proceed to Checkout</a>
   <div id="paylogos" style="display:none;margin-top:22px;gap:10px;flex-wrap:wrap;align-items:center">
     <span style="font-weight:800;color:#5b7a94">Pay with:</span>
     <span style="background:#e8f4ff;border:1px solid #cfe9fb;border-radius:12px;padding:8px 14px;font-weight:900;color:#002e6e">Paytm</span>
@@ -53,11 +54,11 @@ var cart = [];
 try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
 function normItem(it){
   if (typeof it === "string") return { name: it + " website", price: 160 };
-  if (it && typeof it === "object") return { name: String(it.name || "Item").replace(/[<>]/g, ""), price: (+it.price > 0 ? +it.price : 160) };
+  if (it && typeof it === "object") return { name: String(it.name || "Item").replace(/[<>]/g, ""), price: (+it.price > 0 ? +it.price : 160), qty: Math.max(1, +it.qty || 1) };
   return { name: "Item", price: 160 };
 }
 cart = (Array.isArray(cart) ? cart : []).map(normItem);
-function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price; }, 0); }
+function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price * (it.qty || 1); }, 0); }
 function render(){
   var box = document.getElementById("items"), total = document.getElementById("total"), order = document.getElementById("order");
   if (!cart.length){
@@ -65,17 +66,17 @@ function render(){
     total.textContent = ""; order.style.display = "none"; document.getElementById("paynow").style.display = "none"; document.getElementById("paylogos").style.display = "none"; document.getElementById("paynote").style.display = "none"; return;
   }
   box.innerHTML = cart.map(function(item, i){
-    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item.name + " — \u20B9" + item.price + "</span><button data-remove=\"" + i + "\">Remove</button></li>";
+    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item.name + " — \u20B9" + item.price + " x " + (item.qty||1) + " = \u20B9" + item.price*(item.qty||1) + "</span><span><button data-dec=\"" + i + "\" aria-label=\"Decrease quantity\" style=\"color:#0b6bcb\">−</button> <b>" + (item.qty||1) + "</b> <button data-inc=\"" + i + "\" aria-label=\"Increase quantity\" style=\"color:#0b6bcb\">+</button></span><button data-remove=\"" + i + "\">Remove</button></li>";
   }).join("");
   var target = cartTotal(), start = null;
   function count(ts){
     if (!start) start = ts;
     var p = Math.min((ts - start) / 700, 1);
-    total.textContent = "Total: \u20B9" + Math.round(target * p);
+    total.textContent = "Subtotal: \u20B9" + Math.round(target * p) + " · Total: \u20B9" + Math.round(target * p);
     if (p < 1) requestAnimationFrame(count);
   }
   requestAnimationFrame(count);
-  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x.name + " — \u20B9" + x.price; }).join("\n") + "\nTotal: \u20B9" + target);
+  order.href = "https://wa.me/447466299851?text=" + encodeURIComponent("Hi Shabd! I want to order from Shin Craft Motion:\n" + cart.map(function(x){ return "- " + x.name + " x " + (x.qty||1) + " — \u20B9" + x.price*(x.qty||1); }).join("\n") + "\nTotal: \u20B9" + target);
   order.style.display = "inline-block";
   var pay = document.getElementById("paynow");
   pay.href = "payment.html";
@@ -86,6 +87,8 @@ function render(){
   var note = document.getElementById("paynote");
   note.innerHTML = "Note: After payment, send your Order ID <b>" + oid + "</b> and the payment screenshot on WhatsApp. My WhatsApp number: <b>+44 7466 299851</b>. After that, your ordered topic will be made.";
   note.style.display = "block";
+  document.querySelectorAll("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){ cart[+b.dataset.inc].qty=(cart[+b.dataset.inc].qty||1)+1; localStorage.setItem("shinCart", JSON.stringify(cart)); render(); }); });
+  document.querySelectorAll("[data-dec]").forEach(function(b){ b.addEventListener("click", function(){ var it=cart[+b.dataset.dec]; it.qty=Math.max(1,(it.qty||1)-1); localStorage.setItem("shinCart", JSON.stringify(cart)); render(); }); });
   document.querySelectorAll("[data-remove]").forEach(function(b){
     b.addEventListener("click", function(){
       cart.splice(+b.dataset.remove, 1);

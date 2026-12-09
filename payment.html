@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment — Shin Craft Motion</title>
+<title>Checkout — Shin Craft Motion</title>
+<meta name="description" content="Shin Craft Motion checkout. Pay by UPI, then confirm on WhatsApp with your Order ID and screenshot.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#e3f5ff,#fff);color:#0a2540;min-height:100vh;padding:32px 6vw;overflow-x:hidden}
@@ -20,8 +21,11 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
 #paynow{display:none;margin-top:22px;background:#0b6bcb;color:#fff;border-radius:30px;padding:16px 34px;font-weight:900;font-size:1.1rem;animation:pulse 1.6s ease-in-out infinite;box-shadow:0 12px 32px rgba(11,107,203,.4)}
 #paylogos{display:none;margin-top:22px;gap:10px;flex-wrap:wrap;align-items:center}
 #paylogos span{border-radius:12px;padding:8px 14px;font-weight:900}
-#note{display:none;margin-top:20px;background:#fff8e6;border:1px solid #ffe1a8;border-radius:16px;padding:16px;line-height:1.6;font-weight:600}
+#note{display:block;margin-top:20px;background:#fff8e6;border:1px solid #ffe1a8;border-radius:16px;padding:16px;line-height:1.6;font-weight:600}
 @media(max-width:820px){.blob{filter:blur(22px)}#box{box-shadow:0 10px 28px rgba(41,168,255,.16)}}
+label{display:block;font-weight:800;margin-top:16px}input,textarea{width:100%;padding:14px;border:1px solid #cfe9fb;border-radius:14px;margin-top:6px;font:inherit}
+#waorder{display:none;margin-top:16px;background:#25d366;color:#fff;border-radius:30px;padding:16px 30px;font-weight:900}
+#status{margin-top:16px;font-weight:900;color:#b26a00}
 </style>
 </head>
 <body>
@@ -40,6 +44,15 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
     <span style="background:#f3eaff;border:1px solid #e2d4ff;color:#5f259f">PhonePe</span>
     <span style="background:#eaf7ee;border:1px solid #cdeeda;color:#0a7a42">UPI</span>
   </div>
+  <form id="co">
+    <label>Full Name<input id="cname" required autocomplete="name"></label>
+    <label>WhatsApp Number<input id="cwa" required autocomplete="tel" inputmode="tel"></label>
+    <label>Email (optional)<input id="cemail" type="email" autocomplete="email"></label>
+    <label>Selected Service<input id="cservice" placeholder="e.g. Business website"></label>
+    <label>Project Requirements<textarea id="creq" rows="3" placeholder="Tell us what you want made"></textarea></label>
+  </form>
+  <p id="status"></p>
+  <a id="waorder" href="#" target="_blank" rel="noopener">Send Order on WhatsApp</a>
   <p id="note"></p>
 </div>
 <script>
@@ -47,20 +60,20 @@ var cart = [];
 try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
 function normItem(it){
   if (typeof it === "string") return { name: it + " website", price: 160 };
-  if (it && typeof it === "object") return { name: String(it.name || "Item").replace(/[<>]/g, ""), price: (+it.price > 0 ? +it.price : 160) };
+  if (it && typeof it === "object") return { name: String(it.name || "Item").replace(/[<>]/g, ""), price: (+it.price > 0 ? +it.price : 160), qty: Math.max(1, +it.qty || 1) };
   return { name: "Item", price: 160 };
 }
 cart = (Array.isArray(cart) ? cart : []).map(normItem);
-function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price; }, 0); }
+function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price * (it.qty || 1); }, 0); }
 var box = document.getElementById("items"), total = document.getElementById("total"), pay = document.getElementById("paynow");
 if (!cart.length){
   box.innerHTML = "<li>Your cart is empty. Go back and add a website type first.</li>";
 } else {
   box.innerHTML = cart.map(function(item, i){
-    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item.name + "</span><span>\u20B9" + item.price + "</span></li>";
+    return "<li style=\"animation-delay:" + (i * 0.12) + "s\"><span>" + item.name + " x " + (item.qty||1) + "</span><span>\u20B9" + item.price*(item.qty||1) + "</span></li>";
   }).join("");
   var amount = cartTotal();
-  total.textContent = "Total: \u20B9" + amount;
+  total.textContent = "Subtotal: \u20B9" + amount + " · Total: \u20B9" + amount;
   pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order " + (localStorage.getItem("shinOrderId") || ""));
   pay.style.display = "inline-block";
   document.getElementById("paylogos").style.display = "flex";
@@ -69,6 +82,27 @@ if (!cart.length){
   var note = document.getElementById("note");
   note.innerHTML = "Note: After payment, send your Order ID <b>" + oid + "</b> and the payment screenshot on WhatsApp. My WhatsApp number: <b>+44 7466 299851</b>. After that, your ordered topic will be made.";
   note.style.display = "block";
+  document.getElementById("status").textContent = "Order status: Pending — payment is confirmed only after your screenshot is checked on WhatsApp.";
+  var waBtn = document.getElementById("waorder");
+  waBtn.style.display = "inline-block";
+  function buildWa(){
+    var lines = ["New Order — Shin Craft Motion", "Order ID: " + oid,
+      "Name: " + (document.getElementById("cname").value || "-"),
+      "WhatsApp: " + (document.getElementById("cwa").value || "-"),
+      "Email: " + (document.getElementById("cemail").value || "-"),
+      "Service: " + (document.getElementById("cservice").value || cart.map(function(x){return x.name;}).join(", ")),
+      cart.map(function(x){ return "- " + x.name + " x " + (x.qty||1) + " — \u20B9" + x.price*(x.qty||1); }).join("\n"),
+      "Total: \u20B9" + amount,
+      "Requirements: " + (document.getElementById("creq").value || "-")];
+    waBtn.href = "https://wa.me/447466299851?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  ["cname","cwa","cemail","cservice","creq"].forEach(function(id){ document.getElementById(id).addEventListener("input", buildWa); });
+  buildWa();
+  waBtn.addEventListener("click", function(e){
+    if (!document.getElementById("cname").value.trim() || !document.getElementById("cwa").value.trim()){
+      e.preventDefault(); alert("Please fill your name and WhatsApp number first.");
+    }
+  });
 }
 </script>
 </body>
