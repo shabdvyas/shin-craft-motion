@@ -145,3 +145,111 @@ document.querySelectorAll(".sitesearch").forEach(function(f){
  });
 });
 })();
+
+/* Phone conveniences (mobile only): big tap targets, easy menu,
+   sticky WhatsApp + Cart bar, big text/prices, prominent UPI pay.
+   Desktop, colours, prices, WhatsApp number and UPI ID unchanged. */
+(function(){
+"use strict";
+if(document.getElementById("scm-phonebar"))return;
+var style=document.createElement("style");
+style.id="phone-conveniences-2026-12-09";
+style.textContent=[
+"#scm-phonebar{display:none}",
+"@media(max-width:900px){",
+" body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}",
+" footer{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}",
+" /* sticky bottom order bar, clear of page content via body padding */",
+" #scm-phonebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:940;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(244,250,255,.96);border-top:1px solid #cfe9fb;box-shadow:0 -10px 30px rgba(11,107,203,.18);font-family:Helvetica,Arial,sans-serif}",
+" #scm-phonebar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 10px;border-radius:999px;font-size:1rem;font-weight:900;text-decoration:none;text-align:center}",
+" #scm-phonebar .scm-pb-wa{background:#25d366;color:#fff}",
+" #scm-phonebar .scm-pb-cart{background:#0b6bcb;color:#fff}",
+" #scm-phonebar .scm-pb-count{background:#fff;color:#0b6bcb;border-radius:999px;padding:2px 9px;font-size:.85rem;line-height:1.3}",
+" /* floating helpers sit above the bar, never under it */",
+" #wa{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}",
+" .scm-dustin-fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;min-height:52px}",
+" .scm-dustin-box{bottom:calc(152px + env(safe-area-inset-bottom,0px))!important;max-height:min(540px,62vh)!important}",
+" .scm-top-btn{bottom:calc(156px + env(safe-area-inset-bottom,0px))!important;width:48px!important;height:48px!important}",
+" #scm-cmpbar{bottom:calc(156px + env(safe-area-inset-bottom,0px))!important}",
+" #scm-toast{bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}",
+" /* big tap targets: every button/control at least 48px tall */",
+" button,.btn,.addcart,summary{min-height:48px!important}",
+" button,.btn{display:inline-flex;align-items:center;justify-content:center}",
+" .addcart{padding:13px 22px!important;font-size:1rem!important}",
+" .cta-row .btn,.actions .btn{min-height:56px!important;font-size:1.05rem}",
+" .qty button,.iconrow button,.thumbs button,.filters button{min-width:48px;min-height:48px!important;padding:12px 16px!important}",
+" input,select,textarea{min-height:52px;font-size:16px!important}",
+" .brandbar .searchtoggle{width:48px!important;height:48px!important}",
+" .brandbar select,.brandbar .searchbox input[type=search],.brandbar .searchbox button{min-height:48px!important}",
+" #items button{min-width:48px;min-height:48px!important;padding:10px 14px!important}",
+" footer a{min-height:48px;display:inline-flex;align-items:center}",
+" /* easy menu: big, scrollable, snap-scrolling link row */",
+" .navlinks a,nav.top .links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 12px!important;font-size:.92rem!important}",
+" .navlinks,nav.top .links{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}",
+" .navlinks a,nav.top .links a{scroll-snap-align:start}",
+" .logo{min-height:48px;display:inline-flex;align-items:center}",
+" .hero{padding-top:198px!important}",
+" nav[aria-label=\"Breadcrumb\"]{padding-top:186px!important}",
+" /* big readable text and prices */",
+" main p,.sec p,.pagehero p,.svccard p,.shopitem p,.tilt p,.card p,.blk p,.desc{font-size:1.06rem!important;line-height:1.65!important}",
+" main li,.blk li,#items li{font-size:1.05rem;line-height:1.6}",
+" .price,.pr2{font-size:1.45rem!important;font-weight:900!important;line-height:1.25}",
+" #p-price{font-size:2rem!important;font-weight:900!important}",
+" #total{font-size:1.4rem!important;font-weight:900!important;line-height:1.4}",
+" /* UPI / checkout actions: full width and prominent on cart + payment */",
+" #paynow.scm-pay-on,#order.scm-pay-on,#waorder.scm-pay-on{display:flex!important;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:62px!important;margin:14px 0 0!important;padding:16px 22px!important;border-radius:999px;font-size:1.18rem!important;font-weight:900!important;text-align:center;text-decoration:none}",
+" #paynow{background:#0b6bcb!important;color:#fff!important;box-shadow:0 14px 34px rgba(11,107,203,.4)}",
+" #order,#waorder{background:#25d366!important;color:#fff!important;box-shadow:0 14px 34px rgba(37,211,102,.4)}",
+" #paylogos{gap:10px!important}",
+" #paylogos span{min-height:48px;display:inline-flex;align-items:center;padding:10px 16px!important;font-size:1rem}",
+"}"
+].join("\n");
+document.head.appendChild(style);
+/* tag floating helpers so the mobile CSS can lift them above the bar */
+document.querySelectorAll("button").forEach(function(b){
+ if(b.textContent.indexOf("Dustin")>-1)b.classList.add("scm-dustin-fab");
+ if(b.textContent.trim()==="↑")b.classList.add("scm-top-btn");
+});
+document.querySelectorAll('[role="dialog"]').forEach(function(d){
+ if((d.getAttribute("aria-label")||"").indexOf("Dustin")>-1)d.classList.add("scm-dustin-box");
+});
+/* sticky bottom bar: Order on WhatsApp + Cart (same number as site) */
+var bar=document.createElement("nav");
+bar.id="scm-phonebar";
+bar.setAttribute("aria-label","Quick order");
+bar.innerHTML='<a class="scm-pb-wa" href="https://wa.me/447466299851?text=Hi%20Shabd!%20I%20want%20to%20order%20from%20Shin%20Craft%20Motion." target="_blank" rel="noopener">Order on WhatsApp</a>'+
+ '<a class="scm-pb-cart" href="cart.html">Cart <span class="scm-pb-count" aria-label="items in cart">0</span></a>';
+document.body.appendChild(bar);
+var countEl=bar.querySelector(".scm-pb-count");
+function updateCount(){
+ var n=0;
+ try{
+  var cart=JSON.parse(localStorage.getItem("shinCart")||"[]");
+  if(Array.isArray(cart))n=cart.reduce(function(a,it){return a+(it&&typeof it==="object"?(+it.qty||1):1)},0);
+ }catch(e){}
+ countEl.textContent=n;
+ countEl.style.display=n?"":"none";
+}
+updateCount();
+window.addEventListener("storage",updateCount);
+document.addEventListener("click",function(){setTimeout(updateCount,400);});
+/* prominent pay style only while the page itself shows the button
+   (empty cart keeps Pay/Order hidden, exactly as before) */
+function syncPayButtons(){
+ ["paynow","order","waorder"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.classList.toggle("scm-pay-on",el.style.display!=="none"&&getComputedStyle(el).display!=="none");
+ });
+}
+syncPayButtons();
+document.addEventListener("click",function(){setTimeout(syncPayButtons,400);});
+/* fast loading: keep videos lazy, images async (no visual change) */
+document.querySelectorAll("video").forEach(function(v){
+ if(!v.hasAttribute("autoplay"))v.preload="none";
+ v.setAttribute("playsinline","");
+});
+document.querySelectorAll("img").forEach(function(img){
+ if(!img.hasAttribute("loading"))img.loading="lazy";
+ img.decoding="async";
+});
+})();

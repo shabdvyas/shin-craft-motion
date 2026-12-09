@@ -550,6 +550,51 @@ footer{padding-bottom:128px!important}
  nav.top .links::-webkit-scrollbar{display:none}
  nav.top .links a{padding:7px 8px}
 }
+</style><style id="side-strip-2026-12-09">
+/* Small video boxes stay at the SIDE only (never middle/bottom).
+   Phone: 4 boxes in a small vertical strip on the right edge,
+   fully visible; Intro floating box removed on phone (its section
+   card remains). Right padding reserves the strip so no text is covered. */
+@media(max-width:900px){
+ body{padding-bottom:118px}
+ footer{padding-bottom:128px!important}
+ .sec,.hero,footer,.pagehero{padding-right:74px!important}
+ .hs .pin{padding-right:74px!important}
+ .color{padding-right:74px}
+ .card{width:calc(100vw - 92px)!important}
+ .vb{left:auto!important;right:8px!important;bottom:auto!important;width:54px!important;height:38px!important;animation:none}
+ .vb[data-n="BizPro"]{top:186px!important}
+ .vb[data-n="FolioX"]{top:232px!important}
+ .vb[data-n="FanZone"]{top:278px!important}
+ .vb[data-n="ShopNow"]{top:324px!important}
+ .vb[data-n="Intro"]{display:none!important}
+ .vb span{font-size:6px;left:3px;bottom:3px;padding:1px 4px}
+}
+@media(max-width:560px){
+ .sec,.hero,footer,.pagehero{padding-right:72px!important}
+ .hs .pin{padding-right:72px!important}
+ .card{width:calc(100vw - 90px)!important}
+}
+</style><style id="mobile-clean-2026-12-09">
+/* Phone clean/professional (supersedes side-strip): NO small floating
+   video boxes on phone at all, no floating clutter over content.
+   Full-width content, no reserved side padding. Desktop unchanged.
+   Search icon + scm.js phone bar (WhatsApp/Cart) + Dustin stay. */
+@media(max-width:900px){
+ .vb{display:none!important}
+ #fl,#glow,#dot{display:none!important}
+ #wa{display:none!important} /* duplicate: phone bar has Order on WhatsApp */
+ .scm-top-btn{display:none!important}
+ .sec,.hero,footer,.pagehero{padding-left:20px!important;padding-right:20px!important}
+ .hs .pin{padding-left:20px!important;padding-right:20px!important}
+ .color{padding-left:20px;padding-right:20px}
+ .card{width:calc(100vw - 40px)!important}
+}
+@media(max-width:560px){
+ .sec,.hero,footer,.pagehero{padding-left:18px!important;padding-right:18px!important}
+ .hs .pin{padding-left:18px!important;padding-right:18px!important}
+ .card{width:calc(100vw - 36px)!important}
+}
 </style></head>
 <body>
 <div id="bar"></div><div id="glow"></div><div id="dot"></div><div id="fl"></div>
