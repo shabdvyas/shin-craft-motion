@@ -28,7 +28,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.04em;line-height:.9;text-transform:upp
 #glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:250;background:radial-gradient(circle,rgba(41,168,255,.32),rgba(143,216,255,.18) 42%,transparent 68%);will-change:transform}
 #dot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);pointer-events:none;z-index:300;transition:width .25s,height .25s,margin .25s,opacity .25s}
 body.hov #dot{width:54px;height:54px;margin:-27px 0 0 -27px;opacity:.35}
-#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--b),var(--c));z-index:120}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:linear-gradient(90deg,var(--b),var(--c));z-index:120}
 
 /* per-section light that follows the pointer */
 section{position:relative}
@@ -124,7 +124,7 @@ nav a{text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:
 .works li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:3.2vh 0;border-bottom:1px solid var(--line);font-size:clamp(1.6rem,5vw,4.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;transition:padding .35s,color .35s;color:#a9c4da}
 .works li:hover{color:var(--c);padding-left:2vw}
 .works li span{font-size:.9rem;letter-spacing:.2em;color:var(--mut);white-space:nowrap;font-weight:700}
-#fl{position:fixed;left:0;top:0;width:300px;height:160px;margin:-80px 0 0 -150px;z-index:70;pointer-events:none;border-radius:14px;overflow:hidden;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;box-shadow:0 30px 80px rgba(11,107,203,.4);border:3px solid #fff;background:#fff}
+#fl{position:fixed;left:0;top:0;width:300px;height:160px;margin:-80px 0 0 -150px;z-index:70;pointer-events:none;border-radius:14px;overflow:hidden;opacity:0;transform:scale(.6);transition:opacity .25s;box-shadow:0 30px 80px rgba(11,107,203,.4);border:3px solid #fff;background:#fff}
 #fl canvas{width:100%;height:100%;display:block}
 #fl.on{opacity:1;transform:scale(1)}
 
@@ -209,7 +209,7 @@ footer a{display:inline-block;margin:4vh 14px 0;font-size:clamp(1rem,2.4vw,1.6re
 footer small{display:block;margin-top:8vh;color:var(--mut)}
 
 /* side floating video boxes (animated canvas demos; VIDEOS map can swap in real mp4s) */
-.vb{display:block;opacity:1;visibility:visible;position:fixed;z-index:60;width:156px;height:100px;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 14px 40px rgba(11,107,203,.35);animation:bob 5s ease-in-out infinite alternate;background:#fff;pointer-events:none}
+.vb{display:block;opacity:1;visibility:visible;position:fixed;z-index:60;width:156px;height:100px;contain:layout paint;transform:translateZ(0);backface-visibility:hidden;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 14px 40px rgba(11,107,203,.35);animation:bob 5s ease-in-out infinite alternate;background:#fff;pointer-events:none}
 .vb canvas,.vb video{width:100%;height:100%;object-fit:cover;display:block}
 .vb[data-k="Intro"]{pointer-events:auto;cursor:pointer}
 .vb span{position:absolute;left:5px;bottom:4px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,37,64,.78);color:#fff;padding:2px 6px;border-radius:20px}
@@ -262,6 +262,7 @@ footer small{display:block;margin-top:8vh;color:var(--mut)}
 }
 @media(max-width:560px){
   .vb{display:block;width:72px;height:48px}
+  .vb.new{width:66px;height:44px}
   .vb span{font-size:6px}
   .works li span{display:none}
 }
@@ -334,7 +335,12 @@ footer .flinks a{margin:0;font-size:1rem}
   .hs h2{padding-left:164px;padding-right:164px}
   .track{padding-left:164px;padding-right:164px}
 }
+.vb.new{width:118px;height:76px}
+@media(min-width:901px) and (max-height:680px){.vb{height:72px}.vb.new{width:104px;height:64px}}
+.offanim,.marq.offanim div{animation-play-state:paused!important}
+html,body{overflow-x:clip}
 @media(max-width:900px){
+  .vb.new{width:80px;height:52px}
   nav a:not(.keep){display:inline-block}
   .logo{font-size:.82rem}.logo svg{width:32px;height:32px}
   .hero{padding-top:24vh}.pagehero{padding-top:230px}
@@ -369,6 +375,11 @@ footer .flinks a{margin:0;font-size:1rem}
 <div class="vb r" data-k="Shop" data-n="ShopNow" style="top:41vh;animation-delay:-3s"></div>
 <div class="vb r" data-k="Gaming" data-n="GameHub" style="top:68vh;animation-delay:-4s"></div>
 <div class="vb l" data-k="Intro" data-n="Intro" style="top:82vh;animation-delay:-1.5s;pointer-events:auto;cursor:pointer" title="Tap for voice"></div>
+<!-- 4 more side boxes below the existing ones: strong animated demos -->
+<div class="vb new l" data-k="Restaurant" data-n="TasteKing" style="top:35vh;animation-delay:-.6s"></div>
+<div class="vb new r" data-k="Clinic" data-n="CarePlus" style="top:27vh;animation-delay:-2.6s"></div>
+<div class="vb new r" data-k="School" data-n="EduPro" style="top:54vh;animation-delay:-3.6s"></div>
+<div class="vb new l" data-k="Fitness" data-n="FitPower" style="top:69vh;animation-delay:-4.6s"></div>
 
 <main>
 <section class="hero" id="top">
@@ -577,16 +588,26 @@ $("#mq").innerHTML = ("Video Editing<i>\u2726</i>Web Development<i>\u2726</i>Mot
 /* ================= cursor glow + dot ================= */
 var mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my, fx = mx, fy = my;
 var secs = $$("section"), dotEl = $("#dot");
+var secOff = [], ptrQueued = false;
+function cacheSecOff(){ secOff = []; for (var i = 0; i < secs.length; i++) secOff.push({el: secs[i], top: secs[i].offsetTop, h: secs[i].offsetHeight}); }
+cacheSecOff(); addEventListener("resize", cacheSecOff); addEventListener("load", cacheSecOff);
 addEventListener("pointermove", function(e){
   if (MOBILE) return;
   mx = e.clientX; my = e.clientY;
-  dotEl.style.transform = "translate(" + mx + "px," + my + "px)";
-  for (var i = 0; i < secs.length; i++){
-    var r = secs[i].getBoundingClientRect();
-    secs[i].style.setProperty("--lx", (mx - r.left) + "px");
-    secs[i].style.setProperty("--ly", (my - r.top) + "px");
-  }
-});
+  if (ptrQueued) return; ptrQueued = true;
+  requestAnimationFrame(function(){
+    ptrQueued = false;
+    dotEl.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+    var py = my + scrollY;
+    for (var i = 0; i < secOff.length; i++){
+      if (py >= secOff[i].top && py <= secOff[i].top + secOff[i].h){
+        secOff[i].el.style.setProperty("--lx", mx + "px");
+        secOff[i].el.style.setProperty("--ly", (py - secOff[i].top) + "px");
+        break;
+      }
+    }
+  });
+}, { passive: true });
 document.addEventListener("pointerover", function(e){
   document.body.classList.toggle("hov", !!e.target.closest("a,button,li,.opt,.tilt,input"));
 });
@@ -750,7 +771,7 @@ function animLoop(ts){
   for (var i = 0; i < animJobs.length; i++){
     /* phones: draw only on-screen canvases (fixed side boxes are on-screen,
        so they keep animating); off-screen cards keep their last frame */
-    if (MOBILE && animIO && !animJobs[i].el._animVisible) continue;
+    if (animIO && !animJobs[i].el._animVisible) continue;
     animJobs[i].draw(ts / 1000);
   }
 }
@@ -1123,7 +1144,7 @@ $$(".opt").forEach(function(o){
 });
 
 /* phones: pause bob/marquee CSS animation while off-screen */
-if (MOBILE && "IntersectionObserver" in window){
+if ("IntersectionObserver" in window){
   var cssIO = new IntersectionObserver(function(es){
     es.forEach(function(e){ e.target.classList.toggle("offanim", !e.isIntersecting); });
   }, { rootMargin: "60px" });
@@ -1144,11 +1165,7 @@ $$(".rv:not(.hero .rv), .up").forEach(function(r, i){
 /* failsafe: content can never stay invisible */
 setTimeout(function(){ $$(".rv, .up").forEach(function(el){ if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }); }, 1600);
 setTimeout(function(){ $$(".rv, .up").forEach(function(el){ el.classList.add("in"); }); }, 7000);
-addEventListener("scroll", function(){
-  $$(".rv.arm:not(.in), .up.arm:not(.in)").forEach(function(el){
-    if (el.getBoundingClientRect().top < innerHeight * .95) el.classList.add("in");
-  });
-}, { passive: true });
+/* reveals handled by IntersectionObserver + throttled tick check (no per-scroll layout scan) */
 /* Masked reveal state: hero is armed up front; other headings are armed by the
    scroll engine only while still below the fold, so nothing can stay hidden. */
 var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");
@@ -1156,34 +1173,35 @@ var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");
 /* ================= scroll engine ================= */
 var hs = $(".hs"), trk = $("#trk");
 var zoomEls = $$(".zoom"), psEls = $$(".ps"), glowEl = $("#glow"), barEl = $("#bar");
-var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, lastScrollY = -1, cachedMax = 0, cachedTrackW = 0, cachedHsH = 0;
-function cacheMetrics(){ cachedMax = document.documentElement.scrollHeight - innerHeight; cachedTrackW = trk.scrollWidth; cachedHsH = hs.offsetHeight; }
+var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, lastScrollY = -1, cachedMax = 0, cachedTrackW = 0, cachedHsH = 0, cachedHsTop = 0, lastCache = 0;
+var zoomOff = [];
+function cacheMetrics(){ cachedMax = document.documentElement.scrollHeight - innerHeight; cachedTrackW = trk.scrollWidth; cachedHsH = hs.offsetHeight; cachedHsTop = hs.offsetTop; zoomOff = zoomEls.map(function(z){ return {el: z, mid: z.parentElement.offsetTop + z.parentElement.offsetHeight / 2}; }); lastCache = performance.now(); }
 cacheMetrics(); addEventListener("resize", cacheMetrics); addEventListener("load", cacheMetrics); setTimeout(cacheMetrics, 6500);
 function tick(ts){
   if (MOBILE && ts && ts - lastTick < 33){ requestAnimationFrame(tick); return; }
   if (ts) lastTick = ts;
   /* phones: no scroll-engine layout reads while the intro covers the page */
   if (MOBILE && !introDone){ requestAnimationFrame(tick); return; }
-  if (MOBILE && scrollY === lastScrollY && !document.hidden){ requestAnimationFrame(tick); return; }
+  var scrollSame = scrollY === lastScrollY;
+  if (scrollSame && !document.hidden && (MOBILE || (Math.abs(mx - gx) < .6 && Math.abs(my - gy) < .6 && Math.abs(mx - fx) < .6 && Math.abs(my - fy) < .6 && !fl.classList.contains("on")))){ requestAnimationFrame(tick); return; }
   lastScrollY = scrollY;
+  if (!scrollSame && performance.now() - lastCache > 3000) cacheMetrics();
   if (!MOBILE){ /* cursor glow/floating preview are hidden on phones: skip their per-frame work */
     gx += (mx - gx) * .14; gy += (my - gy) * .14;
-    glowEl.style.transform = "translate(" + gx + "px," + gy + "px)";
+    glowEl.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
     fx += (mx - fx) * .18; fy += (my - fy) * .18;
-    fl.style.left = fx + "px"; fl.style.top = fy + "px";
+    fl.style.transform = "translate3d(" + fx + "px," + fy + "px,0) scale(" + (fl.classList.contains("on") ? 1 : .6) + ")";
   }
-  var maxScroll = MOBILE ? cachedMax : document.documentElement.scrollHeight - innerHeight;
-  barEl.style.width = (maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0) + "%";
-  zoomEls.forEach(function(z){
-    var r = z.parentElement.getBoundingClientRect(), p = 1 - (r.top + r.height / 2) / innerHeight;
-    z.style.transform = "scale(" + Math.max(.45, .45 + p * 1.25) + ") translateY(" + ((p - .5) * -110) + "px)";
+  barEl.style.transform = "scaleX(" + (cachedMax > 0 ? Math.min(1, scrollY / cachedMax) : 0) + ")";
+  zoomOff.forEach(function(z){
+    var p = 1 - (z.mid - scrollY) / innerHeight;
+    z.el.style.transform = "scale(" + Math.max(.45, .45 + p * 1.25) + ") translateY(" + ((p - .5) * -110) + "px)";
   });
   psEls.forEach(function(s){
     s.style.transform = "translateY(" + (scrollY * parseFloat(s.dataset.s)) + "px) rotate(" + (scrollY * .2) + "deg)";
   });
-  var r = hs.getBoundingClientRect();
-  var pr = Math.min(1, Math.max(0, -r.top / ((MOBILE ? cachedHsH : hs.offsetHeight) - innerHeight)));
-  trk.style.transform = "translateX(" + (-pr * ((MOBILE ? cachedTrackW : trk.scrollWidth) - innerWidth)) + "px)";
+  var pr = Math.min(1, Math.max(0, (scrollY - cachedHsTop) / (cachedHsH - innerHeight)));
+  trk.style.transform = "translate3d(" + (-pr * (cachedTrackW - innerWidth)) + "px,0,0)";
   SP = pr;
   var nowMs = performance.now(), T = nowMs / 1000;
   /* gallery/preview canvases: ~30fps, only while their section is on screen */
