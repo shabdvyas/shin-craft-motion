@@ -491,6 +491,41 @@ footer{padding-bottom:128px!important}
  .marquee{margin-left:-20px;margin-right:-20px}
 }
 </style>
+<style id="header-align-final-2026-12-09">
+/* Phone header final align: logo left full visible, search icon right,
+   no overlap/shift. Categories + wishlist/track pills hidden on phone
+   (nav links already cover them). No WhatsApp/Cart bar. Desktop unchanged. */
+@media(max-width:900px){
+ #scm-phonebar,#wa{display:none!important}
+ nav:has(.navtop){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo brand" "links links";align-items:center;column-gap:12px;row-gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px!important}
+ nav:has(.navtop) .navtop{display:contents!important}
+ nav:has(.navtop) .logo{grid-area:logo;justify-self:start;align-self:center;display:flex!important;align-items:center;gap:8px;min-width:0;min-height:44px;margin:0!important;padding:0!important;white-space:nowrap;overflow:visible;font-size:clamp(.8rem,3.8vw,.95rem)!important;letter-spacing:-.02em!important}
+ nav:has(.navtop) .logo svg{width:30px!important;height:30px!important;flex:none}
+ nav:has(.navtop) .navlinks{grid-area:links;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ nav:has(.navtop) .navlinks::-webkit-scrollbar{display:none}
+ nav:has(.navtop) .brandbar{grid-area:brand;justify-self:end;align-self:center;display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:0!important;min-height:44px;min-width:0;margin:0!important;padding:0!important}
+ .brandbar select,.brandbar>a{display:none!important}
+ .brandbar .sitesearch{display:flex;align-items:center;gap:8px;min-width:0}
+ .brandbar .searchtoggle{width:44px!important;height:44px!important;flex:none;margin:0!important;padding:0!important}
+ /* open search drops below the header row, never covers the logo */
+ .brandbar:has(.sitesearch.open){position:absolute!important;left:16px;right:16px;top:calc(100% + 8px);z-index:90;background:#fff;border-radius:999px;box-shadow:0 12px 32px rgba(11,107,203,.25);padding:6px!important}
+ .brandbar .sitesearch.open{flex:1;min-width:0}
+ .brandbar .sitesearch.open .searchbox{display:flex;flex:1;min-width:0}
+ .brandbar .searchbox input[type=search]{flex:1;min-width:0}
+ /* product page header: logo left, links row below */
+ nav.top{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px!important}
+ nav.top .logo{justify-self:start;display:flex!important;align-items:center;min-height:44px;margin:0!important;padding:0!important;white-space:nowrap;font-size:clamp(.8rem,3.8vw,.95rem)!important}
+ nav.top .links{flex:1 1 100%;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ nav.top .links::-webkit-scrollbar{display:none}
+}
+@media(max-width:360px){
+ nav:has(.navtop),nav.top{padding-left:14px!important;padding-right:14px!important}
+ nav:has(.navtop) .logo,nav.top .logo{font-size:.78rem!important;gap:6px}
+ nav:has(.navtop) .logo svg{width:26px!important;height:26px!important}
+ .brandbar .searchtoggle{width:42px!important;height:42px!important}
+ .brandbar:has(.sitesearch.open){left:14px;right:14px}
+}
+</style>
 </head><body>
 <nav class="top"><a class="logo" href="index.html">△ SHIN CRAFT MOTION</a>
 <div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Plans</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="tracking.html">Track</a><a href="cart.html">Cart</a><a href="payment.html">Checkout</a></div></nav>
