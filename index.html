@@ -377,6 +377,31 @@ html,body{overflow-x:clip}
   .vb.new{width:58px;height:38px}
   .vb span{font-size:6px;padding:1px 4px;left:3px;bottom:3px}
 }
+
+/* === gallery / triangles / side-box fix (2026-12-09 live check) === */
+html,body{overflow-x:clip}
+main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
+@keyframes mrFade{from{opacity:0}}
+.hs{height:300vh}
+.hs .pin{height:100vh;height:100dvh;padding-left:172px;padding-right:172px}
+.hs h2{padding-left:0;padding-right:0}
+.track{width:max-content;max-width:none;padding-left:0;padding-right:24px}
+.vb.l{left:18px}.vb.r{right:18px}
+#tris{z-index:55}
+#tris i{opacity:var(--o,.8)}
+@media(max-width:900px){
+  .hs{height:260vh}
+  .hs .pin{padding-left:84px;padding-right:84px}
+  .card{width:min(600px,calc(100vw - 184px))}
+  .vb{width:64px;height:42px}
+  .vb.l{left:10px}.vb.r{right:10px}
+}
+@media(max-width:560px){
+  .hs .pin{padding-left:72px;padding-right:72px}
+  .card{width:calc(100vw - 160px)}
+  .vb{width:56px;height:38px}
+  .vb.l{left:8px}.vb.r{right:8px}
+}
 </style>
 </head>
 <body>
@@ -804,7 +829,7 @@ function animLoop(ts){
        so they keep animating); off-screen cards keep their last frame */
     if (animJobs[i].gal !== undefined){ if (!galOn[animJobs[i].gal]) continue; }
     else if (animIO && !animJobs[i].el._animVisible) continue;
-    animJobs[i].draw(ts / 1000);
+    try { animJobs[i].draw(ts / 1000); } catch(e) {}
   }
 }
 /* phones: paint canvases at half internal resolution (same drawing code,
@@ -1212,49 +1237,76 @@ setTimeout(function(){ $$(".rv, .up").forEach(function(el){ var r=el.getBounding
 var heroRv = $(".hero .rv"); if (heroRv) heroRv.classList.add("arm");
 
 /* ================= scroll engine ================= */
-var hsList = Array.prototype.map.call($$(".hs"),function(h){ return { hs: h, trk: h.querySelector(".track"), top: 0, h: 0, trackW: 0 }; });
+/* Galleries + triangles are driven every animation frame from live
+   getBoundingClientRect() values (no cached offsets, no idle early-exit),
+   so the tracks always slide on vertical scroll and the triangles always
+   drift, in every section. */
+var hsList = Array.prototype.map.call($$(".hs"),function(h){
+  return { hs: h, pin: h.querySelector(".pin"), trk: h.querySelector(".track"), dist: 0 };
+});
 var zoomEls = $$(".zoom"), psEls = $$(".ps"), glowEl = $("#glow"), barEl = $("#bar");
-/* small triangles across the whole homepage: fixed layer, each triangle
-   drifts up/down + rotates + sways as you scroll (wraps around the viewport
-   so they are visible in every section, desktop + mobile) */
+function measureGalleries(){
+  hsList.forEach(function(g){
+    var cs = getComputedStyle(g.pin);
+    var viewW = g.pin.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    g.dist = Math.max(0, g.trk.scrollWidth - viewW);
+  });
+}
+function updateGalleries(){
+  hsList.forEach(function(g, gi){
+    var r = g.hs.getBoundingClientRect();
+    var travel = Math.max(1, r.height - innerHeight);
+    var pr = Math.min(1, Math.max(0, -r.top / travel));
+    g.trk.style.transform = "translate3d(" + (-pr * g.dist).toFixed(1) + "px,0,0)";
+    galOn[gi] = r.bottom > 0 && r.top < innerHeight;
+    if (gi === 0) SP = pr;
+  });
+}
+/* small triangles across the whole homepage: fixed layer above sections
+   (z-index 55, below side boxes/nav), each triangle drifts continuously
+   with time, moves with scroll, rotates and sways sideways, wrapping
+   around the viewport so they are visible in every section. */
 var triEls = [];
 (function(){
   var layer = $("#tris"); if (!layer) return;
-  var cols = ["#29a8ff","#0b6bcb","#8fd8ff","#5cc0ff"];
+  var cols = ["#29a8ff","#0b6bcb","#5cc0ff","#1d8ff0"];
   var n = MOBILE ? 12 : 20, html = "";
   for (var i = 0; i < n; i++){
-    var sz = (MOBILE ? 7 : 9) + (i * 7) % (MOBILE ? 10 : 16);
-    html += '<i style="--s:' + sz + 'px;--col:' + cols[i % 4] + ';--o:' + (.45 + (i % 4) * .12).toFixed(2) + '"></i>';
+    var sz = (MOBILE ? 8 : 10) + (i * 7) % (MOBILE ? 10 : 15);
+    html += '<i style="--s:' + sz + 'px;--col:' + cols[i % 4] + ';--o:' + (.62 + (i % 4) * .11).toFixed(2) + '"></i>';
   }
   layer.innerHTML = html;
   triEls = Array.prototype.map.call(layer.children, function(el, i){
-    return { el: el, x: ((i * 37.7) % 96) / 100, y: ((i * 53.3) % 100) / 100,
-             sp: .12 + (i % 5) * .09, dir: i % 2 ? 1 : -1, rot: (i * 47) % 360 };
+    return { el: el, x: ((i * 37.7) % 94) / 100, y: ((i * 53.3) % 100) / 100,
+             sp: .14 + (i % 5) * .1, dir: i % 2 ? 1 : -1, rot: (i * 47) % 360 };
   });
 })();
-function moveTriangles(){
-  var vh = innerHeight, vw = innerWidth, span = vh + 90;
+function moveTriangles(ts){
+  var vh = innerHeight, vw = innerWidth, span = vh + 100, tsec = (ts || 0) / 1000;
   for (var i = 0; i < triEls.length; i++){
     var t = triEls[i];
-    var y = ((t.y * span - scrollY * t.sp * t.dir) % span + span) % span - 45;
-    var x = t.x * vw + Math.sin(scrollY / 240 + i * 1.7) * 26;
-    t.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (t.rot + scrollY * .14 * t.dir).toFixed(1) + "deg)";
+    var drift = scrollY * t.sp + tsec * (14 + (i % 5) * 7);
+    var y = ((t.y * span - drift * t.dir) % span + span) % span - 50;
+    var x = t.x * vw + Math.sin(tsec * .7 + i * 1.7) * 30 + Math.sin(scrollY / 240 + i) * 18;
+    x = Math.max(6, Math.min(vw - 40, x));
+    t.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (t.rot + scrollY * .14 * t.dir + tsec * 24 * t.dir).toFixed(1) + "deg)";
   }
 }
-var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, lastScrollY = -1, cachedMax = 0, cachedTrackW = 0, cachedHsH = 0, cachedHsTop = 0, lastCache = 0;
+var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, cachedMax = 0;
 var zoomOff = [];
-function cacheMetrics(){ cachedMax = document.documentElement.scrollHeight - innerHeight; hsList.forEach(function(g){ var r=g.hs.getBoundingClientRect(); g.trackW = g.trk.scrollWidth; g.h = g.hs.offsetHeight; g.top = r.top + scrollY; }); zoomOff = zoomEls.map(function(z){ var r=z.parentElement.getBoundingClientRect(); return {el: z, mid: r.top + scrollY + z.parentElement.offsetHeight / 2}; }); lastCache = performance.now(); }
-cacheMetrics(); addEventListener("resize", cacheMetrics); addEventListener("load", cacheMetrics); setTimeout(cacheMetrics, 6500);
+function cacheMetrics(){
+  cachedMax = document.documentElement.scrollHeight - innerHeight;
+  measureGalleries();
+  zoomOff = zoomEls.map(function(z){ var r=z.parentElement.getBoundingClientRect(); return {el: z, mid: r.top + scrollY + z.parentElement.offsetHeight / 2}; });
+}
+cacheMetrics(); addEventListener("resize", cacheMetrics); addEventListener("load", cacheMetrics);
+setTimeout(cacheMetrics, 6500); setInterval(cacheMetrics, 4000);
+addEventListener("scroll", updateGalleries, { passive: true });
 function tick(ts){
-  if (MOBILE && ts && ts - lastTick < 33){ requestAnimationFrame(tick); return; }
+  requestAnimationFrame(tick);
+  if (MOBILE && ts && ts - lastTick < 33) return;
   if (ts) lastTick = ts;
-  /* phones: no scroll-engine layout reads while the intro covers the page */
-  if (MOBILE && !introDone){ requestAnimationFrame(tick); return; }
-  var scrollSame = scrollY === lastScrollY;
-  if (scrollSame && performance.now() - lastRevealCheck < 150 && !document.hidden && (MOBILE || (Math.abs(mx - gx) < .6 && Math.abs(my - gy) < .6 && Math.abs(mx - fx) < .6 && Math.abs(my - fy) < .6 && !fl.classList.contains("on")))){ requestAnimationFrame(tick); return; }
-  lastScrollY = scrollY;
-  if (!scrollSame && performance.now() - lastCache > 1200) cacheMetrics();
-  if (!MOBILE){ /* cursor glow/floating preview are hidden on phones: skip their per-frame work */
+  if (!MOBILE){
     gx += (mx - gx) * .14; gy += (my - gy) * .14;
     glowEl.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
     fx += (mx - fx) * .18; fy += (my - fy) * .18;
@@ -1268,20 +1320,13 @@ function tick(ts){
   psEls.forEach(function(s, i){
     s.style.transform = "translate3d(" + (Math.sin(scrollY / 200 + i * 2.1) * 30) + "px," + (scrollY * parseFloat(s.dataset.s)) + "px,0) rotate(" + (scrollY * .25) + "deg)";
   });
-  moveTriangles();
-  hsList.forEach(function(g, gi){
-    var pr = Math.min(1, Math.max(0, (scrollY - g.top) / (g.h - innerHeight)));
-    g.trk.style.transform = "translate3d(" + (-pr * (g.trackW - innerWidth)) + "px,0,0)";
-    galOn[gi] = scrollY + innerHeight > g.top && scrollY < g.top + g.h;
-    if (gi === 0) SP = pr;
-  });
+  moveTriangles(ts || performance.now());
+  updateGalleries();
   var nowMs = performance.now(), T = nowMs / 1000;
-  /* gallery/preview canvases: ~30fps, only while their section is on screen */
   if (!document.hidden && nowMs - lastCanvasDraw >= 33){
     lastCanvasDraw = nowMs;
     if (fl.classList.contains("on")) WF[wf](fx2, T);
   }
-  /* reveal on approach — headings can never be lost (checked ~7x/sec, not per frame) */
   if (nowMs - lastRevealCheck >= 150){
     lastRevealCheck = nowMs;
     $$(".rv:not(.in)").forEach(function(el){
@@ -1293,9 +1338,8 @@ function tick(ts){
       if (el.getBoundingClientRect().top < innerHeight * .92) el.classList.add("in");
     });
   }
-  requestAnimationFrame(tick);
 }
-tick();
+requestAnimationFrame(tick);
 
 /* ================= developer chat -> order via WhatsApp ================= */
 var log = $("#log"), d = {};
@@ -1387,8 +1431,9 @@ $("#cf").addEventListener("submit", async function(e){
   var si=document.getElementById("shopsearch"); if(si) si.addEventListener("input", shopFilter);
 })();
 </script>
-<button id="musicbtn" type="button" title="Background music" style="position:fixed;left:20px;bottom:20px;z-index:130;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0b6bcb;color:#fff;font-size:22px;box-shadow:0 12px 32px rgba(11,107,203,.45);cursor:pointer">&#9835;</button>
 <script>
+/* background music: starts automatically on the first tap/click anywhere
+   (browsers block sound before interaction). No visible icon/toggle. */
 (function(){
   var ctx = null, gain = null, playing = false, timer = null, step = 0;
   var notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
@@ -1403,16 +1448,13 @@ $("#cf").addEventListener("submit", async function(e){
   }
   function start(){
     if (playing) return;
-    if (!ctx){ ctx = new (window.AudioContext || window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = 0.35; gain.connect(ctx.destination); }
-    ctx.resume(); playing = true; note(); timer = setInterval(note, 1600);
-    document.getElementById("musicbtn").style.background = "#25d366";
+    try {
+      if (!ctx){ ctx = new (window.AudioContext || window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = 0.35; gain.connect(ctx.destination); }
+      ctx.resume(); playing = true; note(); timer = setInterval(note, 1600);
+    } catch(e) {}
   }
-  function stop(){
-    playing = false; clearInterval(timer);
-    document.getElementById("musicbtn").style.background = "#0b6bcb";
-  }
-  document.getElementById("musicbtn").addEventListener("click", function(e){ e.stopPropagation(); playing ? stop() : start(); });
-  document.addEventListener("pointerdown", function once(){ start(); document.removeEventListener("pointerdown", once); });
+  document.addEventListener("pointerdown", start);
+  document.addEventListener("keydown", start);
 })();
 </script>
 
