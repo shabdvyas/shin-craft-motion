@@ -413,9 +413,9 @@ main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
 .vb span{left:7px;bottom:6px;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;line-height:1.25;padding:3px 8px;box-sizing:border-box}
 @media(max-width:900px){
   .vb span{left:5px;bottom:5px;padding:2px 6px}
-  .vb[data-n="BizPro"]{top:max(228px,27vh)!important}
-  .vb[data-n="FanZone"]{top:max(220px,25vh)!important}
-  .vb[data-n="ShopNow"]{top:max(300px,46vh)!important}
+  .vb[data-n="BizPro"]{top:max(262px,32vh)!important}
+  .vb[data-n="FanZone"]{top:max(254px,31vh)!important}
+  .vb[data-n="ShopNow"]{top:max(336px,50vh)!important}
 }
 </style>
 <style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style></head>
@@ -440,11 +440,11 @@ main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
 <a href="shop.html#wishlist">♡ Wishlist</a><a href="tracking.html">Track Order</a></div></nav>
 
 <!-- side floating video boxes (filled by JS: real video if VIDEOS has a URL, else animated canvas demo) -->
-<div class="vb l" data-k="Business" data-n="BizPro" style="top:max(184px,24vh)"></div>
+<div class="vb l" data-k="Business" data-n="BizPro" style="top:max(240px,30vh)"></div>
 <div class="vb l" data-k="Portfolio" data-n="FolioX" style="top:56vh;animation-delay:-2s"></div>
-<div class="vb r" data-k="Fan Club" data-n="FanZone" style="top:max(176px,22vh);animation-delay:-1s"></div>
-<div class="vb r" data-k="Shop" data-n="ShopNow" style="top:max(272px,45vh);animation-delay:-3s"></div>
-<div class="vb l" data-k="Intro" data-n="Intro" style="top:82vh;animation-delay:-1.5s;pointer-events:auto;cursor:pointer" title="Tap for voice"></div>
+<div class="vb r" data-k="Fan Club" data-n="FanZone" style="top:max(232px,29vh);animation-delay:-1s"></div>
+<div class="vb r" data-k="Shop" data-n="ShopNow" style="top:max(348px,49vh);animation-delay:-3s"></div>
+<div class="vb l" data-k="Intro" data-n="Intro" style="top:min(82vh,calc(100dvh - 112px));animation-delay:-1.5s;pointer-events:auto;cursor:pointer" title="Tap for voice"></div>
 
 <main>
 <section class="hero" id="top">
@@ -1311,15 +1311,23 @@ var triEls = [];
              sp: .14 + (i % 5) * .1, dir: i % 2 ? 1 : -1, rot: (i * 47) % 360 };
   });
 })();
+var triFrozenAt = null;
 function moveTriangles(ts){
-  var vh = innerHeight, vw = innerWidth, span = vh + 100, tsec = (ts || 0) / 1000;
+  var vh = innerHeight, vw = innerWidth, span = vh + 100;
+  /* Gentle drift only for the first ~2 viewport heights of scrolling;
+     after that the triangles freeze in place so they never keep
+     falling over the content while the customer reads/orders. */
+  if (triFrozenAt === null && scrollY >= vh * 2) triFrozenAt = ts || performance.now();
+  var effTs = triFrozenAt === null ? (ts || 0) : triFrozenAt;
+  var effScroll = triFrozenAt === null ? scrollY : vh * 2;
+  var tsec = effTs / 1000;
   for (var i = 0; i < triEls.length; i++){
     var t = triEls[i];
-    var drift = scrollY * t.sp + tsec * (14 + (i % 5) * 7);
+    var drift = effScroll * t.sp + tsec * (14 + (i % 5) * 7);
     var y = ((t.y * span - drift * t.dir) % span + span) % span - 50;
-    var x = t.x * vw + Math.sin(tsec * .7 + i * 1.7) * 30 + Math.sin(scrollY / 240 + i) * 18;
+    var x = t.x * vw + Math.sin(tsec * .7 + i * 1.7) * 30 + Math.sin(effScroll / 240 + i) * 18;
     x = Math.max(6, Math.min(vw - 40, x));
-    t.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (t.rot + scrollY * .14 * t.dir + tsec * 24 * t.dir).toFixed(1) + "deg)";
+    t.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (t.rot + effScroll * .14 * t.dir + tsec * 24 * t.dir).toFixed(1) + "deg)";
   }
 }
 var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, cachedMax = 0;
@@ -1351,8 +1359,9 @@ function tick(ts){
     var p = Math.min(1.15, Math.max(0, 1 - (z.mid - scrollY) / innerHeight));
     z.el.style.transform = "scale(" + (.45 + p * 1.25) + ") translateY(" + ((p - .5) * -110) + "px)";
   });
+  var psScroll = Math.min(scrollY, innerHeight * 2);
   psEls.forEach(function(s, i){
-    s.style.transform = "translate3d(" + (Math.sin(scrollY / 200 + i * 2.1) * 30) + "px," + (scrollY * parseFloat(s.dataset.s)) + "px,0) rotate(" + (scrollY * .25) + "deg)";
+    s.style.transform = "translate3d(" + (Math.sin(psScroll / 200 + i * 2.1) * 30) + "px," + (psScroll * parseFloat(s.dataset.s)) + "px,0) rotate(" + (psScroll * .25) + "deg)";
   });
   moveTriangles(ts || performance.now());
   updateGalleries();
