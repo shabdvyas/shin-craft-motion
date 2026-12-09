@@ -833,6 +833,29 @@ footer{padding-bottom:128px!important}
  .card{width:calc(100vw - 40px)!important}
 }
 </style>
+<style id="corner-boxes-2026-12-09">
+/* Phone only: one small video box in each corner (BizPro/FolioX/
+   FanZone/ShopNow), clear of header, bottom bar and Dustin button.
+   Centre/text stays open; spacious layout preserved. Desktop unchanged. */
+@media(max-width:900px){
+ .vb[data-n="BizPro"],.vb[data-n="FolioX"],.vb[data-n="FanZone"],.vb[data-n="ShopNow"]{
+  display:block!important;position:fixed!important;z-index:65;
+  width:62px!important;height:42px!important;animation:none!important;
+  border:1.5px solid #fff;border-radius:10px;overflow:hidden;
+  box-shadow:0 6px 18px rgba(11,107,203,.28);opacity:.97;pointer-events:none}
+ .vb[data-n="Intro"]{display:none!important}
+ .vb[data-n="BizPro"]{left:10px!important;right:auto!important;top:calc(128px + env(safe-area-inset-top,0px))!important;bottom:auto!important}
+ .vb[data-n="FanZone"]{right:10px!important;left:auto!important;top:calc(128px + env(safe-area-inset-top,0px))!important;bottom:auto!important}
+ .vb[data-n="FolioX"]{left:10px!important;right:auto!important;top:auto!important;bottom:calc(148px + env(safe-area-inset-bottom,0px))!important}
+ .vb[data-n="ShopNow"]{right:10px!important;left:auto!important;top:auto!important;bottom:calc(148px + env(safe-area-inset-bottom,0px))!important}
+ .vb canvas,.vb video{width:100%;height:100%;object-fit:cover;display:block;border-radius:9px}
+ .vb span{font-size:6px;left:3px;bottom:3px;padding:1px 4px}
+ body.introing .vb{opacity:0!important}
+}
+@media(max-width:380px){
+ .vb[data-n="BizPro"],.vb[data-n="FolioX"],.vb[data-n="FanZone"],.vb[data-n="ShopNow"]{width:56px!important;height:38px!important}
+}
+</style>
 </head>
 <body>
 <div id="bar"></div><div id="glow"></div><div id="dot"></div><div id="fl"></div>
