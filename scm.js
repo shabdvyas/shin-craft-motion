@@ -43,10 +43,12 @@ top.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"
 var ticking=false;window.addEventListener("scroll",function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var on=scrollY>600;top.style.opacity=on?"1":"0";top.style.pointerEvents=on?"auto":"none";ticking=false})},{passive:true});
 var page=(location.pathname.split("/").pop()||"index.html");
 var names={"services.html":"Services","portfolio.html":"Portfolio","pricing.html":"Plans & Prices","shop.html":"Shop","about.html":"About","policies.html":"Policies","tracking.html":"Track Order","cart.html":"Cart","payment.html":"Checkout","product.html":"Item"};
-if(names[page]){var bc=document.createElement("nav");bc.setAttribute("aria-label","Breadcrumb");
- bc.style.cssText="padding:96px 6vw 0;font:700 13px Helvetica,Arial,sans-serif;color:#5b7a96;position:relative;z-index:5";
+if(names[page]&&page!=="cart.html"&&page!=="payment.html"){var bc=document.createElement("nav");bc.setAttribute("aria-label","Breadcrumb");
+ bc.style.cssText="padding:150px 6vw 0;font:700 13px Helvetica,Arial,sans-serif;color:#5b7a96;position:relative;z-index:5";
  bc.innerHTML='<a href="index.html" style="color:#0b6bcb;text-decoration:none">Home</a> › <span id="scm-bc">'+names[page]+'</span>';
- var main=document.querySelector("main")||document.body;main.insertBefore(bc,main.firstChild);}
+ var main=document.querySelector("main")||document.body;main.insertBefore(bc,main.firstChild);
+ var ph=document.querySelector(".pagehero");if(ph)ph.style.paddingTop="22px";
+ if(page==="product.html"){var slug=new URLSearchParams(location.search).get("item");var it=SCM_CATALOG.find(function(x){return x.slug===slug});var bcEl=document.getElementById("scm-bc");if(it&&bcEl)bcEl.textContent=it.name;}}
 var dl=document.createElement("datalist");dl.id="scm-suggest";
 dl.innerHTML=SCM_CATALOG.map(function(it){return '<option value="'+it.name+'">'}).join("");document.body.appendChild(dl);
 document.querySelectorAll('.sitesearch input,#shopsearch,input[type="search"]').forEach(function(inp){inp.setAttribute("list","scm-suggest");inp.setAttribute("aria-label","Search items");});
@@ -67,7 +69,7 @@ window.scmCompare=function(slug){var c=compareList();var i=c.indexOf(slug);
 function renderCompareBar(){var c=compareList();var bar=document.getElementById("scm-cmpbar");
  if(!c.length){if(bar)bar.remove();return}
  if(!bar){bar=document.createElement("div");bar.id="scm-cmpbar";
-  bar.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0a2540;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;z-index:950;display:flex;gap:12px;align-items:center;font:700 14px Helvetica,Arial,sans-serif;box-shadow:0 16px 40px rgba(10,37,64,.4);max-width:94vw";
+  bar.style.cssText="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#0a2540;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;z-index:950;display:flex;gap:12px;align-items:center;font:700 14px Helvetica,Arial,sans-serif;box-shadow:0 16px 40px rgba(10,37,64,.4);max-width:94vw";
   document.body.appendChild(bar);}
  bar.innerHTML="<span>Compare: "+c.length+" item"+(c.length>1?"s":"")+'</span><button type="button" id="scm-cmpgo" style="background:#29a8ff;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:900">Compare Now</button><button type="button" id="scm-cmpclear" aria-label="Clear compare" style="background:transparent;color:#fff;border:0;font:inherit">✕</button>';
  bar.querySelector("#scm-cmpgo").addEventListener("click",showCompare);

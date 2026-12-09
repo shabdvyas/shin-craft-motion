@@ -35,7 +35,7 @@ h1{margin-top:18px;margin-bottom:18px}
 @media(hover:hover) and (pointer:fine){a,button{transition:scale .25s}button:hover{scale:1.12}#order:hover,#paynow:hover,#waorder:hover{scale:1.06}}
 :focus-visible{outline:3px solid #29a8ff;outline-offset:3px}
 </style>
-</head>
+<style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style></head>
 <body>
 <div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
 <div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>
@@ -71,7 +71,7 @@ function cartTotal(){ return cart.reduce(function(a, it){ return a + it.price * 
 function render(){
   var box = document.getElementById("items"), total = document.getElementById("total"), order = document.getElementById("order");
   if (!cart.length){
-    box.innerHTML = "<li>Your cart is empty. Go back and tap Add to Cart on any website type.</li>";
+    box.innerHTML = "<li>Your cart is empty. <a href=\"shop.html\">Go to Shop</a> and tap Add to Cart.</li>";
     total.textContent = ""; order.style.display = "none"; document.getElementById("paynow").style.display = "none"; document.getElementById("paylogos").style.display = "none"; document.getElementById("paynote").style.display = "none"; return;
   }
   box.innerHTML = cart.map(function(item, i){

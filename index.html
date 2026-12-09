@@ -364,7 +364,8 @@ html,body{overflow-x:clip}
   .vb[data-k="Intro"]:hover{scale:1.14}
   body.hov #dot{width:74px;height:74px;margin:-37px 0 0 -37px;opacity:.42}
 }
-#fl{width:350px;height:188px;margin:-94px 0 0 -175px}
+#fl{width:min(400px,86vw);height:214px;margin:-107px 0 0 -200px;z-index:160}
+#fl .fltag{position:absolute;left:12px;bottom:10px;background:rgba(10,37,64,.85);color:#fff;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;padding:6px 12px;border-radius:999px}
 .vb{contain:none}
 .vb span{max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
 .hs{height:260vh}
@@ -403,7 +404,7 @@ main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
   .vb.l{left:8px}.vb.r{right:8px}
 }
 </style>
-</head>
+<style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style></head>
 <body>
 <div id="bar"></div><div id="glow"></div><div id="dot"></div><div id="fl"></div><div id="tris" aria-hidden="true"></div>
 
@@ -476,9 +477,9 @@ main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
   <h2 class="rv"><span class="ln"><span>Plans</span></span><span class="ln"><span>&amp; Prices</span></span></h2>
   <div class="grid" id="sv"></div>
   <div class="svcgrid">
-    <article class="svccard up" data-product="monthly-plan"><h3><a class="plink" href="product.html?item=monthly-plan" style="color:inherit;text-decoration:none">Monthly Plan — ₹399/month</a></h3><p>4 scroll-animation websites every month. Revisions, delivery time and support are confirmed on WhatsApp before payment.</p><button class="addcart" data-shop="Monthly Plan" data-price="399">Order Now</button>
-    <article class="svccard up" data-product="website"><h3><a class="plink" href="product.html?item=website" style="color:inherit;text-decoration:none">Per Website — ₹160</a></h3><p>One scroll-based animation website. Revisions, delivery time and support are confirmed on WhatsApp before payment.</p><button class="addcart" data-shop="Website" data-price="160">Order Now</button>
-    <article class="svccard up" data-product="video-editing"><h3><a class="plink" href="product.html?item=video-editing" style="color:inherit;text-decoration:none">Video Editing — ₹499</a></h3><p>One video edit. Revisions, delivery time and support are confirmed on WhatsApp before payment.</p><button class="addcart" data-shop="Video Editing" data-price="499">Order Now</button>
+    <article class="svccard up" data-product="monthly-plan"><h3><a class="plink" href="product.html?item=monthly-plan" style="color:inherit;text-decoration:none">Monthly Plan — ₹399/month</a></h3><p>4 scroll-animation websites every month. Revisions, delivery time and support are confirmed on WhatsApp before payment.</p><button class="addcart" data-shop="Monthly Plan" data-price="399">Order Now</button></article>
+    <article class="svccard up" data-product="website"><h3><a class="plink" href="product.html?item=website" style="color:inherit;text-decoration:none">Per Website — ₹160</a></h3><p>One scroll-based animation website. Revisions, delivery time and support are confirmed on WhatsApp before payment.</p><button class="addcart" data-shop="Website" data-price="160">Order Now</button></article>
+    <article class="svccard up" data-product="video-editing"><h3><a class="plink" href="product.html?item=video-editing" style="color:inherit;text-decoration:none">Video Editing — ₹499</a></h3><p>One video edit. Revisions, delivery time and support are confirmed on WhatsApp before payment.</p><button class="addcart" data-shop="Video Editing" data-price="499">Order Now</button></article>
     <article class="svccard up"><h3>Custom Project</h3><p>Need something different? Describe it on WhatsApp and the price will be confirmed there. No fake discounts, ever.</p><a class="btn" style="margin-top:14px" href="https://wa.me/447466299851?text=Hi%20Shabd!%20I%20want%20a%20custom%20project%20from%20Shin%20Craft%20Motion." target="_blank" rel="noopener">Order Now</a></article>
   </div>
 <a class="viewall" href="pricing.html">See all plans &amp; prices →</a></section>
@@ -647,8 +648,8 @@ var secOff = [], ptrQueued = false;
 function cacheSecOff(){ secOff = []; for (var i = 0; i < secs.length; i++) secOff.push({el: secs[i], top: secs[i].offsetTop, h: secs[i].offsetHeight}); }
 cacheSecOff(); addEventListener("resize", cacheSecOff); addEventListener("load", cacheSecOff);
 addEventListener("pointermove", function(e){
-  if (MOBILE) return;
   mx = e.clientX; my = e.clientY;
+  if (MOBILE) return;
   if (ptrQueued) return; ptrQueued = true;
   requestAnimationFrame(function(){
     ptrQueued = false;
@@ -980,9 +981,24 @@ var WF = [
   function(x, t){ x.save(); x.scale(1.867, 1.5625); S["Fan Club"](x, t); x.restore(); },
   function(x, t){ E[3](x, t, SP); }
 ];
+var flTag = document.createElement("span"); flTag.className = "fltag"; fl.appendChild(flTag);
+function showFl(li, e){
+  wf = +li.dataset.i;
+  flTag.textContent = works[wf][0];
+  if (e && e.clientX){ mx = e.clientX; my = e.clientY; fx = mx; fy = my; }
+  fl.classList.add("on");
+  try { WF[wf](fx2, performance.now() / 1000); } catch(err) {}
+}
 $$("#wl li").forEach(function(li){
-  li.addEventListener("mouseenter", function(){ wf = +li.dataset.i; fl.classList.add("on"); });
+  li.setAttribute("tabindex", "0");
+  li.addEventListener("pointerenter", function(e){ showFl(li, e); });
+  li.addEventListener("mouseenter", function(e){ showFl(li, e); });
+  li.addEventListener("pointermove", function(e){ mx = e.clientX; my = e.clientY; if (!fl.classList.contains("on")) showFl(li, e); });
+  li.addEventListener("click", function(e){ showFl(li, e); });
+  li.addEventListener("focus", function(){ var r = li.getBoundingClientRect(); showFl(li, { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); });
+  li.addEventListener("pointerleave", function(){ fl.classList.remove("on"); });
   li.addEventListener("mouseleave", function(){ fl.classList.remove("on"); });
+  li.addEventListener("blur", function(){ fl.classList.remove("on"); });
 });
 
 /* ================= My Edits gallery cards ================= */
@@ -1297,7 +1313,7 @@ var zoomOff = [];
 function cacheMetrics(){
   cachedMax = document.documentElement.scrollHeight - innerHeight;
   measureGalleries();
-  zoomOff = zoomEls.map(function(z){ var r=z.parentElement.getBoundingClientRect(); return {el: z, mid: r.top + scrollY + z.parentElement.offsetHeight / 2}; });
+  zoomOff = Array.prototype.map.call(zoomEls, function(z){ var r=z.parentElement.getBoundingClientRect(); return {el: z, mid: r.top + scrollY + z.parentElement.offsetHeight / 2}; });
 }
 cacheMetrics(); addEventListener("resize", cacheMetrics); addEventListener("load", cacheMetrics);
 setTimeout(cacheMetrics, 6500); setInterval(cacheMetrics, 4000);
@@ -1309,8 +1325,12 @@ function tick(ts){
   if (!MOBILE){
     gx += (mx - gx) * .14; gy += (my - gy) * .14;
     glowEl.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
-    fx += (mx - fx) * .18; fy += (my - fy) * .18;
-    fl.style.transform = "translate3d(" + fx + "px," + fy + "px,0) scale(" + (fl.classList.contains("on") ? 1.12 : .6) + ")";
+  }
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches){
+    fx += (mx - fx) * .22; fy += (my - fy) * .22;
+    var cx = Math.max(210, Math.min(innerWidth - 210, fx));
+    var cy = Math.max(120, Math.min(innerHeight - 120, fy));
+    fl.style.transform = "translate3d(" + cx + "px," + cy + "px,0) scale(" + (fl.classList.contains("on") ? 1.12 : .6) + ")";
   }
   barEl.style.transform = "scaleX(" + (cachedMax > 0 ? Math.min(1, scrollY / cachedMax) : 0) + ")";
   zoomOff.forEach(function(z){
@@ -1325,7 +1345,7 @@ function tick(ts){
   var nowMs = performance.now(), T = nowMs / 1000;
   if (!document.hidden && nowMs - lastCanvasDraw >= 33){
     lastCanvasDraw = nowMs;
-    if (fl.classList.contains("on")) WF[wf](fx2, T);
+    if (fl.classList.contains("on")) { try { WF[wf](fx2, T); } catch(e) {} }
   }
   if (nowMs - lastRevealCheck >= 150){
     lastRevealCheck = nowMs;
