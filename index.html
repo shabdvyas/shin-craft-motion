@@ -97,7 +97,7 @@ nav a{text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:
 .flip span{display:block;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;animation:fl .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes fl{from{transform:rotateX(-90deg) translateY(60%);opacity:0}to{transform:none;opacity:1}}
 .hero p{max-width:520px;color:var(--mut);margin-top:4vh;line-height:1.5;position:relative;z-index:2;font-size:1.05rem}
-.ps{position:absolute;z-index:1;pointer-events:none;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.8) solid var(--col);opacity:.8;filter:drop-shadow(0 6px 14px rgba(11,107,203,.35));will-change:transform}
+.ps{position:absolute;z-index:1;pointer-events:none;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.8) solid var(--col);opacity:.35;filter:drop-shadow(0 6px 14px rgba(11,107,203,.22));will-change:transform}
 
 /* line-mask reveal — masked state only exists when JS is running (html.js);
    headings render visible by default so content is never permanently hidden */
@@ -370,7 +370,9 @@ html,body{overflow-x:clip}
 .vb span{max-width:calc(100% - 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
 .hs{height:260vh}
 /* === small triangles that move with scroll, across the whole homepage === */
-#tris{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#tris{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s ease}
+#tris.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#tris{display:none}}
 #tris i{position:absolute;left:0;top:0;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.8) solid var(--col);opacity:var(--o,.6);filter:drop-shadow(0 4px 10px rgba(11,107,203,.35));will-change:transform}
 @media(max-width:900px){
   .hs{height:230vh}
@@ -388,8 +390,9 @@ main.go{animation:mrFade 1.3s cubic-bezier(.2,.8,.2,1)}
 .hs h2{padding-left:0;padding-right:0}
 .track{width:max-content;max-width:none;padding-left:0;padding-right:24px}
 .vb.l{left:18px}.vb.r{right:18px}
-#tris{z-index:55}
-#tris i{opacity:var(--o,.8)}
+#tris{z-index:55;opacity:0}
+#tris.on{opacity:1}
+#tris i{opacity:var(--o,.55)}
 @media(max-width:900px){
   .hs{height:260vh}
   .hs .pin{padding-left:84px;padding-right:84px}
@@ -1292,15 +1295,15 @@ function updateGalleries(){
     if (gi === 0) SP = pr;
   });
 }
-/* small triangles across the whole homepage: fixed layer above sections
-   (z-index 55, below side boxes/nav), each triangle drifts continuously
-   with time, moves with scroll, rotates and sways sideways, wrapping
-   around the viewport so they are visible in every section. */
+/* small triangles, like before: they only appear and move while the
+   user is scrolling, then fade out when scrolling stops. No continuous
+   time-based rain. Fixed layer above sections (z-index 55, below side
+   boxes/nav); position/rotation are driven purely by scrollY. */
 var triEls = [];
 (function(){
   var layer = $("#tris"); if (!layer) return;
   var cols = ["#29a8ff","#0b6bcb","#5cc0ff","#1d8ff0"];
-  var n = MOBILE ? 12 : 20, html = "";
+  var n = MOBILE ? 9 : 14, html = "";
   for (var i = 0; i < n; i++){
     var sz = (MOBILE ? 8 : 10) + (i * 7) % (MOBILE ? 10 : 15);
     html += '<i style="--s:' + sz + 'px;--col:' + cols[i % 4] + ';--o:' + (.62 + (i % 4) * .11).toFixed(2) + '"></i>';
@@ -1311,23 +1314,24 @@ var triEls = [];
              sp: .14 + (i % 5) * .1, dir: i % 2 ? 1 : -1, rot: (i * 47) % 360 };
   });
 })();
-var triFrozenAt = null;
-function moveTriangles(ts){
+var triLayer = $("#tris"), triHideTimer = null;
+function triScrollPulse(){
+  if (!triLayer) return;
+  triLayer.classList.add("on");
+  if (triHideTimer) clearTimeout(triHideTimer);
+  triHideTimer = setTimeout(function(){ triLayer.classList.remove("on"); }, 650);
+}
+addEventListener("scroll", triScrollPulse, { passive: true });
+function moveTriangles(){
+  if (!triLayer || !triLayer.classList.contains("on")) return;
   var vh = innerHeight, vw = innerWidth, span = vh + 100;
-  /* Gentle drift only for the first ~2 viewport heights of scrolling;
-     after that the triangles freeze in place so they never keep
-     falling over the content while the customer reads/orders. */
-  if (triFrozenAt === null && scrollY >= vh * 2) triFrozenAt = ts || performance.now();
-  var effTs = triFrozenAt === null ? (ts || 0) : triFrozenAt;
-  var effScroll = triFrozenAt === null ? scrollY : vh * 2;
-  var tsec = effTs / 1000;
   for (var i = 0; i < triEls.length; i++){
     var t = triEls[i];
-    var drift = effScroll * t.sp + tsec * (14 + (i % 5) * 7);
+    var drift = scrollY * t.sp;
     var y = ((t.y * span - drift * t.dir) % span + span) % span - 50;
-    var x = t.x * vw + Math.sin(tsec * .7 + i * 1.7) * 30 + Math.sin(effScroll / 240 + i) * 18;
+    var x = t.x * vw + Math.sin(scrollY / 240 + i * 1.7) * 26;
     x = Math.max(6, Math.min(vw - 40, x));
-    t.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (t.rot + effScroll * .14 * t.dir + tsec * 24 * t.dir).toFixed(1) + "deg)";
+    t.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (t.rot + scrollY * .14 * t.dir).toFixed(1) + "deg)";
   }
 }
 var lastCanvasDraw = 0, lastRevealCheck = 0, lastTick = 0, cachedMax = 0;
@@ -1363,7 +1367,7 @@ function tick(ts){
   psEls.forEach(function(s, i){
     s.style.transform = "translate3d(" + (Math.sin(psScroll / 200 + i * 2.1) * 30) + "px," + (psScroll * parseFloat(s.dataset.s)) + "px,0) rotate(" + (psScroll * .25) + "deg)";
   });
-  moveTriangles(ts || performance.now());
+  moveTriangles();
   updateGalleries();
   var nowMs = performance.now(), T = nowMs / 1000;
   if (!document.hidden && nowMs - lastCanvasDraw >= 33){
