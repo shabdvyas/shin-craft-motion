@@ -1057,6 +1057,9 @@ nav{background:rgba(255,241,224,.92)!important;border-bottom:1px solid #f3c79b}
 .chat{background:#fffdf8;border-color:#f3c79b;box-shadow:0 30px 80px rgba(217,93,8,.22)}
 .m.bot{background:#ffe8d1;color:#161006}
 .m.me{background:#161006;color:#ffd21f}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid #f3c79b;background:#fffdf8}
+.chip{border:1.5px solid #f5821f;background:#fff1e0;color:#161006;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer}
+.chip:hover{background:#ffd21f}
 .chat button{background:#f5821f;color:#161006}
 footer{background:linear-gradient(180deg,#ffe3c2,#ffd9ae);border-top:2px solid #161006}
 footer h2{color:#161006}
@@ -1085,6 +1088,16 @@ details{background:#fffdf8;border-color:#f3c79b}
 h2 .ln span{box-shadow:inset 0 -.18em 0 rgba(255,210,31,.75)}
 @media(max-width:820px){nav{background:rgba(255,241,224,.97)!important}}
 </style>
+<style id="true3d-radio">
+.radioscene{min-height:420px;background:transparent!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.rwall,.rwin,.rshelf,.rplant,.rdesk{display:none!important}
+#radiocanvas{background:transparent}
+.radio3d{width:min(760px,96%);height:380px;margin:10px auto 30px;animation:none;filter:none;border-radius:0}
+#radiocanvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#radiocanvas:active{cursor:grabbing}
+.radiofallback{position:absolute;inset:auto 12px 44px 12px;background:rgba(22,16,6,.85);color:#ffd21f;font-weight:800;border-radius:14px;padding:12px}
+@media(max-width:820px){.radioscene{min-height:340px}.radio3d{height:300px}}
+</style>
 </head>
 <body>
 <div id="bar"></div><div id="glow"></div><div id="dot"></div><div id="fl"></div>
@@ -1108,15 +1121,11 @@ h2 .ln span{box-shadow:inset 0 -.18em 0 rgba(255,210,31,.75)}
   <div class="cta-row"><a class="btn" href="services.html">Explore Services</a><a class="btn alt" href="#chat">Start Your Project</a></div>
 <div class="radiowrap" id="radio">
  <div class="radioscene" id="radioscene">
-  <div class="rwall"></div><div class="rwin"></div><div class="rshelf"></div><div class="rplant"></div>
-  <div class="radio3d" id="radio3d" role="img" aria-label="Orange nostalgic radio">
-   <div class="radioframe">
-    <img src="radio.webp" alt="Real orange nostalgic vintage radio on a desk" draggable="false" loading="eager" decoding="async">
-    <div id="needle" aria-hidden="true"></div>
-    <div class="radioshine" aria-hidden="true"></div>
-   </div>
+  <div class="radio3d" id="radio3d" role="img" aria-label="Interactive 3D orange nostalgic radio - drag to rotate">
+   <canvas id="radiocanvas" aria-hidden="true"></canvas>
+   <div class="radiofallback" id="radiofallback" hidden>3D radio load nahi hua. Station chuno, order chalega.</div>
   </div>
-  <div class="rdesk"></div><div class="radiohint">↔ Drag karke radio ghumao</div>
+  <div class="radiohint">↔ Drag karke radio ghumao</div>
  </div>
  <div class="radioctl">
   <div class="stations" role="group" aria-label="Tune a service">
@@ -1235,6 +1244,7 @@ h2 .ln span{box-shadow:inset 0 -.18em 0 rgba(255,210,31,.75)}
   <div class="chat">
     <header><i></i><span>Dustin — Shin Craft Motion assistant<br><small>AI assistant &middot; replies instantly &middot; order details go straight to Shabd&rsquo;s WhatsApp</small></span></header>
     <div id="log"><div class="m bot">Hi! I&rsquo;m Dustin, the Shin Craft Motion assistant. Ask me about pricing, website types, or how to order.</div></div>
+    <div class="chips"><button type="button" class="chip">Price list</button><button type="button" class="chip">Order kaise kare</button><button type="button" class="chip">Payment</button><button type="button" class="chip">Delivery</button><button type="button" class="chip">Website price</button><button type="button" class="chip">2 website + 1 reel total</button></div>
     <form id="cf"><input id="ci" placeholder="Type your message&hellip;" autocomplete="off" required><button type="submit">Send</button></form>
   </div>
 </section>
@@ -1987,14 +1997,84 @@ function bot(t){ setTimeout(function(){ msg(t, "bot"); }, 350); }
 bot("Scroll up & pick a website type (or tell me later). What's your name?");
 var SCM_CATALOG=[{"slug": "ai-song", "name": "AI Song", "cart": "AI Song", "price": 80, "unit": "", "cat": "AI", "icon": "🎵", "desc": "Your own AI song, ready to share.", "features": ["Made specially for your topic", "Ready to share online", "High-quality final file", "Revisions agreed on WhatsApp before work starts"], "included": ["One final AI file", "Ready to share", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "logo-design", "name": "Logo Design", "cart": "Logo Design", "price": 99, "unit": "", "cat": "Design", "icon": "△", "desc": "Clean logo for your brand.", "features": ["Clean premium look", "Made for your brand/topic", "High-quality final file", "Ready to share online", "Revisions agreed on WhatsApp before work starts"], "included": ["One final design file", "Ready to use online", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "thumbnail", "name": "Thumbnail", "cart": "Thumbnail", "price": 49, "unit": "", "cat": "Design", "icon": "▶️", "desc": "Click-worthy video thumbnail.", "features": ["Clean premium look", "Made for your brand/topic", "High-quality final file", "Ready to share online", "Revisions agreed on WhatsApp before work starts"], "included": ["One final design file", "Ready to use online", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "reel-edit", "name": "Reel Edit", "cart": "Reel Edit", "price": 199, "unit": "/ reel", "cat": "Video", "icon": "🎬", "desc": "Sharp reel edit with sound.", "features": ["Sharp cuts and clean pacing", "Sound design and music sync", "Captions/text where needed", "Made for phone viewing", "Final video file ready to post"], "included": ["One edited video", "Sound + captions setup", "Ready-to-post final file", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "poster", "name": "Poster", "cart": "Poster", "price": 79, "unit": "", "cat": "Design", "icon": "🖼️", "desc": "Bold poster design.", "features": ["Clean premium look", "Made for your brand/topic", "High-quality final file", "Ready to share online", "Revisions agreed on WhatsApp before work starts"], "included": ["One final design file", "Ready to use online", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "ai-image", "name": "AI Image", "cart": "AI Image", "price": 59, "unit": "", "cat": "AI", "icon": "✦", "desc": "Custom AI image artwork.", "features": ["Made specially for your topic", "Ready to share online", "High-quality final file", "Revisions agreed on WhatsApp before work starts"], "included": ["One final AI file", "Ready to share", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "app-development", "name": "App Development", "cart": "App Development", "price": 999, "unit": "", "cat": "App", "icon": "📱", "desc": "Premium quality app development.", "features": ["Premium look and smooth screens", "Made around your idea", "Mobile-first design", "Scope confirmed on WhatsApp before work starts"], "included": ["App screens and flow as agreed", "Scope confirmed on WhatsApp before payment", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "app-development-basic", "name": "App Development Basic", "cart": "App Development Basic", "price": 499, "unit": "", "cat": "App", "icon": "📱", "desc": "Basic quality app development.", "features": ["Premium look and smooth screens", "Made around your idea", "Mobile-first design", "Scope confirmed on WhatsApp before work starts"], "included": ["App screens and flow as agreed", "Scope confirmed on WhatsApp before payment", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "business-website", "name": "Business Website", "cart": "Business website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🏢", "desc": "Services, team, contact and trust.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "portfolio-website", "name": "Portfolio Website", "cart": "Portfolio website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🎨", "desc": "Showcase your work with style.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "fan-club-website", "name": "Fan Club Website", "cart": "Fan Club website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "⭐", "desc": "Community, news and galleries.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "shop-website", "name": "Shop Website", "cart": "Shop website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🛍️", "desc": "Products, cart and checkout.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "gaming-website", "name": "Gaming Website", "cart": "Gaming website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🎮", "desc": "Bold, neon, high-energy.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "restaurant-website", "name": "Restaurant Website", "cart": "Restaurant website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🍽️", "desc": "Menu, booking and tasty photos.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "clinic-website", "name": "Clinic Website", "cart": "Clinic website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🏥", "desc": "Doctors, appointments and trust.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "school-website", "name": "School Website", "cart": "School website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🎓", "desc": "Admissions, classes and results.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "real-estate-website", "name": "Real Estate Website", "cart": "Real Estate website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🏠", "desc": "Homes, prices and site visits.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "fitness-website", "name": "Fitness Website", "cart": "Fitness website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "💪", "desc": "Plans, trainers and bookings.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "landing-page-website", "name": "Landing Page Website", "cart": "Landing Page website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🎯", "desc": "One focused page for one offer.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "ecommerce-website", "name": "E-commerce Website", "cart": "E-commerce website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🛒", "desc": "Products, cart and checkout.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "personal-website", "name": "Personal Website", "cart": "Personal website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "👤", "desc": "Your own page on the internet.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "website", "name": "Per Website", "cart": "Website", "price": 160, "unit": "/ website", "cat": "Website", "icon": "🌐", "desc": "One scroll-based animation website — smooth, responsive and fast.", "features": ["Scroll-based animation design", "Mobile-friendly responsive layout", "Fast loading pages", "Your content, photos and links placed professionally", "WhatsApp/contact button for enquiries"], "included": ["One complete website", "Design + animation setup", "Mobile + desktop layout", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "monthly-plan", "name": "Monthly Plan", "cart": "Monthly Plan", "price": 399, "unit": "/ month", "cat": "Plan", "icon": "📅", "desc": "4 scroll-animation websites every month.", "features": ["4 websites every month", "Scroll-animation design", "Mobile-friendly and fast", "Best for creators and small brands"], "included": ["4 websites in the month", "Same quality as per-website plan", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "video-editing", "name": "Video Editing", "cart": "Video Editing", "price": 499, "unit": "/ edit", "cat": "Video", "icon": "🎞️", "desc": "Reels, shorts and YouTube edits with sharp cuts and sound design.", "features": ["Sharp cuts and clean pacing", "Sound design and music sync", "Captions/text where needed", "Made for phone viewing", "Final video file ready to post"], "included": ["One edited video", "Sound + captions setup", "Ready-to-post final file", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "youtube-video-editing", "name": "YouTube Video Editing", "cart": "Video Editing", "price": 499, "unit": "/ edit", "cat": "Video", "icon": "▶️", "desc": "Clean pacing and polish for YouTube videos.", "features": ["Sharp cuts and clean pacing", "Sound design and music sync", "Captions/text where needed", "Made for phone viewing", "Final video file ready to post"], "included": ["One edited video", "Sound + captions setup", "Ready-to-post final file", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "cinematic-video-editing", "name": "Cinematic Video Editing", "cart": "Video Editing", "price": 499, "unit": "/ edit", "cat": "Video", "icon": "🎥", "desc": "Film-style colour, rhythm and impact.", "features": ["Sharp cuts and clean pacing", "Sound design and music sync", "Captions/text where needed", "Made for phone viewing", "Final video file ready to post"], "included": ["One edited video", "Sound + captions setup", "Ready-to-post final file", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "promotional-video-editing", "name": "Promotional Video Editing", "cart": "Video Editing", "price": 499, "unit": "/ edit", "cat": "Video", "icon": "📣", "desc": "Promo edits that show your product clearly.", "features": ["Sharp cuts and clean pacing", "Sound design and music sync", "Captions/text where needed", "Made for phone viewing", "Final video file ready to post"], "included": ["One edited video", "Sound + captions setup", "Ready-to-post final file", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "social-media-video-editing", "name": "Social Media Video Editing", "cart": "Video Editing", "price": 499, "unit": "/ edit", "cat": "Video", "icon": "📱", "desc": "Edits made for social feeds and shorts.", "features": ["Sharp cuts and clean pacing", "Sound design and music sync", "Captions/text where needed", "Made for phone viewing", "Final video file ready to post"], "included": ["One edited video", "Sound + captions setup", "Ready-to-post final file", "Delivery time confirmed on WhatsApp before payment"]}, {"slug": "instagram-reels-editing", "name": "Instagram Reels Editing", "cart": "Reel Edit", "price": 199, "unit": "/ reel", "cat": "Video", "icon": "🎬", "desc": "Sharp cuts, captions and sound for reels.", "features": ["Sharp cuts and clean pacing", "Sound design and music sync", "Captions/text where needed", "Made for phone viewing", "Final video file ready to post"], "included": ["One edited video", "Sound + captions setup", "Ready-to-post final file", "Delivery time confirmed on WhatsApp before payment"]}];
 function scmBrain(v,lang){
-  var q=(" "+v.toLowerCase()+" "), hi = lang==="hi" || /(kya|hai|chahiye|kitna|kitne|bhai|karo|batao|mujhe|kaise|hoga|lagega|dena|wala|wali)/.test(q);
+  window.__scmCtx=window.__scmCtx||{};
+  var ctx=window.__scmCtx;
+  var q=(" "+v.toLowerCase()+" ");
+  q=q.replace(/websit+e?|webste|web site/g,"website").replace(/prise|prize|pric/g,"price").replace(/oder|ordar/g,"order").replace(/paymnt|paymant/g,"payment").replace(/thumnail|thumbnel/g,"thumbnail").replace(/vedio|vido/g,"video").replace(/instgram|insta gram/g,"instagram").replace(/watsapp|whatsap|whtsapp/g,"whatsapp").replace(/delivry|delvery/g,"delivery").replace(/refand|refound/g,"refund").replace(/logoo/g,"logo").replace(/ril edit/g,"reel edit");
+  var _q=q, hi = lang==="hi" || /(kya|hai|chahiye|kitna|kitne|bhai|karo|batao|mujhe|kaise|hoga|lagega|dena|wala|wali|kab|kaha|kaun|kyu|nahi|acha|theek|dhanyavaad|shukriya)/.test(q);
   function L(en,hn){return hi?hn:en;}
-  for(var i=0;i<SCM_CATALOG.length;i++){var it=SCM_CATALOG[i];
+  var _skipCat=/(vs|versus|compare|budget|total)/.test(q)||/\d+\s*(website|reel|logo|thumbnail|poster|video|app|song|image)/.test(q);
+  var _cat=_skipCat?[]:SCM_CATALOG.slice().sort(function(a,b){return b.name.length-a.name.length;});
+  for(var i=0;i<_cat.length;i++){var it=_cat[i];
     var key=it.name.toLowerCase().replace(" website","").replace(" design","");
     if(q.indexOf(it.name.toLowerCase())>-1 || (key.length>3 && q.indexOf(key)>-1 && /(price|kitna|cost|chahiye|buy|order|detail|₹|rs)/.test(q)))
-      return L(it.name+" is ₹"+it.price+it.unit+". "+it.desc+" Full details: product.html?item="+it.slug+" — or add it to cart from there.",
-               it.name+" ka price ₹"+it.price+it.unit+" hai. "+it.desc+" Full detail yaha dekho: product.html?item="+it.slug);
+      {ctx.item=it.name; ctx.itemPrice=it.price; return L(it.name+" is ₹"+it.price+it.unit+". "+it.desc+" Full details: product.html?item="+it.slug+" — or add it to cart from there.",
+               it.name+" ka price ₹"+it.price+it.unit+" hai. "+it.desc+" Full detail yaha dekho: product.html?item="+it.slug);}
   }
+
+  if(/(thank|shukriya|dhanyavaad|great|awesome|badhiya|mast)/.test(q)) return L("You're welcome! Want to order something, or ask about any price? WhatsApp: +44 7466 299851","Welcome bhai! Kuch order karna hai ya koi price puchna hai? WhatsApp: +44 7466 299851");
+  if(/(bye|goodbye|alvida|see you|baad me)/.test(q)) return L("Bye! Jab bhi website, video ya app chahiye ho, yahi aa jana. WhatsApp: +44 7466 299851","Bye bhai! Jab bhi website, video ya app chahiye ho, yahi aa jana. WhatsApp: +44 7466 299851");
+  if(/(who are you|tum kaun|aap kaun|your name|tera naam|tumhara naam)/.test(q)) return L("I'm Dustin, the Shin Craft Motion AI assistant. I answer prices, services, payment and ordering questions instantly. Founder: Shabd Vyas.","Main Dustin hoon, Shin Craft Motion ka AI assistant. Price, service, payment aur order ke sawalo ka jawab turant deta hoon. Founder: Shabd Vyas.");
+  if(/(founder|owner|shabd|malik|banaya kisne|kisne banaya)/.test(q)) return L("Founder of Shin Craft Motion is Shabd Vyas. Portfolio: shabdvyas.in · Instagram: @shabdvyas.in","Shin Craft Motion ke Founder Shabd Vyas hai. Portfolio: shabdvyas.in · Instagram: @shabdvyas.in");
+  if(/(shabdvyas\.in|personal portfolio|apna portfolio)/.test(q)) return L("Shabd's portfolio: https://shabdvyas.in — and Shin Craft Motion work samples are at portfolio.html","Shabd ka portfolio: https://shabdvyas.in — aur Shin Craft Motion ke work samples portfolio.html par hai.");
+  if(/(game|apex|racing)/.test(q)) return L("Play our racing game APEX VELOCITY: https://game.shincraftmotion.com","Hamara racing game APEX VELOCITY khelo: https://game.shincraftmotion.com");
+  if(/(e-?mail|mail id|gmail)/.test(q)) return L("Email: shabdvyas9@gmail.com · WhatsApp: +44 7466 299851","Email: shabdvyas9@gmail.com · WhatsApp: +44 7466 299851");
+  if(/(gpay|google pay|phonepe|paytm|bhim|amazon pay|whatsapp pay|qr|scan|pc|computer|laptop)/.test(q)) return L("We accept all UPI apps: Google Pay, PhonePe, Paytm, BHIM UPI, Amazon Pay and WhatsApp Pay. On PC, scan the QR code on payment.html with your phone — amount is pre-filled from your cart.","Sab UPI apps chalte hai: Google Pay, PhonePe, Paytm, BHIM UPI, Amazon Pay aur WhatsApp Pay. PC par payment.html ka QR code phone se scan karo — amount cart se pehle se bhara hota hai.");
+  if(/(discount|offer|cheap|sasta|free|kam price|less)/.test(q)) return L("Prices are already pocket-friendly: website ₹160, monthly ₹399 for 4 websites, reel ₹199, logo ₹99. For any special offer, ask on WhatsApp +44 7466 299851.","Price pehle se hi pocket-friendly hai: website ₹160, monthly ₹399 me 4 websites, reel ₹199, logo ₹99. Special offer ke liye WhatsApp +44 7466 299851 par pucho.");
+  if(/(domain|hosting|server)/.test(q)) return L("Website design is ₹160. Domain/hosting depends on the name you pick — message WhatsApp +44 7466 299851 and Shabd will guide you with the exact cost before you pay anything.","Website design ₹160 hai. Domain/hosting tumhare chune naam par depend karta hai — WhatsApp +44 7466 299851 par message karo, payment se pehle exact cost bata diya jayega.");
+  if(/(revision|change|badlav|edit kar|correction|sudhar)/.test(q)) return L("Revisions are agreed on WhatsApp before work starts, so everything is clear. Policy: policies.html","Revision kaam shuru hone se pehle WhatsApp par confirm hota hai, taaki sab clear rahe. Policy: policies.html");
+  if(/(order id|screenshot|proof|confirm)/.test(q)) return L("After payment, send your Order ID + payment screenshot on WhatsApp +44 7466 299851. Your order is confirmed after that screenshot is checked.","Payment ke baad Order ID + payment screenshot WhatsApp +44 7466 299851 par bhejo. Screenshot check hone ke baad order confirm hota hai.");
+  if(/(advance|full payment|pehle payment|baad me payment|cod|cash)/.test(q)) return L("Payment is by UPI at checkout (payment.html), amount = cart total. Then send Order ID + screenshot on WhatsApp. No cash/COD.","Payment checkout par UPI se hota hai (payment.html), amount = cart total. Fir Order ID + screenshot WhatsApp par bhejo. Cash/COD nahi hai.");
+  if(/(trust|genuine|real hai|fraud|scam|safe)/.test(q)) return L("Shin Craft Motion is run by founder Shabd Vyas — portfolio shabdvyas.in, Instagram @shabdvyas.in, WhatsApp +44 7466 299851. Policies are open at policies.html, and delivery time is confirmed before payment.","Shin Craft Motion founder Shabd Vyas chalata hai — portfolio shabdvyas.in, Instagram @shabdvyas.in, WhatsApp +44 7466 299851. Policies policies.html par khuli hai, aur delivery time payment se pehle confirm hota hai.");
+  if(/(location|address|kaha|city|india)/.test(q)) return L("Shin Craft Motion works online for customers everywhere in India. Contact: WhatsApp +44 7466 299851, email shabdvyas9@gmail.com.","Shin Craft Motion online kaam karta hai, pure India ke customers ke liye. Contact: WhatsApp +44 7466 299851, email shabdvyas9@gmail.com.");
+  if(/(youtube|channel)/.test(q)) return L("YouTube video editing is ₹499/edit. Order from shop.html or WhatsApp +44 7466 299851.","YouTube video editing ₹499/edit hai. shop.html se order karo ya WhatsApp +44 7466 299851.");
+  if(/(social|linkedin|github|twitter)/.test(q)) return L("Instagram @shabdvyas.in + @shincraftmotion · LinkedIn: linkedin.com/in/shabdvyas · GitHub: github.com/shabdvyas · Portfolio: shabdvyas.in","Instagram @shabdvyas.in + @shincraftmotion · LinkedIn: linkedin.com/in/shabdvyas · GitHub: github.com/shabdvyas · Portfolio: shabdvyas.in");
+  if(/(hindi|english|language|bhasha)/.test(q)) return L("I understand both Hindi/Hinglish and English — ask in whichever you like!","Main Hindi/Hinglish aur English dono samajhta hoon — jis me chaaho pucho!");
+  if(/(urgent|jaldi|fast|today|aaj)/.test(q)) return L("For urgent work, message WhatsApp +44 7466 299851 directly — delivery time will be confirmed there before payment.","Urgent kaam ke liye seedha WhatsApp +44 7466 299851 par message karo — delivery time payment se pehle wahi confirm hoga.");
+
+  var _nm=v.match(/(?:mera naam|my name is|i am|main)\s+([A-Za-z]{2,20})/i);
+  if(_nm && /(mera naam|my name)/i.test(v) && !/(kya|what)/i.test(v)){ctx.name=_nm[1];return L("Nice to meet you, "+ctx.name+"! Bolo, kya banana hai — website, reel, logo ya app?","Nice to meet you, "+ctx.name+" bhai! Bolo, kya banana hai — website, reel, logo ya app?");}
+  if(/(mera naam kya|my name|naam yaad)/.test(q)) return ctx.name?L("Your name is "+ctx.name+" — yaad hai mujhe!","Tumhara naam "+ctx.name+" hai — yaad hai bhai!"):L("You haven't told me your name yet — bata do, yaad rakh lunga!","Abhi naam nahi bataya bhai — bata do, yaad rakh lunga!");
+  if(/(kaise ho|how are you|kya haal)/.test(q)) return L("Main badhiya hoon bhai! Tum batao, aaj kya banana hai — website ₹160 se shuru hai.","Main badhiya hoon bhai! Tum batao, aaj kya banana hai — website ₹160 se shuru hai.");
+  if(/(kya kar sakte|what can you do|tum kya|capabilities)/.test(q)) return L("Main Dustin hoon — price bata sakta hoon, total calculate kar sakta hoon (jaise '2 website + 1 reel'), budget ke hisaab se suggest kar sakta hoon, payment/order/delivery sab samjha sakta hoon. Kuch bhi pucho!","Main Dustin hoon — price bata sakta hoon, total calculate kar sakta hoon (jaise '2 website + 1 reel'), budget ke hisaab se suggest kar sakta hoon, payment/order/delivery sab samjha sakta hoon. Kuch bhi pucho!");
+  // calculation: quantities of items
+  var _prices={website:160,site:160,reel:199,logo:99,thumbnail:49,poster:79,video:499,app:999,song:80,image:59};
+  var _calc=[...q.matchAll(/(\d+)\s*(website|site|reel|logo|thumbnail|poster|video|app|song|image)/g)];
+  if(_calc.length && /(total|kitna|kitne|\+|plus|aur|and)/.test(q)){
+    var _tot=0,_parts=[],_webs=0;
+    _calc.forEach(function(m){var n=+m[1],k=m[2];_tot+=n*_prices[k];_parts.push(n+" × "+k+" (₹"+_prices[k]+")");if(k==="website"||k==="site")_webs+=n;});
+    var _tip=_webs>=3?L(" Tip: Monthly Plan ₹399 me 4 websites milti hai, wo sasta padega!"," Tip bhai: Monthly Plan ₹399 me 4 websites milti hai, wo sasta padega!"):"";
+    return L(_parts.join(" + ")+" = ₹"+_tot+" total."+_tip+" Order karna hai to Add to Cart karo, fir payment.html par QR/UPI.","Bhai hisaab ye raha: "+_parts.join(" + ")+" = ₹"+_tot+" total."+_tip+" Order ke liye Add to Cart karo, fir payment.html par QR/UPI.");
+  }
+  if(/^[\d\s\+\-\*\/\(\)\.]+$/.test(v.trim()) && /\d/.test(v) && /[\+\-\*\/]/.test(v)){
+    try{var _r=Function("return ("+v.trim()+")")(); if(isFinite(_r)) return L(v.trim()+" = "+_r,"Bhai, "+v.trim()+" = "+_r);}catch(e){}
+  }
+  // comparisons
+  if(/(vs|versus|compare|difference|fark)/.test(q) && /(monthly|plan)/.test(q) && /website/.test(q))
+    return L("Per Website ₹160 ek website ke liye best hai. Monthly Plan ₹399 me 4 websites — agar 3 ya zyada website chahiye to monthly plan sasta padta hai.","Bhai, Per Website ₹160 ek website ke liye best hai. Monthly Plan ₹399 me 4 websites — 3 ya zyada chahiye to monthly plan sasta padega.");
+  if(/(vs|versus|compare|difference|fark)/.test(q) && /app/.test(q))
+    return L("App Basic ₹499 simple app ke liye hai. Premium App ₹999 me zyada screens/features aur premium look milta hai. Scope WhatsApp par confirm hota hai.","Bhai, App Basic ₹499 simple app ke liye hai. Premium App ₹999 me zyada screens/features aur premium look milta hai.");
+  if(/(vs|versus|compare|difference|fark)/.test(q) && /(reel|video)/.test(q))
+    return L("Reel Edit ₹199 short reel ke liye hai. Video Editing ₹499 lambi/YouTube video ke liye hai, zyada polish ke saath.","Bhai, Reel Edit ₹199 short reel ke liye hai. Video Editing ₹499 lambi/YouTube video ke liye hai.");
+  // budget recommendation
+  var _bud=q.match(/(?:budget|paise|rupaye|rs|₹)\D{0,12}(\d{2,5})/)||q.match(/(\d{2,5})\s*(?:rupee|rupaye|rs|₹|budget)/);
+  if(_bud || /(suggest|recommend|kya lu|kya lun|confuse|samajh nahi|best kya)/.test(q)){
+    var b=_bud?+_bud[1]:(ctx.budget||0); if(b)ctx.budget=b;
+    if(b&&b<60) return L("₹"+b+" budget me Thumbnail ₹49 ya AI Image ₹59 best rahega bhai. Order: shop.html","₹"+b+" budget me Thumbnail ₹49 ya AI Image ₹59 best rahega bhai. Order: shop.html");
+    if(b&&b<160) return L("₹"+b+" budget me Logo ₹99, AI Song ₹80 ya Poster ₹79 le sakte ho bhai. Thoda badhao to Website ₹160 bhi aa jayegi!","₹"+b+" budget me Logo ₹99, AI Song ₹80 ya Poster ₹79 le sakte ho bhai. Thoda badhao to Website ₹160 bhi aa jayegi!");
+    if(b&&b<400) return L("₹"+b+" budget me Website ₹160 ya Reel Edit ₹199 best hai bhai. Dono chahiye to ₹359 total hoga.","₹"+b+" budget me Website ₹160 ya Reel Edit ₹199 best hai bhai. Dono chahiye to ₹359 total hoga.");
+    if(b&&b<1000) return L("₹"+b+" budget me Monthly Plan ₹399 (4 websites), Video Editing ₹499 ya App Basic ₹499 — teeno strong options hai bhai.","₹"+b+" budget me Monthly Plan ₹399 (4 websites), Video Editing ₹499 ya App Basic ₹499 — teeno strong options hai bhai.");
+    if(b) return L("₹"+b+" budget me Premium App ₹999 ya Monthly Plan + Reel combo best rahega bhai. WhatsApp par plan bana dete hai: +44 7466 299851","₹"+b+" budget me Premium App ₹999 ya Monthly Plan + Reel combo best rahega bhai.");
+    return L("Bhai, pehle ye batao kaam kya hai — dukaan/business ke liye Website ₹160, Instagram ke liye Reel ₹199, YouTube ke liye Thumbnail ₹49 + Video ₹499, brand ke liye Logo ₹99. Budget bata do, exact suggest kar dunga!","Bhai, pehle ye batao kaam kya hai — dukaan/business ke liye Website ₹160, Instagram ke liye Reel ₹199, YouTube ke liye Thumbnail ₹49 + Video ₹499, brand ke liye Logo ₹99. Budget bata do, exact suggest kar dunga!");
+  }
+  if(/(dukaan|shop ke liye|business ke liye|restaurant|clinic|school)/.test(q) && !/(price|kitna)/.test(q))
+    return L("Business ke liye scroll-animation Website ₹160 best hai bhai — services, photos, WhatsApp button sab hoga. Monthly Plan ₹399 me 4 websites bhi hai.","Business ke liye scroll-animation Website ₹160 best hai bhai — services, photos, WhatsApp button sab hoga.");
+  if(/(instagram.*(grow|follower|reach)|follower badh)/.test(q))
+    return L("Instagram ke liye Reel Edit ₹199 best hai bhai — sharp cuts, captions, sound sync. Regular reels se reach badhti hai.","Instagram ke liye Reel Edit ₹199 best hai bhai — sharp cuts, captions, sound sync.");
+  if(/(uska|usi ka|wo wala|wahi|that one|same wala)/.test(q) && ctx.item)
+    return L("Haan bhai, "+ctx.item+" ₹"+ctx.itemPrice+" ka hai. Order karna hai to shop.html se Add to Cart karo, fir payment.html par QR/UPI.","Haan bhai, "+ctx.item+" ₹"+ctx.itemPrice+" ka hai. Order ke liye shop.html se Add to Cart karo.");
+  if(/(app basic|basic app|app development basic)/.test(q)) return L("App Development Basic is ₹499. Premium App Development is ₹999. Details: product.html?item=app-development-basic","App Development Basic ₹499 hai. Premium App Development ₹999 hai. Detail: product.html?item=app-development-basic");
+  if(/(website|site) (price|kitna|cost|charge)/.test(q) || /(website|site) ka price/.test(q)) return L("One website is ₹160. Monthly plan: ₹399/month for 4 websites. Order: shop.html","Ek website ₹160 hai. Monthly plan: ₹399/month me 4 websites. Order: shop.html");
   if(/(track|order status|mera order|status)/.test(q)) return L("Track your order: tracking.html — enter your Order ID, then check status on WhatsApp +44 7466 299851. Status stays pending until payment screenshot is confirmed.","Order track karne ke liye tracking.html kholo, Order ID dalo, fir WhatsApp +44 7466 299851 par status check karo. Payment screenshot confirm hone tak status pending rehta hai.");
   if(/(refund|revision|policy|policies|privacy|terms|delivery policy)/.test(q)) return L("All policies: policies.html — Privacy, Terms, Refund, Revision and Delivery. Revisions and delivery time are confirmed on WhatsApp before work starts.","Saari policies policies.html par hai — Privacy, Terms, Refund, Revision, Delivery. Revision aur delivery time kaam shuru hone se pehle WhatsApp par confirm hota hai.");
   if(/(pay|upi|payment|checkout|paisa|paise)/.test(q)) return L("Pay by UPI at checkout: payment.html (amount = cart total). Then send your Order ID + payment screenshot on WhatsApp +44 7466 299851. Status stays pending until confirmed — no fake success.","Payment UPI se checkout par hota hai: payment.html (amount = cart total). Fir Order ID + payment screenshot WhatsApp +44 7466 299851 par bhejo. Confirm hone tak status pending rehta hai.");
@@ -2006,24 +2086,31 @@ function scmBrain(v,lang){
   if(/(order|buy|book|start|kharid|lena)/.test(q)) return L("Ordering is easy: 1) Open the item page, 2) Add to Cart / Buy Now, 3) Pay by UPI at payment.html, 4) Send Order ID + screenshot on WhatsApp +44 7466 299851.","Order easy hai: 1) Item page kholo, 2) Add to Cart / Buy Now, 3) payment.html par UPI payment, 4) Order ID + screenshot WhatsApp +44 7466 299851 par bhejo.");
   if(/(price|cost|charge|plan|rupee|kitna|rate|₹)/.test(q)) return L("Plans: ₹399/month for 4 websites, ₹160 per website, video editing ₹499, reel edit ₹199. Shop: AI Song ₹80, Logo ₹99, Thumbnail ₹49, Poster ₹79, AI Image ₹59, App ₹999 / Basic ₹499. Full list: pricing.html","Plans: ₹399/month me 4 websites, ₹160 per website, video editing ₹499, reel edit ₹199. Shop: AI Song ₹80, Logo ₹99, Thumbnail ₹49, Poster ₹79, AI Image ₹59, App ₹999 / Basic ₹499. Puri list: pricing.html");
   if(/(service|kya ban|website type|types|kya kya)/.test(q)) return L("Services: websites ₹160 (Business, Portfolio, Fan Club, Shop, Gaming, Restaurant, Clinic, School, Real Estate, Fitness, Landing, E-commerce, Personal), video editing ₹499, reel ₹199, apps ₹999/₹499, AI song/image, logo, thumbnail, poster. See services.html and shop.html","Services: websites ₹160 (Business, Portfolio, Fan Club, Shop, Gaming, Restaurant, Clinic, School, Real Estate, Fitness, Landing, E-commerce, Personal), video editing ₹499, reel ₹199, apps ₹999/₹499, AI song/image, logo, thumbnail, poster. services.html aur shop.html dekho.");
-  if(/(time|long|delivery|deadline|days|kab milega|kitne din)/.test(q)) return L("Delivery time is confirmed on WhatsApp before payment — I don't promise a fixed time here.","Delivery time payment se pehle WhatsApp par confirm hota hai — yaha fixed time promise nahi karta.");
+  if(/(time|long|delivery|deadline|days|kab milega|kitne din|samay|der lagegi)/.test(q)) return L("Delivery time depends on the work and is confirmed on WhatsApp before payment — small items are usually quick, websites/apps take longer. I don't promise a fixed time here.","Delivery time kaam par depend karta hai aur payment se pehle WhatsApp par confirm hota hai — chhote item jaldi ho jate hai, website/app me zyada time lagta hai. Yaha fixed time promise nahi karta.");
   if(/(custom|alag|special)/.test(q)) return L("For a custom project, message WhatsApp +44 7466 299851 and price will be confirmed there.","Custom project ke liye WhatsApp +44 7466 299851 par message karo, price wahi confirm hoga.");
   if(/(portfolio|work|demo|sample|example)/.test(q)) return L("See selected work: portfolio.html (BizPro, FolioX, FanZone, ShopNow, GameHub and intro video).","Kaam dekho: portfolio.html (BizPro, FolioX, FanZone, ShopNow, GameHub aur intro video).");
   if(/(about|who|kaun|founder|owner)/.test(q)) return L("Shin Craft Motion makes websites, apps, AI songs and video edits. About page: about.html. Instagram @shabdvyas.in","Shin Craft Motion websites, apps, AI songs aur video edits banata hai. About page: about.html. Instagram @shabdvyas.in");
-  if(/(hello|hi|hey|help|namaste)/.test(q)) return L("Hi! I'm Dustin. Ask me any price, item, payment, tracking or policy — or type an item name like 'logo price'.","Hi! Main Dustin hoon. Koi bhi price, item, payment, tracking ya policy pucho — ya 'logo price' jaisa likho.");
-  return null;
+  if(/( hello | hi | hey | help | namaste |hii+|helo)/.test(q)) return L("Hi! I'm Dustin. Ask me any price, item, payment, tracking or policy — or type an item name like 'logo price'.","Hi! Main Dustin hoon. Koi bhi price, item, payment, tracking ya policy pucho — ya 'logo price' jaisa likho.");
+  window.__scmFallback=true;
+  return L("Good question! I can help with prices, services, payment, delivery, tracking and policies — tell me the topic, like 'website price' or 'payment kaise karu'. For anything else, message Shabd on WhatsApp: https://wa.me/447466299851",
+           "Achha sawal hai bhai! Main price, service, payment, delivery, tracking aur policy me help kar sakta hoon — topic batao, jaise 'website price' ya 'payment kaise karu'. Baaki kisi bhi baat ke liye Shabd ko WhatsApp karo: https://wa.me/447466299851");
 }
 function aiHelp(v){return scmBrain(v,(function(){try{return JSON.parse(localStorage.getItem('shinLang'))||'en'}catch(e){return 'en'}})());}
 step = 1;
 
+document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){$("#ci").value=c.textContent;$("#cf").dispatchEvent(new Event("submit",{cancelable:true}));});});
 $("#cf").addEventListener("submit", async function(e){
   e.preventDefault();
   var v = $("#ci").value.trim(); if (!v) return;
   $("#ci").value = ""; msg(v, "me");
+  window.__scmFallback=false;
   var help = aiHelp(v);
-  if (help && step < 3){ bot(help); return; }
+  var isQ = /\?/.test(v) || /(kya|kaise|kitna|kitne|kab|kaha|kaun|kyu|price|cost|payment|order|delivery|track|refund|policy|service|chahiye|batao|help|hello|namaste|thank|bye|discount|domain|hosting|founder|game|email|instagram|whatsapp|gpay|phonepe|paytm|qr)/i.test(v);
+  if (help && !window.__scmFallback){ bot(help); return; }
+  if (isQ){ bot(help); return; }
+  if (step >= 4){ bot(help); return; }
   if (step === 1){
-    d.name = v; step = 2;
+    d.name = v; window.__scmCtx=window.__scmCtx||{}; window.__scmCtx.name=v; step = 2;
     bot("Nice to meet you, " + v + "! What's your email so Shabd can reply?");
   } else if (step === 2){
     if (!/^\S+@\S+\.\S+$/.test(v)){ bot("That email looks off — try again?"); return; }
@@ -2121,40 +2208,149 @@ $("#cf").addEventListener("submit", async function(e){
 </script>
 <script src="scm.js?v=20261209b" defer></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
- var needle=document.getElementById("needle"),add=document.getElementById("radioadd");
- var npn=document.getElementById("npname"),npp=document.getElementById("npprice");
+ var add=document.getElementById("radioadd"),npn=document.getElementById("npname"),npp=document.getElementById("npprice");
+ var needleTarget=-0.9,needleCur=-0.9;
  function tune(b){
    document.querySelectorAll(".station").forEach(function(x){x.classList.toggle("on",x===b);});
-   if(needle) needle.style.transform="rotate("+b.dataset.angle+"deg)";
-   if(npn) npn.textContent=b.dataset.name;
-   if(npp) npp.textContent="₹"+b.dataset.price;
+   needleTarget=(+b.dataset.angle)*Math.PI/180;
+   if(npn)npn.textContent=b.dataset.name;
+   if(npp)npp.textContent="\u20B9"+b.dataset.price;
    if(add){add.dataset.shop=b.dataset.name;add.dataset.price=b.dataset.price;}
  }
  document.querySelectorAll(".station").forEach(function(b){b.addEventListener("click",function(){tune(b);});});
- var first=document.querySelector(".station.on"); if(first) tune(first);
- var scene=document.getElementById("radioscene"),radio=document.getElementById("radio3d");
- if(scene&&radio){
-   var ry=-8,rx=4,vy=0,vx=0,drag=false,lx=0,ly=0,idle=0,raf=0;
-   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-   function draw(){radio.style.transform="perspective(900px) rotateY("+ry+"deg) rotateX("+rx+"deg)";var layers=scene.querySelectorAll(".rwall,.rwin,.rshelf,.rplant");for(var i=0;i<layers.length;i++){var d=(i+1)*.35;layers[i].style.transform="translate("+(-ry*d)+"px,"+(rx*d*.6)+"px)";}}
-   function loop(){
-     if(!drag){
-       ry+=vy; rx=clamp(rx+vx,-18,22); vy*=.94; vx*=.94;
-       idle++;
-       if(Math.abs(vy)<.02&&idle>90){ry+=Math.sin(Date.now()/1400)*.12;rx+=(4-rx)*.01;}
-       ry=clamp(ry,-42,42); if(ry<=-42||ry>=42)vy*=-.45;
-     }
-     draw(); raf=requestAnimationFrame(loop);
-   }
-   draw(); raf=requestAnimationFrame(loop);
-   radio.addEventListener("pointerdown",function(e){drag=true;idle=0;vy=vx=0;lx=e.clientX;ly=e.clientY;radio.setPointerCapture(e.pointerId);e.preventDefault();});
-   radio.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ry=clamp(ry+dx*.35,-42,42);rx=clamp(rx-dy*.22,-18,22);vy=dx*.12;vx=-dy*.07;draw();});
-   function end(e){drag=false;idle=0;}
-   radio.addEventListener("pointerup",end);radio.addEventListener("pointercancel",end);
-   scene.addEventListener("pointermove",function(e){if(drag||e.pointerType!=="mouse")return;var r=scene.getBoundingClientRect();ry+=(((e.clientX-r.left)/r.width-.5)*18-ry)*.04;rx+=((.5-(e.clientY-r.top)/r.height)*10+4-rx)*.04;});
+ var first=document.querySelector(".station.on");if(first)tune(first);
+ var canvas=document.getElementById("radiocanvas"),wrap=document.getElementById("radio3d"),sceneEl=document.getElementById("radioscene");
+ if(!window.THREE||!canvas){var f=document.getElementById("radiofallback");if(f)f.hidden=false;return;}
+ try{
+ var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputEncoding=THREE.sRGBEncoding;renderer.setClearColor(0x000000,0);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+ var scene=new THREE.Scene();scene.background=null;
+ var camera=new THREE.PerspectiveCamera(38,2,0.1,100);camera.position.set(0,1.6,9.2);camera.lookAt(0,0.2,0);
+ scene.add(new THREE.AmbientLight(0xfff2dd,0.55));
+ var key=new THREE.DirectionalLight(0xffe0b3,1.15);key.position.set(4,6,5);key.castShadow=true;
+ key.shadow.mapSize.set(1024,1024);scene.add(key);
+ var fill=new THREE.PointLight(0xffb25e,0.55,20);fill.position.set(-5,3,4);scene.add(fill);
+ var rim=new THREE.DirectionalLight(0xffffff,0.35);rim.position.set(-3,4,-4);scene.add(rim);
+ // no background: invisible shadow-catcher only, soft contact shadow under radio
+ var shadowCatcher=new THREE.Mesh(new THREE.PlaneGeometry(11,5),new THREE.ShadowMaterial({opacity:0.22}));
+ shadowCatcher.rotation.x=-Math.PI/2;shadowCatcher.position.y=-1.56;shadowCatcher.receiveShadow=true;scene.add(shadowCatcher);
+ var radio=new THREE.Group();scene.add(radio);
+ var orange=new THREE.MeshStandardMaterial({color:0xe85d04,roughness:0.38,metalness:0.12});
+ var orangeDark=new THREE.MeshStandardMaterial({color:0xc44a02,roughness:0.45,metalness:0.1});
+ var cream=new THREE.MeshStandardMaterial({color:0xf7ead2,roughness:0.55,metalness:0.05});
+ var chrome=new THREE.MeshStandardMaterial({color:0xd9dee3,roughness:0.18,metalness:0.95});
+ var dark=new THREE.MeshStandardMaterial({color:0x2a1608,roughness:0.7,metalness:0.1});
+ function roundedBox(w,h,d,r,mat){
+   var shape=new THREE.Shape(),x=-w/2,y=-h/2;
+   shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);
+   shape.lineTo(x+w,y+h-r);shape.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+   shape.lineTo(x+r,y+h);shape.quadraticCurveTo(x,y+h,x,y+h-r);
+   shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);
+   var geo=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelThickness:0.07,bevelSize:0.07,bevelSegments:3,steps:1});
+   geo.translate(0,0,-d/2);
+   var m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;
  }
+ var body=roundedBox(4.6,2.7,1.55,0.28,orange);radio.add(body);
+ var face=roundedBox(4.35,2.45,0.12,0.22,orangeDark);face.position.z=0.82;radio.add(face);
+ // speaker grille: recess + many slats
+ var recess=new THREE.Mesh(new THREE.BoxGeometry(2.05,1.85,0.08),dark);recess.position.set(-1.02,-0.08,0.92);radio.add(recess);
+ for(var i=0;i<13;i++){
+   var slat=new THREE.Mesh(new THREE.BoxGeometry(1.95,0.075,0.09),orange);
+   slat.position.set(-1.02,-0.88+i*0.135,0.98);slat.castShadow=true;radio.add(slat);
+ }
+ // chrome trim strip
+ var trim=new THREE.Mesh(new THREE.BoxGeometry(4.3,0.07,0.05),chrome);trim.position.set(0,-1.12,0.94);radio.add(trim);
+ // dial: chrome ring, cream face, ticks, needle
+ var dial=new THREE.Group();dial.position.set(1.28,0.42,0.95);radio.add(dial);
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(0.72,0.09,20,64),chrome);ring.castShadow=true;dial.add(ring);
+ var dialFace=new THREE.Mesh(new THREE.CircleGeometry(0.72,48),cream);dialFace.position.z=0.01;dial.add(dialFace);
+ for(var t=0;t<=20;t++){
+   var a=Math.PI*0.78-(t/20)*Math.PI*1.56;
+   var tick=new THREE.Mesh(new THREE.BoxGeometry(0.025,t%5===0?0.16:0.09,0.02),dark);
+   tick.position.set(Math.cos(a)*0.58,Math.sin(a)*0.58,0.04);tick.rotation.z=a-Math.PI/2;dial.add(tick);
+ }
+ var needle=new THREE.Group();needle.position.z=0.08;dial.add(needle);
+ var needleMesh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.62,0.03),new THREE.MeshStandardMaterial({color:0xd81f1f,roughness:0.4}));
+ needleMesh.position.y=0.24;needle.add(needleMesh);
+ var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.09,24),chrome);
+ hub.rotation.x=Math.PI/2;hub.position.z=0.09;dial.add(hub);
+ // knobs
+ function knob(x,y,r){
+   var k=new THREE.Group();k.position.set(x,y,0.98);
+   var km=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.08,0.28,32),cream);
+   km.rotation.x=Math.PI/2;km.castShadow=true;k.add(km);
+   for(var j=0;j<12;j++){var ga=j/12*Math.PI*2;var groove=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.09,0.3),orangeDark);
+     groove.position.set(Math.cos(ga)*r,Math.sin(ga)*r,0);groove.rotation.z=ga;k.add(groove);}
+   var cap=new THREE.Mesh(new THREE.CylinderGeometry(r*0.45,r*0.45,0.05,24),chrome);
+   cap.rotation.x=Math.PI/2;cap.position.z=0.16;k.add(cap);
+   radio.add(k);return k;
+ }
+ var knob1=knob(1.02,-0.72,0.30),knob2=knob(1.72,-0.88,0.24);
+ // handle: tube curve + chrome mounts
+ var curve=new THREE.CatmullRomCurve3([
+   new THREE.Vector3(-1.75,1.32,0),new THREE.Vector3(-1.75,1.95,0),
+   new THREE.Vector3(-0.8,2.12,0),new THREE.Vector3(0.8,2.12,0),
+   new THREE.Vector3(1.75,1.95,0),new THREE.Vector3(1.75,1.32,0)]);
+ var handle=new THREE.Mesh(new THREE.TubeGeometry(curve,48,0.11,14),orange);
+ handle.castShadow=true;radio.add(handle);
+ [-1.75,1.75].forEach(function(x){
+   var mount=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,0.3,20),chrome);
+   mount.position.set(x,1.36,0);mount.castShadow=true;radio.add(mount);
+ });
+ // telescopic antenna
+ var antenna=new THREE.Group();antenna.position.set(-2.05,1.3,-0.2);antenna.rotation.z=0.32;radio.add(antenna);
+ var segY=0;
+ [0.045,0.036,0.028,0.02].forEach(function(r,idx){
+   var seg=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.85,12),chrome);
+   seg.position.y=segY+0.42;seg.castShadow=true;antenna.add(seg);segY+=0.78;
+ });
+ var tip=new THREE.Mesh(new THREE.SphereGeometry(0.075,16,12),chrome);tip.position.y=segY+0.1;antenna.add(tip);
+ var antBase=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.17,0.28,20),chrome);antenna.add(antBase);
+ // feet
+ [-1.7,1.7].forEach(function(x){var foot=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.16,0.9),dark);foot.position.set(x,-1.42,0);radio.add(foot);});
+ radio.position.y=0.05;
+ // interaction
+ var ry=-0.35,rx=0.08,vy=0,vx=0,drag=false,lx=0,ly=0,idle=0,visible=true,scrollP=0;
+ function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+ canvas.addEventListener("pointerdown",function(e){drag=true;idle=0;vy=vx=0;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);e.preventDefault();});
+ canvas.addEventListener("pointermove",function(e){
+   if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+   ry=clamp(ry+dx*0.008,-1.15,1.15);rx=clamp(rx+dy*0.005,-0.35,0.5);vy=dx*0.0016;vx=dy*0.0009;
+ });
+ function end(){drag=false;idle=0;}
+ canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+ if("IntersectionObserver" in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:0.05}).observe(wrap);}
+ window.addEventListener("scroll",function(){
+   var r=sceneEl.getBoundingClientRect();scrollP=clamp((window.innerHeight-r.top)/(window.innerHeight+r.height),0,1);
+ },{passive:true});
+ function resize(){
+   var w=wrap.clientWidth||700,h=wrap.clientHeight||360;
+   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ }
+ window.addEventListener("resize",resize);resize();
+ var clock=new THREE.Clock();
+ (function animate(){
+   requestAnimationFrame(animate);
+   if(!visible)return;
+   var t=clock.getElapsedTime();
+   if(!drag){
+     ry+=vy;rx=clamp(rx+vx,-0.35,0.5);vy*=0.94;vx*=0.94;idle++;
+     if(Math.abs(vy)<0.0004&&idle>100){ry+=Math.sin(t*0.7)*0.0016;rx+=(0.08-rx)*0.01;}
+     ry=clamp(ry,-1.15,1.15);if(ry<=-1.15||ry>=1.15)vy*=-0.45;
+   }
+   needleCur+=(needleTarget-needleCur)*0.08;needle.rotation.z=-needleCur;
+   knob1.rotation.z=needleCur*1.6;knob2.rotation.z=-needleCur;
+   radio.rotation.y=ry;radio.rotation.x=rx;
+   radio.position.y=0.05+Math.sin(t*1.3)*0.045+(scrollP-0.5)*0.25;
+   camera.position.x=ry*0.55;camera.lookAt(0,0.25,0);
+   renderer.render(scene,camera);
+ })();
+ }catch(err){var f2=document.getElementById("radiofallback");if(f2)f2.hidden=false;}
 })();
 </script>
 </body>
