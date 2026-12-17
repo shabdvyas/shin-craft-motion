@@ -829,6 +829,49 @@ html body{background:linear-gradient(180deg,#fff1e0,#ffe8d1 45%,#fff3e2)}
  img,video{max-width:100%}
 }
 </style>
+<style id="live-scan-fixes-2026-12-17">
+/* solid header: hero text no longer shows through */
+html body nav:not([aria-label="Breadcrumb"]),html body header,html body .topbar,html body .site-header{background:#fff1e0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 6px 24px rgba(217,93,8,.14)!important}
+/* breadcrumb wraps cleanly, never awkward mid-link */
+html body nav[aria-label="Breadcrumb"]{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 8px!important;line-height:1.5!important;background:transparent!important;box-shadow:none!important}
+html body nav[aria-label="Breadcrumb"] a{white-space:nowrap!important;margin:0!important;padding:4px 0!important}
+@media(max-width:900px){
+ /* nav links wrap fully visible (POLICIES not cut), smaller */
+ html body .navtop{flex-wrap:wrap!important;gap:4px 10px!important}
+ html body .navlinks{flex:1 1 100%!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;gap:0 4px!important;padding-bottom:2px!important}
+ html body .navlinks a{min-height:36px!important;margin:0!important;padding:7px 8px!important;font-size:.72rem!important;letter-spacing:.08em!important}
+ html body .brandbar{flex-wrap:wrap!important;gap:8px!important}
+ html body .brandbar .sitesearch,html body .brandbar .searchbox{min-width:0!important;flex:1 1 auto!important}
+ html body .hero{padding-top:238px!important}
+ html body nav[aria-label="Breadcrumb"]{padding:196px 20px 0!important}
+ /* smaller Dustin button + clear bottom/right spacing */
+ html body .scm-dustin-fab{left:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;min-height:44px!important;padding:10px 16px!important;font-size:14px!important}
+ html body .scm-dustin-box{left:10px!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;width:min(370px,calc(100vw - 20px))!important}
+ html body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+ html body footer{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))!important}
+ html body .filters,html body #shopsearch,html body #box,html body #co label{scroll-margin-bottom:120px!important}
+ html body #box{margin-bottom:96px!important}
+ html body #co{padding-bottom:96px!important}
+ /* checkout / WhatsApp label clear of floating button and edges */
+ html body #paynow,html body #order,html body #waorder{max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+ html body #paynow.scm-pay-on,html body #order.scm-pay-on,html body #waorder.scm-pay-on{width:100%!important}
+}
+@media(max-width:420px){
+ html body .navlinks a{font-size:.66rem!important;padding:6px 6px!important;letter-spacing:.05em!important}
+ html body .scm-dustin-fab{padding:9px 14px!important;font-size:13px!important;min-height:42px!important}
+}
+
+/* all-pages nav wrap: product .links + pagehero clearance */
+@media(max-width:900px){
+ html body nav.top{flex-wrap:wrap!important;gap:4px 10px!important}
+ html body .links{flex:1 1 100%!important;display:flex!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;gap:0 4px!important}
+ html body .links a{min-height:36px!important;margin:0!important;padding:7px 8px!important;font-size:.72rem!important;letter-spacing:.08em!important;display:inline-flex!important;align-items:center!important}
+ html body .pagehero{padding-top:22px!important}
+ html body main.wrap .hero{padding-top:26px!important}
+ html body main.wrap{padding-top:0!important}
+}
+@media(max-width:420px){html body .links a{font-size:.66rem!important;padding:6px 6px!important;letter-spacing:.05em!important}}
+</style>
 </head><body>
 <nav><div class="navtop"><a class="logo" href="index.html" style="margin:0;text-transform:none;letter-spacing:-.02em"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="lp" points="50,8 92,92 8,92"/></svg>SHIN CRAFT MOTION</a><div class="navlinks"><a class="" href="index.html">Home</a><a class="" href="services.html">Services</a><a class="" href="portfolio.html">Portfolio</a><a class="" href="pricing.html">Plans</a><a class="" href="shop.html">Shop</a><a class="" href="about.html">About</a><a class="" href="policies.html">Policies</a><a class="" href="tracking.html">Track Order</a><a class="" href="cart.html">Cart</a><a class="keep" href="index.html#chat">Chat</a></div></div>
 <div class="brandbar"><form class="sitesearch" role="search"><button type="button" class="searchtoggle" aria-label="Open search" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button><span class="searchbox"><input type="search" name="q" placeholder="Search services &amp; shop items…" aria-label="Search Shin Craft Motion"><button type="submit">Search</button></span></form>
