@@ -983,6 +983,13 @@ footer{padding-bottom:128px!important}
 .radio3d svg{overflow:visible}
 .radiohint{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(22,16,6,.82);color:#ffd21f;font-weight:800;font-size:.82rem;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
 .radioscene{touch-action:pan-y}
+
+.radio3d{width:min(680px,92%);margin:22px auto 40px;border-radius:26px}
+.radio3d .radioframe{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 34px 70px rgba(70,35,0,.45),0 8px 22px rgba(70,35,0,.35),inset 0 0 0 1px rgba(255,255,255,.35);background:#2a1608}
+.radio3d img{width:100%;height:auto;display:block;border-radius:26px;pointer-events:none}
+.radio3d .radioshine{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%,transparent 68%,rgba(255,180,90,.14));pointer-events:none}
+#needle{position:absolute;left:56.6%;top:50.2%;width:3px;height:8.8%;margin-left:-1.5px;background:#d81f1f;border-radius:3px;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,1.4,.3,1);box-shadow:0 0 6px rgba(216,31,31,.7);pointer-events:none}
+.rwall,.rwin,.rshelf,.rplant{will-change:transform}
 @media(max-width:820px){.radiohint{font-size:.75rem;bottom:8px}}
 .photostrip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6vh auto 0;width:min(1080px,100%)}
 .photostrip figure,.galgrid figure{margin:0;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(11,79,168,.18)}
@@ -1103,54 +1110,11 @@ h2 .ln span{box-shadow:inset 0 -.18em 0 rgba(255,210,31,.75)}
  <div class="radioscene" id="radioscene">
   <div class="rwall"></div><div class="rwin"></div><div class="rshelf"></div><div class="rplant"></div>
   <div class="radio3d" id="radio3d" role="img" aria-label="Orange nostalgic radio">
-   <svg viewBox="0 0 520 340" aria-hidden="true">
-    <defs>
-     <linearGradient id="rbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb25e"/><stop offset=".35" stop-color="#f5821f"/><stop offset=".75" stop-color="#d95d08"/><stop offset="1" stop-color="#a83f04"/></linearGradient>
-     <linearGradient id="rface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3df"/><stop offset=".6" stop-color="#f7ddba"/><stop offset="1" stop-color="#e8c491"/></linearGradient>
-     <radialGradient id="rdial" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#f3e2c2"/><stop offset="1" stop-color="#c9a061"/></radialGradient>
-     <linearGradient id="rchrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9c4cc"/><stop offset=".55" stop-color="#f4f8fa"/><stop offset="1" stop-color="#7e8b94"/></linearGradient>
-     <linearGradient id="rgrille" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3a06"/><stop offset="1" stop-color="#5c2403"/></linearGradient>
-    </defs>
-    <ellipse cx="260" cy="318" rx="205" ry="17" fill="rgba(60,25,0,.35)"/>
-    <line x1="428" y1="92" x2="505" y2="8" stroke="url(#rchrome)" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="507" cy="7" r="8" fill="url(#rchrome)"/>
-    <path d="M120 78 Q260 8 400 78" fill="none" stroke="#7a3405" stroke-width="15" stroke-linecap="round"/>
-    <path d="M120 74 Q260 4 400 74" fill="none" stroke="#c75b10" stroke-width="7" stroke-linecap="round"/>
-    <polygon points="468,96 496,72 496,282 468,308" fill="#8a3403"/>
-    <polygon points="66,82 94,58 496,58 468,82" fill="#ffbe78"/>
-    <polygon points="468,308 496,282 496,296 468,322" fill="#5c2403"/>
-    <rect x="52" y="82" width="416" height="226" rx="42" fill="url(#rbody)"/>
-    <rect x="52" y="82" width="416" height="226" rx="42" fill="none" stroke="rgba(90,35,0,.55)" stroke-width="3"/>
-    <rect x="66" y="94" width="388" height="52" rx="26" fill="rgba(255,255,255,.28)"/>
-    <rect x="76" y="112" width="368" height="172" rx="30" fill="url(#rface)"/>
-    <rect x="76" y="112" width="368" height="172" rx="30" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="2"/>
-    <g fill="url(#rgrille)">
-     <rect x="98" y="138" width="150" height="11" rx="5.5"/><rect x="98" y="160" width="150" height="11" rx="5.5"/>
-     <rect x="98" y="182" width="150" height="11" rx="5.5"/><rect x="98" y="204" width="150" height="11" rx="5.5"/>
-     <rect x="98" y="226" width="150" height="11" rx="5.5"/><rect x="98" y="248" width="150" height="11" rx="5.5"/>
-    </g>
-    <g fill="rgba(40,15,0,.45)"><circle cx="112" cy="143" r="3"/><circle cx="136" cy="143" r="3"/><circle cx="160" cy="143" r="3"/><circle cx="184" cy="143" r="3"/><circle cx="208" cy="143" r="3"/><circle cx="232" cy="143" r="3"/><circle cx="112" cy="187" r="3"/><circle cx="136" cy="187" r="3"/><circle cx="160" cy="187" r="3"/><circle cx="184" cy="187" r="3"/><circle cx="208" cy="187" r="3"/><circle cx="232" cy="187" r="3"/><circle cx="112" cy="231" r="3"/><circle cx="136" cy="231" r="3"/><circle cx="160" cy="231" r="3"/><circle cx="184" cy="231" r="3"/><circle cx="208" cy="231" r="3"/><circle cx="232" cy="231" r="3"/></g>
-    <circle cx="352" cy="188" r="68" fill="rgba(90,35,0,.35)"/>
-    <circle cx="352" cy="188" r="63" fill="url(#rchrome)"/>
-    <circle cx="352" cy="188" r="54" fill="url(#rdial)"/>
-    <g stroke="#8a5a1e" stroke-width="3" stroke-linecap="round">
-     <line x1="352" y1="142" x2="352" y2="154"/><line x1="312" y1="156" x2="320" y2="166"/>
-     <line x1="392" y1="156" x2="384" y2="166"/><line x1="306" y1="188" x2="318" y2="188"/>
-     <line x1="398" y1="188" x2="386" y2="188"/>
-    </g>
-    <g id="needle" style="transform-origin:352px 188px;transition:transform .7s cubic-bezier(.2,1.4,.3,1)">
-     <line x1="352" y1="188" x2="352" y2="146" stroke="#c62828" stroke-width="5" stroke-linecap="round"/>
-    </g>
-    <circle cx="352" cy="188" r="11" fill="url(#rchrome)" stroke="#6b7880" stroke-width="2"/>
-    <text x="352" y="228" text-anchor="middle" font-family="inherit" font-size="15" font-weight="800" fill="#7a4a12" letter-spacing="3">SHIN FM</text>
-    <circle cx="306" cy="266" r="15" fill="url(#rchrome)" stroke="#6b7880" stroke-width="2"/>
-    <circle cx="398" cy="266" r="15" fill="url(#rchrome)" stroke="#6b7880" stroke-width="2"/>
-    <path d="M84 118 Q240 92 436 116 L436 138 Q250 112 84 142 Z" fill="rgba(255,255,255,.35)"/>
-    <g fill="url(#rchrome)" stroke="#6b7880"><circle cx="88" cy="124" r="5"/><circle cx="432" cy="124" r="5"/><circle cx="88" cy="272" r="5"/><circle cx="432" cy="272" r="5"/></g>
-    <g stroke="#5f6b72" stroke-width="2"><line x1="306" y1="254" x2="306" y2="262"/><line x1="398" y1="254" x2="398" y2="262"/></g>
-    <rect x="96" y="300" width="52" height="14" rx="6" fill="#5c2403"/>
-    <rect x="372" y="300" width="52" height="14" rx="6" fill="#5c2403"/>
-   </svg>
+   <div class="radioframe">
+    <img src="radio.webp" alt="Real orange nostalgic vintage radio on a desk" draggable="false" loading="eager" decoding="async">
+    <div id="needle" aria-hidden="true"></div>
+    <div class="radioshine" aria-hidden="true"></div>
+   </div>
   </div>
   <div class="rdesk"></div><div class="radiohint">↔ Drag karke radio ghumao</div>
  </div>
@@ -2174,7 +2138,7 @@ $("#cf").addEventListener("submit", async function(e){
  if(scene&&radio){
    var ry=-8,rx=4,vy=0,vx=0,drag=false,lx=0,ly=0,idle=0,raf=0;
    function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-   function draw(){radio.style.transform="perspective(900px) rotateY("+ry+"deg) rotateX("+rx+"deg)";}
+   function draw(){radio.style.transform="perspective(900px) rotateY("+ry+"deg) rotateX("+rx+"deg)";var layers=scene.querySelectorAll(".rwall,.rwin,.rshelf,.rplant");for(var i=0;i<layers.length;i++){var d=(i+1)*.35;layers[i].style.transform="translate("+(-ry*d)+"px,"+(rx*d*.6)+"px)";}}
    function loop(){
      if(!drag){
        ry+=vy; rx=clamp(rx+vx,-18,22); vy*=.94; vx*=.94;
