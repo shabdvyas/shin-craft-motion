@@ -7,8 +7,8 @@
 <meta name="description" content="Shin Craft Motion checkout. Pay by UPI, then confirm on WhatsApp with your Order ID and screenshot.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#e3f5ff,#fff);color:#0a2540;min-height:100vh;padding:32px 6vw;overflow-x:hidden}
-a{color:#0b6bcb;font-weight:800;text-decoration:none}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#ffe8d1,#fff);color:#161006;min-height:100vh;padding:32px 6vw;overflow-x:hidden}
+a{color:#d95d08;font-weight:800;text-decoration:none}
 .blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
 @keyframes float{from{transform:translateY(0)}to{transform:translateY(-60px) scale(1.15)}}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
@@ -18,7 +18,7 @@ h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-transform:uppercase;let
 #items{list-style:none}
 #items li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #e3f0fa;font-weight:700;}
 #total{margin-top:18px;font-weight:900;font-size:1.3rem}
-#paynow{display:none;margin-top:22px;background:#0b6bcb;color:#fff;border-radius:30px;padding:16px 34px;font-weight:900;font-size:1.1rem;animation:pulse 1.6s ease-in-out infinite;box-shadow:0 12px 32px rgba(11,107,203,.4)}
+#paynow{display:none;margin-top:22px;background:#d95d08;color:#fff;border-radius:30px;padding:16px 34px;font-weight:900;font-size:1.1rem;animation:pulse 1.6s ease-in-out infinite;box-shadow:0 12px 32px rgba(11,107,203,.4)}
 #paylogos{display:none;margin-top:22px;gap:10px;flex-wrap:wrap;align-items:center}
 #paylogos span{border-radius:12px;padding:8px 14px;font-weight:900}
 #note{display:block;margin-top:20px;background:#fff8e6;border:1px solid #ffe1a8;border-radius:16px;padding:16px;line-height:1.6;font-weight:600}
@@ -34,7 +34,7 @@ h1{margin-top:18px;margin-bottom:18px}
 #box{max-width:920px;width:100%;animation:rise .8s ease both}
 #items li{animation:rise .6s ease both}
 @media(hover:hover) and (pointer:fine){a,button{transition:scale .25s}button:hover{scale:1.12}#order:hover,#paynow:hover,#waorder:hover{scale:1.06}}
-:focus-visible{outline:3px solid #29a8ff;outline-offset:3px}
+:focus-visible{outline:3px solid #f5821f;outline-offset:3px}
 </style>
 <style>html,body{overflow-x:clip;max-width:100%}img,video,canvas{max-width:100%}</style>
 <style id="scan-fixes">
@@ -111,7 +111,7 @@ footer{padding-bottom:128px!important}
  .vb[data-n="FanZone"]{left:calc(8px + 2*((100vw - 48px)/5 + 8px))!important;right:auto!important}
  .vb[data-n="ShopNow"]{left:calc(8px + 3*((100vw - 48px)/5 + 8px))!important;right:auto!important}
  .vb[data-n="Intro"]{left:calc(8px + 4*((100vw - 48px)/5 + 8px))!important;right:auto!important}
- .vb video{object-fit:contain;background:#0a2540}
+ .vb video{object-fit:contain;background:#161006}
  .vb span{font-size:6.5px;left:4px;bottom:4px;padding:2px 5px}
  /* lighter paint on phones */
  .blob{filter:blur(18px)!important}
@@ -479,31 +479,45 @@ footer{padding-bottom:128px!important}
  .brandbar:has(.sitesearch.open){left:14px;right:14px}
 }
 </style>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-ENX596GQKM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ENX596GQKM');</script></head>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-ENX596GQKM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ENX596GQKM');</script><style id="scm-orange-theme">
+:root{--bg:#fff1e0!important;--fg:#161006!important;--mut:#6b4a2a!important;--a:#f5821f!important;--b:#ffb25e!important;--c:#d95d08!important;--card:#fffdf8!important;--line:#f3c79b!important}
+body{background:linear-gradient(180deg,#fff1e0,#ffe8d1 45%,#fff3e2)!important;color:#161006!important}
+header,nav,.nav,.topbar,.site-header{background:rgba(255,241,224,.94)!important;color:#161006!important;border-color:#f3c79b!important}
+section,.section,main{background-color:transparent}
+.card,.item,.product,.service,.plan,.box,.panel,.faq-item,.type-card,.shop-card,.work-card{background:#fffdf8!important;border-color:#f3c79b!important;color:#161006!important}
+h1,h2,h3,h4{color:#161006!important}
+a{color:#d95d08}
+button,.btn,.cta,input[type=submit]{border-color:#f3c79b}
+footer,.footer{background:linear-gradient(180deg,#ffe8d1,#ffd9ae)!important;color:#161006!important;border-top:3px solid #161006!important}
+footer a,.footer a{color:#161006!important;text-decoration-color:#ffd21f!important}
+input,select,textarea{background:#fffdf8!important;color:#161006!important;border-color:#f3c79b!important}
+::selection{background:#ffd21f;color:#161006}
+.radioscene{background:transparent!important;box-shadow:none!important}
+</style></head>
 <body>
-<div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
-<div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>
+<div class="blob" style="width:340px;height:340px;background:#ffb25e;top:-80px;right:-60px"></div>
+<div class="blob" style="width:260px;height:260px;background:#ffb25e;bottom:-60px;left:-40px;animation-delay:2s"></div>
 <a href="cart.html">&larr; Back to Cart</a>
 <h1>Payment</h1>
 <div id="box">
   <ul id="items"></ul>
   <p id="total"></p>
   <a id="paynow" href="#">Pay Now</a>
-  <div id="qrbox" style="display:none;margin-top:24px;text-align:center;background:#f4faff;border:1px solid #cfe9fb;border-radius:20px;padding:22px 16px">
+  <div id="qrbox" style="display:none;margin-top:24px;text-align:center;background:#fff1e0;border:1px solid #cfe9fb;border-radius:20px;padding:22px 16px">
     <p style="font-weight:900;font-size:1.15rem">Scan with GPay / PhonePe / Paytm</p>
     <p style="margin-top:6px;color:#5b7a94;font-weight:600">On PC? Scan this QR code with your phone to pay.</p>
     <div id="qrcode" style="margin:16px auto;width:min(260px,80vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center"></div>
     <p id="qramount" style="font-weight:900;font-size:1.2rem"></p>
     <p id="qrfail" style="display:none;margin-top:8px;color:#b3261e;font-weight:700">QR could not load. Please pay to the UPI ID below.</p>
     <p style="margin-top:12px;font-weight:700">UPI ID: <span id="upiid">priyajeet7983@oksbi</span></p>
-    <button id="copyupi" type="button" style="margin-top:10px;background:#0b6bcb;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-weight:900;cursor:pointer">Copy UPI ID</button>
+    <button id="copyupi" type="button" style="margin-top:10px;background:#d95d08;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-weight:900;cursor:pointer">Copy UPI ID</button>
   </div>
   <div id="weaccept" style="margin-top:24px;text-align:center">
     <p style="font-weight:900;font-size:1.05rem;margin-bottom:12px">We accept</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
       <span style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #e0e0e0;border-radius:12px;padding:9px 14px;font-weight:900"><b><span style="color:#4285f4">G</span><span style="color:#ea4335">P</span><span style="color:#fbbc05">a</span><span style="color:#34a853">y</span></b><span style="color:#5f6368">Google Pay</span></span>
       <span style="display:inline-flex;align-items:center;gap:7px;background:#f3eaff;border:1.5px solid #d9c2ff;border-radius:12px;padding:9px 14px;font-weight:900;color:#5f259f"><span style="background:#5f259f;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:.8rem">Pe</span>PhonePe</span>
-      <span style="display:inline-flex;align-items:center;gap:7px;background:#e8f4ff;border:1.5px solid #bfe0fb;border-radius:12px;padding:9px 14px;font-weight:900"><span style="color:#002e6e">pay</span><span style="color:#00b9f1">tm</span></span>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:#ffe8d1;border:1.5px solid #bfe0fb;border-radius:12px;padding:9px 14px;font-weight:900"><span style="color:#002e6e">pay</span><span style="color:#00b9f1">tm</span></span>
       <span style="display:inline-flex;align-items:center;gap:7px;background:#fff7e8;border:1.5px solid #f3d9a4;border-radius:12px;padding:9px 14px;font-weight:900;color:#7a4a12"><span style="color:#f5821f">BHIM</span><span style="color:#0a7a42">UPI</span></span>
       <span style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #e0e0e0;border-radius:12px;padding:9px 14px;font-weight:900;color:#131921">amazon<span style="color:#ff9900">pay</span></span>
       <span style="display:inline-flex;align-items:center;gap:7px;background:#eaf7ee;border:1.5px solid #bfe8cc;border-radius:12px;padding:9px 14px;font-weight:900;color:#075e54"><span style="background:#25d366;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:.85rem">✆</span>WhatsApp Pay</span>
