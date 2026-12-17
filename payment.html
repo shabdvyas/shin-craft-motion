@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,8 92,92 8,92' fill='none' stroke='%23f5821f' stroke-width='8'/></svg>">
 <title>Checkout — Shin Craft Motion</title>
 <meta name="description" content="Shin Craft Motion checkout. Pay by UPI, then confirm on WhatsApp with your Order ID and screenshot.">
 <style>
@@ -602,7 +603,7 @@ if (!cart.length){
     renderQr(amount);
   });
 
-  document.getElementById("paylogos").style.display = "flex";
+  var _pl=document.getElementById("paylogos"); if(_pl)_pl.style.display="flex";
   var oid = localStorage.getItem("shinOrderId");
   if (!oid){ oid = "SCM" + Date.now().toString().slice(-8); localStorage.setItem("shinOrderId", oid); }
   var note = document.getElementById("note");
