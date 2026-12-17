@@ -479,7 +479,7 @@ footer{padding-bottom:128px!important}
  .brandbar:has(.sitesearch.open){left:14px;right:14px}
 }
 </style>
-</head>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-ENX596GQKM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ENX596GQKM');</script></head>
 <body>
 <div class="blob" style="width:340px;height:340px;background:#8fd8ff;top:-80px;right:-60px"></div>
 <div class="blob" style="width:260px;height:260px;background:#5cc0ff;bottom:-60px;left:-40px;animation-delay:2s"></div>
@@ -496,6 +496,15 @@ footer{padding-bottom:128px!important}
     <span style="background:#f3eaff;border:1px solid #e2d4ff;color:#5f259f">PhonePe</span>
     <span style="background:#eaf7ee;border:1px solid #cdeeda;color:#0a7a42">UPI</span>
   </div>
+  <div id="qrbox" style="display:none;margin-top:24px;text-align:center;background:#f4faff;border:1px solid #cfe9fb;border-radius:20px;padding:22px 16px">
+    <p style="font-weight:900;font-size:1.15rem">Scan with GPay / PhonePe / Paytm</p>
+    <p style="margin-top:6px;color:#5b7a94;font-weight:600">On PC? Scan this QR code with your phone to pay.</p>
+    <div id="qrcode" style="margin:16px auto;width:min(260px,80vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center"></div>
+    <p id="qramount" style="font-weight:900;font-size:1.2rem"></p>
+    <p id="qrfail" style="display:none;margin-top:8px;color:#b3261e;font-weight:700">QR could not load. Please pay to the UPI ID below.</p>
+    <p style="margin-top:12px;font-weight:700">UPI ID: <span id="upiid">priyajeet7983@oksbi</span></p>
+    <button id="copyupi" type="button" style="margin-top:10px;background:#0b6bcb;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-weight:900;cursor:pointer">Copy UPI ID</button>
+  </div>
   <form id="co">
     <label>Full Name<input id="cname" required autocomplete="name"></label>
     <label>WhatsApp Number<input id="cwa" required autocomplete="tel" inputmode="tel"></label>
@@ -507,6 +516,7 @@ footer{padding-bottom:128px!important}
   <a id="waorder" href="#" target="_blank" rel="noopener">Send Order on WhatsApp</a>
   <p id="note"></p>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 var cart = [];
 try { cart = JSON.parse(localStorage.getItem("shinCart") || "[]"); } catch(e) { cart = []; }
@@ -531,6 +541,49 @@ if (!cart.length){
   total.textContent = "Subtotal: \u20B9" + amount + " · Total: \u20B9" + amount;
   pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order " + (localStorage.getItem("shinOrderId") || ""));
   pay.style.display = "inline-block";
+  function upiPayload(amt){ return "upi://pay?pa=priyajeet7983@oksbi&pn=Shin%20Craft%20Motion&am=" + amt.toFixed(2) + "&cu=INR"; }
+  function renderQr(amt){
+    var qrBox = document.getElementById("qrbox"), qrEl = document.getElementById("qrcode");
+    qrBox.style.display = "block";
+    document.getElementById("qramount").textContent = "Amount: \u20B9" + amt.toFixed(2);
+    try {
+      if (typeof qrcode !== "function") throw new Error("qr lib missing");
+      var qr = qrcode(0, "M");
+      qr.addData(upiPayload(amt));
+      qr.make();
+      var n = qr.getModuleCount(), size = 480, cell = size / n;
+      var cv = document.createElement("canvas");
+      cv.width = size; cv.height = size;
+      cv.style.width = "100%"; cv.style.height = "auto"; cv.style.display = "block";
+      cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "UPI QR code to pay \u20B9" + amt.toFixed(2));
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#000000";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(Math.floor(c * cell), Math.floor(r * cell), Math.ceil(cell), Math.ceil(cell));
+      qrEl.innerHTML = ""; qrEl.appendChild(cv);
+      document.getElementById("qrfail").style.display = "none";
+    } catch(e) {
+      qrEl.innerHTML = "";
+      document.getElementById("qrfail").style.display = "block";
+    }
+  }
+  window.updatePaymentQr = renderQr;
+  renderQr(amount);
+  document.getElementById("copyupi").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = "Copy UPI ID"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("priyajeet7983@oksbi").then(done, done);
+    else { var t = document.createElement("textarea"); t.value = "priyajeet7983@oksbi"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch(e) {} t.remove(); done(); }
+  });
+  window.addEventListener("storage", function(e){
+    if (e.key !== "shinCart") return;
+    try { cart = (JSON.parse(localStorage.getItem("shinCart") || "[]") || []).map(normItem); } catch(err) { return; }
+    amount = cartTotal();
+    total.textContent = "Subtotal: \u20B9" + amount + " \u00B7 Total: \u20B9" + amount;
+    pay.href = "upi://pay?pa=priyajeet7983@oksbi&pn=" + encodeURIComponent("Shin Craft Motion") + "&am=" + amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent("Shin Craft Motion order " + (localStorage.getItem("shinOrderId") || ""));
+    renderQr(amount);
+  });
+
   document.getElementById("paylogos").style.display = "flex";
   var oid = localStorage.getItem("shinOrderId");
   if (!oid){ oid = "SCM" + Date.now().toString().slice(-8); localStorage.setItem("shinOrderId", oid); }
