@@ -489,13 +489,6 @@ footer{padding-bottom:128px!important}
   <ul id="items"></ul>
   <p id="total"></p>
   <a id="paynow" href="#">Pay Now</a>
-  <div id="paylogos">
-    <span style="font-weight:800;color:#5b7a94">Pay with:</span>
-    <span style="background:#e8f4ff;border:1px solid #cfe9fb;color:#002e6e">Paytm</span>
-    <span style="background:#fff;border:1px solid #e0e0e0"><span style="color:#4285f4;padding:0">G</span> <span style="color:#5f6368;padding:0">Pay</span></span>
-    <span style="background:#f3eaff;border:1px solid #e2d4ff;color:#5f259f">PhonePe</span>
-    <span style="background:#eaf7ee;border:1px solid #cdeeda;color:#0a7a42">UPI</span>
-  </div>
   <div id="qrbox" style="display:none;margin-top:24px;text-align:center;background:#f4faff;border:1px solid #cfe9fb;border-radius:20px;padding:22px 16px">
     <p style="font-weight:900;font-size:1.15rem">Scan with GPay / PhonePe / Paytm</p>
     <p style="margin-top:6px;color:#5b7a94;font-weight:600">On PC? Scan this QR code with your phone to pay.</p>
@@ -504,6 +497,17 @@ footer{padding-bottom:128px!important}
     <p id="qrfail" style="display:none;margin-top:8px;color:#b3261e;font-weight:700">QR could not load. Please pay to the UPI ID below.</p>
     <p style="margin-top:12px;font-weight:700">UPI ID: <span id="upiid">priyajeet7983@oksbi</span></p>
     <button id="copyupi" type="button" style="margin-top:10px;background:#0b6bcb;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-weight:900;cursor:pointer">Copy UPI ID</button>
+  </div>
+  <div id="weaccept" style="margin-top:24px;text-align:center">
+    <p style="font-weight:900;font-size:1.05rem;margin-bottom:12px">We accept</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <span style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #e0e0e0;border-radius:12px;padding:9px 14px;font-weight:900"><b><span style="color:#4285f4">G</span><span style="color:#ea4335">P</span><span style="color:#fbbc05">a</span><span style="color:#34a853">y</span></b><span style="color:#5f6368">Google Pay</span></span>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:#f3eaff;border:1.5px solid #d9c2ff;border-radius:12px;padding:9px 14px;font-weight:900;color:#5f259f"><span style="background:#5f259f;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:.8rem">Pe</span>PhonePe</span>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:#e8f4ff;border:1.5px solid #bfe0fb;border-radius:12px;padding:9px 14px;font-weight:900"><span style="color:#002e6e">pay</span><span style="color:#00b9f1">tm</span></span>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:#fff7e8;border:1.5px solid #f3d9a4;border-radius:12px;padding:9px 14px;font-weight:900;color:#7a4a12"><span style="color:#f5821f">BHIM</span><span style="color:#0a7a42">UPI</span></span>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #e0e0e0;border-radius:12px;padding:9px 14px;font-weight:900;color:#131921">amazon<span style="color:#ff9900">pay</span></span>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:#eaf7ee;border:1.5px solid #bfe8cc;border-radius:12px;padding:9px 14px;font-weight:900;color:#075e54"><span style="background:#25d366;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:.85rem">✆</span>WhatsApp Pay</span>
+    </div>
   </div>
   <form id="co">
     <label>Full Name<input id="cname" required autocomplete="name"></label>
